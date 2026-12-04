@@ -56,7 +56,7 @@ export function SignUp({ initialValues, initiallySubmitted = false }: SignUpProp
             <Icon name="circle-check" size="large" color="var(--keel-color-icon-success)" />
             <h1 className="proto-signup__title">You’re all set, {values.name.trim().split(' ')[0]}</h1>
             <p className="proto-signup__text">We’ve sent a confirmation link to {values.email.trim()}.</p>
-            <Button variant="secondary" onClick={startAgain}>
+            <Button onClick={startAgain}>
               Start again
             </Button>
           </div>

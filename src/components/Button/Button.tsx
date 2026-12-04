@@ -39,12 +39,6 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  * and Secondary for supporting actions next to it. Use Ghost for low-emphasis
  * actions, and Danger for destructive actions like deleting. To take people to
  * another page, use a link instead.
- *
- * Hover, active and focus are real browser states (`:hover`, `:active`, `:focus-visible`),
- * matching Figma's `State` = `hover` / `active` / `focused` variants. Active uses the hover
- * colours and scales the button to `--keel-interactive-active-scale-3` (not with reduced motion).
- * Hover and press animate over `--keel-motion-duration-1`. Figma's `disabled` property is the
- * `disabled` prop; Figma only draws it with `State` = `default`, since a disabled button has no other state.
  */
 export function Button({
   variant = 'primary',

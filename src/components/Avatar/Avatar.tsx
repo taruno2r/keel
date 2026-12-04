@@ -32,7 +32,8 @@ export interface AvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'chil
 
 /**
  * Use an avatar to show who a person is, like the author of a comment or the signed-in user. It shows
- * their photo, or their initials when there's no photo. Avatars come in one size, 32px.
+ * their photo, or their initials when there's no photo. When the person's name isn't shown next to
+ * the avatar, give it an accessible name with `alt`.
  */
 export function Avatar({ src, srcSet, imgProps, fallback, alt, className, ...rest }: AvatarProps) {
   // Remember which URL failed, so a new src gets a fresh try.

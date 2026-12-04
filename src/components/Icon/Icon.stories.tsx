@@ -13,12 +13,9 @@ const meta = {
       description: {
         component:
           'Use an icon to support a label or action with a familiar symbol, like a chevron on a dropdown or a check in a confirmation. ' +
-          'Choose the symbol with iconName, from the Icons page. ' +
+          'Choose the symbol with `name`, from **Foundations / Icons**. ' +
           'The size is small (16px) by default; use xsmall (12px), medium (20px) or large (24px), or custom for any size from 12px up. ' +
-          'When an icon is the only content of a control, give the control an accessible name.\n\n' +
-          'In code: `name` is the icon (see **Foundations / Icons** for all of them), and `size="custom"` takes a `customSize` in pixels ' +
-          `(${ICON_MIN_SIZE} or more). Icons are always square and use \`--keel-color-icon-default\` unless you pass a \`color\`. ` +
-          'For an icon that stands alone, pass a `label` so screen readers announce it.',
+          'When an icon is the only content of a control, give the control an accessible name.',
       },
     },
   },

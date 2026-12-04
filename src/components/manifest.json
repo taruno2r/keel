@@ -4,7 +4,7 @@
     {
       "name": "Avatar",
       "import": "import { Avatar } from 'keel';",
-      "description": "Use an avatar to show who a person is, like the author of a comment or the signed-in user. It shows\ntheir photo, or their initials when there's no photo. Avatars come in one size, 32px.",
+      "description": "Use an avatar to show who a person is, like the author of a comment or the signed-in user. It shows\ntheir photo, or their initials when there's no photo. When the person's name isn't shown next to\nthe avatar, give it an accessible name with `alt`.",
       "props": [
         {
           "name": "src",
@@ -115,7 +115,7 @@
     {
       "name": "Button",
       "import": "import { Button } from 'keel';",
-      "description": "Use a button to trigger an action, like submitting a form, saving changes,\nor confirming a choice. Use Primary for the main action in a page or dialog,\nand Secondary for supporting actions next to it. Use Ghost for low-emphasis\nactions, and Danger for destructive actions like deleting. To take people to\nanother page, use a link instead.\n\nHover, active and focus are real browser states (`:hover`, `:active`, `:focus-visible`),\nmatching Figma's `State` = `hover` / `active` / `focused` variants. Active uses the hover\ncolours and scales the button to `--keel-interactive-active-scale-3` (not with reduced motion).\nHover and press animate over `--keel-motion-duration-1`. Figma's `disabled` property is the\n`disabled` prop; Figma only draws it with `State` = `default`, since a disabled button has no other state.",
+      "description": "Use a button to trigger an action, like submitting a form, saving changes,\nor confirming a choice. Use Primary for the main action in a page or dialog,\nand Secondary for supporting actions next to it. Use Ghost for low-emphasis\nactions, and Danger for destructive actions like deleting. To take people to\nanother page, use a link instead.",
       "props": [
         {
           "name": "variant",
@@ -195,7 +195,7 @@
     {
       "name": "Icon",
       "import": "import { Icon } from 'keel';",
-      "description": "Use an icon to support a label or action with a familiar symbol, like a chevron on a\ndropdown or a check in a confirmation. Choose the symbol with iconName, from the Icons\npage. The size is small (16px) by default; use xsmall (12px), medium (20px) or large\n(24px), or custom for any size from 12px up. When an icon is the only content of a control,\ngive the control an accessible name.",
+      "description": "Use an icon to support a label or action with a familiar symbol, like a chevron on a\ndropdown or a check in a confirmation. Choose the symbol with `name`, from Foundations /\nIcons in Storybook. The size is small (16px) by default; use xsmall (12px), medium (20px) or large\n(24px), or custom for any size from 12px up. When an icon is the only content of a control,\ngive the control an accessible name.",
       "props": [
         {
           "name": "name",
@@ -284,9 +284,97 @@
       ]
     },
     {
+      "name": "TextArea",
+      "import": "import { TextArea } from 'keel';",
+      "description": "Use a text area to let people enter longer text over several lines, like a comment, a message or\na description. For a single line, like a name or an email address, use a text field. Always give it\na clear label. Use `description` for a hint, and `error` to explain what's wrong and how to fix it.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "The text of Figma's nested Label (its `label`). Always required, so the text area has an\naccessible name; use `hideLabel` to leave it off screen."
+        },
+        {
+          "name": "hideLabel",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Figma `label` = false: hides the label. Screen readers still announce it (it becomes the text\narea's `aria-label`)."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Figma Label `required`: shows the required symbol (*) and marks the text area as required."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Figma `description` and `descriptionText`: helper text under the text area, like how much to\nwrite. Leave it out for none. It stays visible while `error` is set, under the error message, as\nin Figma."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Figma `error` = `true` and `errorText`: what's wrong and how to fix it. Setting it shows the\nerror look (danger border, background and text, and the `circle-alert` icon) and the message\ndirectly under the text area, above any description. Leave it out, or pass an empty string,\nwhen the value is valid."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Figma `disabled` = `true` (drawn only with `State` = `default` and `error` = `false`): the box is\nshown at `--keel-interactive-disabled` opacity (the label and description are not dimmed, as in\nFigma) and can't be focused, edited or resized."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma State = default, error = false, disabled = false, with Populated = false.",
+          "code": "const Default = () => <TextArea\n    label=\"Label\"\n    hideLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}} />;"
+        },
+        {
+          "name": "Populated",
+          "description": "Figma Populated = true: the text area has a value. Long text wraps and scrolls inside the box.",
+          "code": "const Populated = () => <TextArea\n    label=\"Message\"\n    hideLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultValue={'The parcel arrived two days late and the box was damaged on one corner. The items inside were fine, but the ' +\n    'packing slip was missing, so I wasn’t sure the order was complete. Could you send a copy of the invoice and ' +\n    'confirm whether the second item is still on its way? Thanks for your help.'} />;"
+        },
+        {
+          "name": "With Description",
+          "description": "Figma description = true: helper text under the text area.",
+          "code": "const WithDescription = () => <TextArea\n    label=\"Feedback\"\n    hideLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    description=\"Tell us what worked and what didn’t.\" />;"
+        },
+        {
+          "name": "Required",
+          "description": "Figma Label required = true: the required symbol, and the text area is marked as required.",
+          "code": "const Required = () => <TextArea\n    label=\"Reason for return\"\n    hideLabel={false}\n    required\n    disabled={false}\n    onChange={() => {}} />;"
+        },
+        {
+          "name": "Error",
+          "description": "Figma error = true, with its errorText. The description stays, under the error message. Hover, press or\nfocus the text area to see Figma's error + hover, active and focused variants.",
+          "code": "const ErrorState = () => <TextArea\n    label=\"Reason for return\"\n    hideLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultValue=\"Broken\"\n    description=\"Tell us what happened so we can fix it.\"\n    error=\"Add a few more details, at least 20 characters.\" />;"
+        },
+        {
+          "name": "Error, empty",
+          "description": "Figma error = true with Populated = false: a required text area left empty.",
+          "code": "const ErrorEmpty = () => <TextArea\n    label=\"Reason for return\"\n    hideLabel={false}\n    required\n    disabled={false}\n    onChange={() => {}}\n    error=\"Enter a reason for the return.\" />;"
+        },
+        {
+          "name": "Disabled",
+          "description": "Figma disabled = true: only the box is dimmed, the label keeps full opacity.",
+          "code": "const Disabled = () => <TextArea label=\"Label\" hideLabel={false} required={false} disabled onChange={() => {}} />;"
+        },
+        {
+          "name": "Hidden Label",
+          "description": "Figma label = false: no visible label. Screen readers still announce “Comment”.",
+          "code": "const HiddenLabel = () => <TextArea\n    label=\"Comment\"\n    hideLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}} />;"
+        }
+      ]
+    },
+    {
       "name": "TextField",
       "import": "import { TextField } from 'keel';",
-      "description": "Use a text field to let people enter a short piece of text on one line, like a name, an email\naddress or a search term. Always give it a clear label. Use `description` for a hint about the\nformat, and `error` to explain what's wrong and how to fix it.\n\nFigma's `inputText` and `Populated` are the field's value: pass `value` (with `onChange`) or\n`defaultValue`. Hover, active and focus are real browser states (`:hover`, `:active` and\n`:focus-visible` on the input), matching Figma's `State` = `hover` / `active` / `focused` variants.\nThey combine with `error`, as in Figma: an error field keeps its error look on hover and press, and\nshows the focus ring when focused.",
+      "description": "Use a text field to let people enter a short piece of text on one line, like a name, an email\naddress or a search term. Always give it a clear label. Use `description` for a hint about the\nformat, and `error` to explain what's wrong and how to fix it.",
       "props": [
         {
           "name": "label",

@@ -32,8 +32,8 @@ export interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, 'children'
 
 /**
  * Use an icon to support a label or action with a familiar symbol, like a chevron on a
- * dropdown or a check in a confirmation. Choose the symbol with iconName, from the Icons
- * page. The size is small (16px) by default; use xsmall (12px), medium (20px) or large
+ * dropdown or a check in a confirmation. Choose the symbol with `name`, from Foundations /
+ * Icons in Storybook. The size is small (16px) by default; use xsmall (12px), medium (20px) or large
  * (24px), or custom for any size from 12px up. When an icon is the only content of a control,
  * give the control an accessible name.
  */

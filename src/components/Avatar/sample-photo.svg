@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Stand-in photo for Avatar stories: an abstract portrait, not a real person. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fb8d9"/>
+      <stop offset="1" stop-color="#dfe7f2"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#sky)"/>
+  <circle cx="128" cy="104" r="48" fill="#5b6478"/>
+  <path d="M40 256c0-52 40-88 88-88s88 36 88 88z" fill="#5b6478"/>
+</svg>

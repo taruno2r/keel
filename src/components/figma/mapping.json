@@ -1,6 +1,19 @@
 {
   "$comment": "How Figma component properties (components.json) map to code props (../manifest.json), for the components built in code. A Figma property with no entry maps to the code prop of the same name. `code: null` marks a Figma-only property. `codeOnly` lists code props with no Figma property. Every entry needs a note saying why. Checked by `npm run components:check`.",
   "components": {
+    "Avatar": {
+      "properties": {
+        "image": {
+          "code": "src",
+          "note": "Figma's image variant switches between photo and initials; in code, passing src shows the photo, and leaving it out (or a photo that fails to load) shows the initials."
+        }
+      },
+      "codeOnly": {
+        "alt": "Who the avatar is: the photo's alt text and the accessible name of the initials. Not visible, so not in Figma.",
+        "srcSet": "Sharper copies of the photo for high-resolution screens. A browser detail with no visual difference, so not in Figma.",
+        "imgProps": "Extra attributes for the photo's <img>, like loading or crossOrigin. Browser behaviour only, so not in Figma."
+      }
+    },
     "Badge": {
       "properties": {},
       "codeOnly": {}

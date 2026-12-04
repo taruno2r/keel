@@ -1676,6 +1676,22 @@ export const tokens: Token[] = [
   },
   {
     "collection": "Accent",
+    "figmaName": "keel-color/border/danger",
+    "cssVar": "--keel-color-border-danger",
+    "type": "COLOR",
+    "values": {
+      "default": {
+        "alias": "--keel-color-tomato-700",
+        "figmaAlias": "keel-color/tomato/700"
+      },
+      "indigo": {
+        "alias": "--keel-color-tomato-700",
+        "figmaAlias": "keel-color/tomato/700"
+      }
+    }
+  },
+  {
+    "collection": "Accent",
     "figmaName": "keel-color/border/default",
     "cssVar": "--keel-color-border-default",
     "type": "COLOR",
@@ -1703,6 +1719,38 @@ export const tokens: Token[] = [
       "indigo": {
         "alias": "--keel-color-indigo-600",
         "figmaAlias": "keel-color/indigo/600"
+      }
+    }
+  },
+  {
+    "collection": "Accent",
+    "figmaName": "keel-color/border/success",
+    "cssVar": "--keel-color-border-success",
+    "type": "COLOR",
+    "values": {
+      "default": {
+        "alias": "--keel-color-phosphor-800",
+        "figmaAlias": "keel-color/phosphor/800"
+      },
+      "indigo": {
+        "alias": "--keel-color-phosphor-700",
+        "figmaAlias": "keel-color/phosphor/700"
+      }
+    }
+  },
+  {
+    "collection": "Accent",
+    "figmaName": "keel-color/border/warning",
+    "cssVar": "--keel-color-border-warning",
+    "type": "COLOR",
+    "values": {
+      "default": {
+        "alias": "--keel-color-tangerine-600",
+        "figmaAlias": "keel-color/tangerine/600"
+      },
+      "indigo": {
+        "alias": "--keel-color-tangerine-600",
+        "figmaAlias": "keel-color/tangerine/600"
       }
     }
   },
@@ -1740,6 +1788,22 @@ export const tokens: Token[] = [
   },
   {
     "collection": "Accent",
+    "figmaName": "keel-color/icon/danger",
+    "cssVar": "--keel-color-icon-danger",
+    "type": "COLOR",
+    "values": {
+      "default": {
+        "alias": "--keel-color-tomato-800",
+        "figmaAlias": "keel-color/tomato/800"
+      },
+      "indigo": {
+        "alias": "--keel-color-tomato-800",
+        "figmaAlias": "keel-color/tomato/800"
+      }
+    }
+  },
+  {
+    "collection": "Accent",
     "figmaName": "keel-color/icon/default",
     "cssVar": "--keel-color-icon-default",
     "type": "COLOR",
@@ -1772,8 +1836,8 @@ export const tokens: Token[] = [
   },
   {
     "collection": "Accent",
-    "figmaName": "keel-color/icon/on-danger",
-    "cssVar": "--keel-color-icon-on-danger",
+    "figmaName": "keel-color/icon/on-feedback",
+    "cssVar": "--keel-color-icon-on-feedback",
     "type": "COLOR",
     "values": {
       "default": {
@@ -1783,6 +1847,38 @@ export const tokens: Token[] = [
       "indigo": {
         "alias": "--keel-color-slate-50",
         "figmaAlias": "keel-color/slate/50"
+      }
+    }
+  },
+  {
+    "collection": "Accent",
+    "figmaName": "keel-color/icon/success",
+    "cssVar": "--keel-color-icon-success",
+    "type": "COLOR",
+    "values": {
+      "default": {
+        "alias": "--keel-color-phosphor-800",
+        "figmaAlias": "keel-color/phosphor/800"
+      },
+      "indigo": {
+        "alias": "--keel-color-phosphor-800",
+        "figmaAlias": "keel-color/phosphor/800"
+      }
+    }
+  },
+  {
+    "collection": "Accent",
+    "figmaName": "keel-color/icon/warning",
+    "cssVar": "--keel-color-icon-warning",
+    "type": "COLOR",
+    "values": {
+      "default": {
+        "alias": "--keel-color-tangerine-700",
+        "figmaAlias": "keel-color/tangerine/700"
+      },
+      "indigo": {
+        "alias": "--keel-color-tangerine-700",
+        "figmaAlias": "keel-color/tangerine/700"
       }
     }
   },
@@ -1857,12 +1953,12 @@ export const tokens: Token[] = [
     "type": "COLOR",
     "values": {
       "default": {
-        "alias": "--keel-color-slate-100",
-        "figmaAlias": "keel-color/slate/100"
+        "alias": "--keel-color-slate-50",
+        "figmaAlias": "keel-color/slate/50"
       },
       "indigo": {
-        "alias": "--keel-color-slate-100",
-        "figmaAlias": "keel-color/slate/100"
+        "alias": "--keel-color-indigo-50",
+        "figmaAlias": "keel-color/indigo/50"
       }
     }
   },
@@ -1905,12 +2001,12 @@ export const tokens: Token[] = [
     "type": "COLOR",
     "values": {
       "default": {
-        "alias": "--keel-color-tomato-100",
-        "figmaAlias": "keel-color/tomato/100"
+        "alias": "--keel-color-tomato-50",
+        "figmaAlias": "keel-color/tomato/50"
       },
       "indigo": {
-        "alias": "--keel-color-tomato-100",
-        "figmaAlias": "keel-color/tomato/100"
+        "alias": "--keel-color-tomato-50",
+        "figmaAlias": "keel-color/tomato/50"
       }
     }
   },
@@ -1941,8 +2037,8 @@ export const tokens: Token[] = [
         "figmaAlias": "keel-color/slate/100"
       },
       "indigo": {
-        "alias": "--keel-color-slate-100",
-        "figmaAlias": "keel-color/slate/100"
+        "alias": "--keel-color-indigo-100",
+        "figmaAlias": "keel-color/indigo/100"
       }
     }
   },
@@ -1969,12 +2065,12 @@ export const tokens: Token[] = [
     "type": "COLOR",
     "values": {
       "default": {
-        "alias": "--keel-color-phosphor-100",
-        "figmaAlias": "keel-color/phosphor/100"
+        "alias": "--keel-color-phosphor-50",
+        "figmaAlias": "keel-color/phosphor/50"
       },
       "indigo": {
-        "alias": "--keel-color-phosphor-100",
-        "figmaAlias": "keel-color/phosphor/100"
+        "alias": "--keel-color-phosphor-50",
+        "figmaAlias": "keel-color/phosphor/50"
       }
     }
   },
@@ -1985,12 +2081,12 @@ export const tokens: Token[] = [
     "type": "COLOR",
     "values": {
       "default": {
-        "alias": "--keel-color-tangerine-600",
-        "figmaAlias": "keel-color/tangerine/600"
+        "alias": "--keel-color-tangerine-700",
+        "figmaAlias": "keel-color/tangerine/700"
       },
       "indigo": {
-        "alias": "--keel-color-tangerine-600",
-        "figmaAlias": "keel-color/tangerine/600"
+        "alias": "--keel-color-tangerine-700",
+        "figmaAlias": "keel-color/tangerine/700"
       }
     }
   },
@@ -2001,12 +2097,12 @@ export const tokens: Token[] = [
     "type": "COLOR",
     "values": {
       "default": {
-        "alias": "--keel-color-tangerine-100",
-        "figmaAlias": "keel-color/tangerine/100"
+        "alias": "--keel-color-tangerine-50",
+        "figmaAlias": "keel-color/tangerine/50"
       },
       "indigo": {
-        "alias": "--keel-color-tangerine-100",
-        "figmaAlias": "keel-color/tangerine/100"
+        "alias": "--keel-color-tangerine-50",
+        "figmaAlias": "keel-color/tangerine/50"
       }
     }
   },
@@ -2023,6 +2119,22 @@ export const tokens: Token[] = [
       "indigo": {
         "alias": "--keel-color-indigo-800",
         "figmaAlias": "keel-color/indigo/800"
+      }
+    }
+  },
+  {
+    "collection": "Accent",
+    "figmaName": "keel-color/text/accent-hover",
+    "cssVar": "--keel-color-text-accent-hover",
+    "type": "COLOR",
+    "values": {
+      "default": {
+        "alias": "--keel-color-slate-500",
+        "figmaAlias": "keel-color/slate/500"
+      },
+      "indigo": {
+        "alias": "--keel-color-indigo-500",
+        "figmaAlias": "keel-color/indigo/500"
       }
     }
   },
@@ -2101,8 +2213,8 @@ export const tokens: Token[] = [
         "figmaAlias": "keel-color/phosphor/800"
       },
       "indigo": {
-        "alias": "--keel-color-phosphor-700",
-        "figmaAlias": "keel-color/phosphor/700"
+        "alias": "--keel-color-phosphor-800",
+        "figmaAlias": "keel-color/phosphor/800"
       }
     }
   },
@@ -2117,8 +2229,8 @@ export const tokens: Token[] = [
         "figmaAlias": "keel-color/tangerine/700"
       },
       "indigo": {
-        "alias": "--keel-color-tangerine-800",
-        "figmaAlias": "keel-color/tangerine/800"
+        "alias": "--keel-color-tangerine-700",
+        "figmaAlias": "keel-color/tangerine/700"
       }
     }
   },

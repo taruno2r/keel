@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-11-27T10:31:32.111Z"
+    "exportedAt": "2026-12-04T06:28:59.812Z"
   },
   "collections": [
     {
@@ -1388,7 +1388,7 @@
               "alias": "keel-color/slate/100"
             },
             "Indigo": {
-              "alias": "keel-color/slate/100"
+              "alias": "keel-color/indigo/100"
             }
           }
         },
@@ -1397,10 +1397,10 @@
           "type": "COLOR",
           "values": {
             "Default": {
-              "alias": "keel-color/slate/100"
+              "alias": "keel-color/slate/50"
             },
             "Indigo": {
-              "alias": "keel-color/slate/100"
+              "alias": "keel-color/indigo/50"
             }
           }
         },
@@ -1441,6 +1441,18 @@
           }
         },
         {
+          "name": "keel-color/text/accent-hover",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "keel-color/slate/500"
+            },
+            "Indigo": {
+              "alias": "keel-color/indigo/500"
+            }
+          }
+        },
+        {
           "name": "keel-color/text/success",
           "type": "COLOR",
           "values": {
@@ -1448,7 +1460,19 @@
               "alias": "keel-color/phosphor/800"
             },
             "Indigo": {
-              "alias": "keel-color/phosphor/700"
+              "alias": "keel-color/phosphor/800"
+            }
+          }
+        },
+        {
+          "name": "keel-color/icon/success",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "keel-color/phosphor/800"
+            },
+            "Indigo": {
+              "alias": "keel-color/phosphor/800"
             }
           }
         },
@@ -1460,12 +1484,36 @@
               "alias": "keel-color/tangerine/700"
             },
             "Indigo": {
-              "alias": "keel-color/tangerine/800"
+              "alias": "keel-color/tangerine/700"
+            }
+          }
+        },
+        {
+          "name": "keel-color/icon/warning",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "keel-color/tangerine/700"
+            },
+            "Indigo": {
+              "alias": "keel-color/tangerine/700"
             }
           }
         },
         {
           "name": "keel-color/text/danger",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "keel-color/tomato/800"
+            },
+            "Indigo": {
+              "alias": "keel-color/tomato/800"
+            }
+          }
+        },
+        {
+          "name": "keel-color/icon/danger",
           "type": "COLOR",
           "values": {
             "Default": {
@@ -1485,6 +1533,42 @@
             },
             "Indigo": {
               "alias": "keel-color/slate/300"
+            }
+          }
+        },
+        {
+          "name": "keel-color/border/success",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "keel-color/phosphor/800"
+            },
+            "Indigo": {
+              "alias": "keel-color/phosphor/700"
+            }
+          }
+        },
+        {
+          "name": "keel-color/border/warning",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "keel-color/tangerine/600"
+            },
+            "Indigo": {
+              "alias": "keel-color/tangerine/600"
+            }
+          }
+        },
+        {
+          "name": "keel-color/border/danger",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "keel-color/tomato/700"
+            },
+            "Indigo": {
+              "alias": "keel-color/tomato/700"
             }
           }
         },
@@ -1525,7 +1609,7 @@
           }
         },
         {
-          "name": "keel-color/icon/on-danger",
+          "name": "keel-color/icon/on-feedback",
           "type": "COLOR",
           "values": {
             "Default": {
@@ -1549,18 +1633,6 @@
           }
         },
         {
-          "name": "keel-color/surface/accent-subtle",
-          "type": "COLOR",
-          "values": {
-            "Default": {
-              "alias": "keel-color/slate/100"
-            },
-            "Indigo": {
-              "alias": "keel-color/indigo/100"
-            }
-          }
-        },
-        {
           "name": "keel-color/surface/accent-hover",
           "type": "COLOR",
           "values": {
@@ -1569,6 +1641,18 @@
             },
             "Indigo": {
               "alias": "keel-color/indigo/500"
+            }
+          }
+        },
+        {
+          "name": "keel-color/surface/accent-subtle",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "keel-color/slate/100"
+            },
+            "Indigo": {
+              "alias": "keel-color/indigo/100"
             }
           }
         },
@@ -1589,10 +1673,10 @@
           "type": "COLOR",
           "values": {
             "Default": {
-              "alias": "keel-color/phosphor/100"
+              "alias": "keel-color/phosphor/50"
             },
             "Indigo": {
-              "alias": "keel-color/phosphor/100"
+              "alias": "keel-color/phosphor/50"
             }
           }
         },
@@ -1601,10 +1685,10 @@
           "type": "COLOR",
           "values": {
             "Default": {
-              "alias": "keel-color/tangerine/600"
+              "alias": "keel-color/tangerine/700"
             },
             "Indigo": {
-              "alias": "keel-color/tangerine/600"
+              "alias": "keel-color/tangerine/700"
             }
           }
         },
@@ -1613,10 +1697,10 @@
           "type": "COLOR",
           "values": {
             "Default": {
-              "alias": "keel-color/tangerine/100"
+              "alias": "keel-color/tangerine/50"
             },
             "Indigo": {
-              "alias": "keel-color/tangerine/100"
+              "alias": "keel-color/tangerine/50"
             }
           }
         },
@@ -1637,10 +1721,10 @@
           "type": "COLOR",
           "values": {
             "Default": {
-              "alias": "keel-color/tomato/100"
+              "alias": "keel-color/tomato/50"
             },
             "Indigo": {
-              "alias": "keel-color/tomato/100"
+              "alias": "keel-color/tomato/50"
             }
           }
         },
@@ -1910,20 +1994,20 @@
           }
         },
         {
-          "name": "keel-interactive/focus-ring/offset",
-          "type": "FLOAT",
-          "values": {
-            "Mode 1": {
-              "alias": "keel-scale/2"
-            }
-          }
-        },
-        {
           "name": "keel-interactive/active/scale-1",
           "type": "FLOAT",
           "values": {
             "Mode 1": {
               "value": 0.9300000071525574
+            }
+          }
+        },
+        {
+          "name": "keel-interactive/focus-ring/offset",
+          "type": "FLOAT",
+          "values": {
+            "Mode 1": {
+              "alias": "keel-scale/2"
             }
           }
         },

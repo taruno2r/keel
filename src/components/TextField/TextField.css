@@ -1,0 +1,103 @@
+/*
+ * TextField: Figma Keel, component set "TextField" (TextField page, node 5043:203).
+ * Label, input and helper or error text stack with spacing/1x between them.
+ */
+.keel-text-field {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--keel-spacing-1x);
+  /* Figma's component is a fixed 328px wide; in code the field fills its container instead. */
+  width: 100%;
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+}
+
+/* Figma "Input": a 1px border that counts toward the size (so the field is 46px tall), padding of
+   spacing/3x (top and bottom) and spacing/2x (sides), and items spacing/2x apart. */
+.keel-text-field__input {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--keel-spacing-2x);
+  width: 100%;
+  padding: var(--keel-spacing-3x) var(--keel-spacing-2x);
+  border: var(--keel-border-width-sm) solid var(--keel-color-border-default);
+  border-radius: var(--keel-border-radius-lg);
+  background: transparent;
+  cursor: text;
+}
+
+/* Figma "Input Text": Typography/Body/Medium in text/primary, cut off with an ellipsis when too long. */
+.keel-text-field__control {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--keel-color-text-primary);
+  font: inherit;
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+  text-overflow: ellipsis;
+}
+
+.keel-text-field__icon {
+  flex: none;
+}
+
+/* Figma "Helper Text" (description) and "Error Text": Typography/Body/XSmall. */
+.keel-text-field__description,
+.keel-text-field__error {
+  margin: 0;
+  font-size: var(--keel-typography-font-size-12);
+  line-height: var(--keel-typography-line-height-16);
+}
+.keel-text-field__description {
+  color: var(--keel-color-text-secondary);
+}
+.keel-text-field__error {
+  color: var(--keel-color-text-danger);
+}
+
+/* State = hover and active: the input fills with surface/page-hover (Figma draws both the same). With
+   error = true, Figma keeps the error look on hover and press, so the :not() selectors leave it alone. */
+.keel-text-field:not(.keel-text-field--disabled):not(.keel-text-field--error) .keel-text-field__input:hover,
+.keel-text-field:not(.keel-text-field--disabled):not(.keel-text-field--error) .keel-text-field__input:active {
+  background: var(--keel-color-surface-page-hover);
+}
+
+/* State = focused: Figma "Focus Ring" sits interactive/focus-ring/offset (2px) outside the input, with an
+   OUTSIDE stroke of interactive/focus-ring/width in border/focus and corners of interactive/focus-ring/radius/lg
+   (radius/lg + offset = 10px). The input's own border stays border/default. The outline follows the input's
+   radius plus the offset, so the browser draws those corners itself. Browsers treat a text input as
+   :focus-visible however it was focused (click or keyboard), so the ring shows whenever people can type.
+   With error = true, Figma draws the same ring around the danger border. */
+.keel-text-field__input:has(.keel-text-field__control:focus-visible) {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}
+
+/* error = true (its own Figma property, alongside State): surface/danger-subtle fill, border/danger stroke,
+   text/danger input text, and the circle-alert icon (medium, icon/danger) after the text. */
+.keel-text-field--error .keel-text-field__input {
+  border-color: var(--keel-color-border-danger);
+  background: var(--keel-color-surface-danger-subtle);
+}
+.keel-text-field--error .keel-text-field__control {
+  color: var(--keel-color-text-danger);
+}
+
+/* disabled = true (its own Figma property, drawn only with State = default, error = false): only the input
+   is at layer opacity interactive/disabled (Figma binds the Input frame's opacity to it); the label and
+   helper text keep full opacity. No hover (the :not() selectors above). */
+.keel-text-field--disabled .keel-text-field__input {
+  opacity: var(--keel-interactive-disabled);
+  cursor: not-allowed;
+}
+.keel-text-field--disabled .keel-text-field__control {
+  cursor: not-allowed;
+}

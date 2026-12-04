@@ -9,6 +9,11 @@ description of when to use it, its props (type, allowed values, default) and exa
 `IconName` take one of the names in its `iconNames` list. Import components only from the package entry
 point: `import { Button } from 'keel'` (inside this repo, `src/index.ts`).
 
+To build from a Figma design, `src/components/figma/components.json` lists the same components as Figma has
+them, with their properties, and `src/components/figma/mapping.json` says how those map to code props (Figma's
+`State` is a browser state, `Populated` is the field's value, and so on). A Figma component that isn't in these
+files isn't built yet: don't invent it, say it's missing.
+
 While Storybook is running (`npm run storybook`), the same information is available from its MCP server at
 `http://localhost:6006/mcp`, set up in `.mcp.json`.
 
@@ -17,4 +22,4 @@ don't restyle components: if one can't do what you need, say so instead of worki
 
 ## After changing a component
 
-Run `npm run manifest` to regenerate the manifest, then `npm run manifest:check`.
+Run `npm run manifest` to regenerate the manifest, then `npm run manifest:check` and `npm run components:check`.

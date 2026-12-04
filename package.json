@@ -18,7 +18,9 @@
     "build-storybook": "storybook build",
     "test-storybook": "vitest --project=storybook --run",
     "manifest": "node scripts/build-manifest.mjs",
-    "manifest:check": "node scripts/build-manifest.mjs --check"
+    "manifest:check": "node scripts/build-manifest.mjs --check",
+    "components:check": "node scripts/check-components.mjs",
+    "components:export": "node scripts/components-export.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

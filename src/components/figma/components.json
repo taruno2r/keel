@@ -1,0 +1,296 @@
+{
+  "source": {
+    "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
+    "exportedAt": "2026-12-04T08:20:42.926Z"
+  },
+  "components": [
+    {
+      "name": "Badge",
+      "page": "Badge",
+      "nodeId": "10370:2850",
+      "key": "5947b12d7d6207abc03cc442bad0d4c1c2518674",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Badge"
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "accent",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "default"
+        }
+      ],
+      "variants": [
+        "variant=accent",
+        "variant=danger",
+        "variant=default",
+        "variant=success",
+        "variant=warning"
+      ]
+    },
+    {
+      "name": "Button",
+      "page": "Button",
+      "nodeId": "5032:51",
+      "key": "897301f979fae23e5bea427e268849fa42921a2b",
+      "properties": [
+        {
+          "name": "State",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "hover",
+            "active",
+            "focused"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "iconLeft",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "iconRight",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Label"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "options": [
+            "primary",
+            "secondary",
+            "ghost",
+            "danger"
+          ],
+          "default": "primary"
+        }
+      ],
+      "description": "Use a button to trigger an action, like submitting a form, saving changes, or confirming a choice. Use Primary for the main action in a page or dialog, and Secondary for supporting actions next to it. Use Ghost for low-emphasis actions, and Danger for destructive actions like deleting. To take people to another page, use a link instead.",
+      "variants": [
+        "variant=danger, size=large, disabled=false, State=active",
+        "variant=danger, size=large, disabled=false, State=default",
+        "variant=danger, size=large, disabled=false, State=focused",
+        "variant=danger, size=large, disabled=false, State=hover",
+        "variant=danger, size=large, disabled=true, State=default",
+        "variant=danger, size=medium, disabled=false, State=active",
+        "variant=danger, size=medium, disabled=false, State=default",
+        "variant=danger, size=medium, disabled=false, State=focused",
+        "variant=danger, size=medium, disabled=false, State=hover",
+        "variant=danger, size=medium, disabled=true, State=default",
+        "variant=danger, size=small, disabled=false, State=active",
+        "variant=danger, size=small, disabled=false, State=default",
+        "variant=danger, size=small, disabled=false, State=focused",
+        "variant=danger, size=small, disabled=false, State=hover",
+        "variant=danger, size=small, disabled=true, State=default",
+        "variant=ghost, size=large, disabled=false, State=active",
+        "variant=ghost, size=large, disabled=false, State=default",
+        "variant=ghost, size=large, disabled=false, State=focused",
+        "variant=ghost, size=large, disabled=false, State=hover",
+        "variant=ghost, size=large, disabled=true, State=default",
+        "variant=ghost, size=medium, disabled=false, State=active",
+        "variant=ghost, size=medium, disabled=false, State=default",
+        "variant=ghost, size=medium, disabled=false, State=focused",
+        "variant=ghost, size=medium, disabled=false, State=hover",
+        "variant=ghost, size=medium, disabled=true, State=default",
+        "variant=ghost, size=small, disabled=false, State=active",
+        "variant=ghost, size=small, disabled=false, State=default",
+        "variant=ghost, size=small, disabled=false, State=focused",
+        "variant=ghost, size=small, disabled=false, State=hover",
+        "variant=ghost, size=small, disabled=true, State=default",
+        "variant=primary, size=large, disabled=false, State=active",
+        "variant=primary, size=large, disabled=false, State=default",
+        "variant=primary, size=large, disabled=false, State=focused",
+        "variant=primary, size=large, disabled=false, State=hover",
+        "variant=primary, size=large, disabled=true, State=default",
+        "variant=primary, size=medium, disabled=false, State=active",
+        "variant=primary, size=medium, disabled=false, State=default",
+        "variant=primary, size=medium, disabled=false, State=focused",
+        "variant=primary, size=medium, disabled=false, State=hover",
+        "variant=primary, size=medium, disabled=true, State=default",
+        "variant=primary, size=small, disabled=false, State=active",
+        "variant=primary, size=small, disabled=false, State=default",
+        "variant=primary, size=small, disabled=false, State=focused",
+        "variant=primary, size=small, disabled=false, State=hover",
+        "variant=primary, size=small, disabled=true, State=default",
+        "variant=secondary, size=large, disabled=false, State=active",
+        "variant=secondary, size=large, disabled=false, State=default",
+        "variant=secondary, size=large, disabled=false, State=focused",
+        "variant=secondary, size=large, disabled=false, State=hover",
+        "variant=secondary, size=large, disabled=true, State=default",
+        "variant=secondary, size=medium, disabled=false, State=active",
+        "variant=secondary, size=medium, disabled=false, State=default",
+        "variant=secondary, size=medium, disabled=false, State=focused",
+        "variant=secondary, size=medium, disabled=false, State=hover",
+        "variant=secondary, size=medium, disabled=true, State=default",
+        "variant=secondary, size=small, disabled=false, State=active",
+        "variant=secondary, size=small, disabled=false, State=default",
+        "variant=secondary, size=small, disabled=false, State=focused",
+        "variant=secondary, size=small, disabled=false, State=hover",
+        "variant=secondary, size=small, disabled=true, State=default"
+      ]
+    },
+    {
+      "name": "Icon",
+      "page": "Icon",
+      "nodeId": "10289:849",
+      "key": "71bb0decc6bfd413cd5668f0f1d8d4e1698efcab",
+      "properties": [
+        {
+          "name": "name",
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/arrow-right"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "xsmall",
+            "small",
+            "medium",
+            "large",
+            "custom"
+          ],
+          "default": "small"
+        }
+      ],
+      "description": "Use an icon to support a label or action with a familiar symbol, like a chevron on a dropdown or a check in a confirmation. Choose the symbol with iconName, from the Icons page. The size is small (16px) by default; use xsmall (12px), medium (20px) or large (24px), or custom for any size from 12px up. When an icon is the only content of a control, give the control an accessible name.",
+      "variants": [
+        "size=custom",
+        "size=large",
+        "size=medium",
+        "size=small",
+        "size=xsmall"
+      ]
+    },
+    {
+      "name": "Label",
+      "page": "Label",
+      "nodeId": "10454:279",
+      "key": "05cee9471554034bcbc9b70018b1f526d7741d97",
+      "properties": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Label"
+        },
+        {
+          "name": "required",
+          "type": "BOOLEAN",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "TextField",
+      "page": "TextField",
+      "nodeId": "5043:203",
+      "key": "8a56de9911febc3a59a9abfb3ac24d50891d9a73",
+      "properties": [
+        {
+          "name": "Populated",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "State",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "hover",
+            "active",
+            "focused"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "description",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "descriptionText",
+          "type": "TEXT",
+          "default": "Description Text"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "error",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "errorText",
+          "type": "TEXT",
+          "default": "Error Text"
+        },
+        {
+          "name": "inputText",
+          "type": "TEXT",
+          "default": "Input Text"
+        },
+        {
+          "name": "label",
+          "type": "BOOLEAN",
+          "default": true
+        }
+      ],
+      "variants": [
+        "State=active, disabled=false, error=false",
+        "State=active, disabled=false, error=true",
+        "State=default, disabled=false, error=false",
+        "State=default, disabled=false, error=true",
+        "State=default, disabled=true, error=false",
+        "State=focused, disabled=false, error=false",
+        "State=focused, disabled=false, error=true",
+        "State=hover, disabled=false, error=false",
+        "State=hover, disabled=false, error=true"
+      ]
+    }
+  ]
+}

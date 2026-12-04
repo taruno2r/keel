@@ -121,6 +121,10 @@ async function readNode(node, variant, issues) {
   if (node.type === 'INSTANCE') {
     const main = await node.getMainComponentAsync();
     r.instanceOf = main ? (main.parent && main.parent.type === 'COMPONENT_SET' ? `${main.parent.name} (${main.name})` : main.name) : null;
+    if (node.isExposedInstance) {
+      r.exposed = true;
+      issues.push(`${variant} › ${node.name}: nested instance is exposed, so all of ${r.instanceOf}'s properties (like its size) can be changed from the parent`);
+    }
     return r; // Its insides belong to the nested component.
   }
   if ('children' in node) {

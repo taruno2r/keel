@@ -253,6 +253,89 @@
       ]
     },
     {
+      "name": "IconButton",
+      "import": "import { IconButton } from 'keel';",
+      "description": "Use an icon button for a common action that a familiar icon explains on its own, like copying, closing\nor opening a menu, when there isn't room for a label. Use Primary for the main action, Ghost for\nlow-emphasis actions, like the tools in a toolbar, and Danger for destructive actions, like deleting.\nAlways give it a label that says what it does, for screen readers. When the icon might not be clear,\nuse a button with a visible label instead.",
+      "props": [
+        {
+          "name": "iconName",
+          "type": "IconName",
+          "required": true,
+          "description": "Same as Figma `iconName`: the icon to show. Figma's default is `copy`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What the button does, like “Copy link” or “Close”. Screen readers announce it as the button's name,\nsince there's no visible text. Not in Figma."
+        },
+        {
+          "name": "variant",
+          "type": "'primary' | 'ghost' | 'danger'",
+          "required": false,
+          "default": "'primary'",
+          "description": "Same as Figma `variant`. `primary` for the main action, `ghost` for low-emphasis actions, like the\ntools in a toolbar, and `danger` for destructive actions, like deleting."
+        },
+        {
+          "name": "size",
+          "type": "'small' | 'medium' | 'large'",
+          "required": false,
+          "default": "'small'",
+          "description": "Same as Figma `size`: `small` (32px square), `medium` (40px) or `large` (48px)."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Same as Figma `disabled` (its own property, separate from `State`): shown at\n`--keel-interactive-disabled` opacity, with no hover, press or focus. A disabled button can't be\nfocused or clicked, so say nearby why the action is unavailable."
+        },
+        {
+          "name": "type",
+          "type": "'button' | 'submit' | 'reset'",
+          "required": false,
+          "default": "'button'",
+          "description": ""
+        }
+      ],
+      "examples": [
+        {
+          "name": "Primary",
+          "description": "Figma variant = primary, size = small, with Figma's default icon. Hover, press or Tab to it for the\nhover, active and focused states.",
+          "code": "const Primary = () => <IconButton\n    iconName=\"copy\"\n    label=\"Copy link\"\n    variant=\"primary\"\n    size=\"small\"\n    disabled={false}\n    onClick={() => {}} />;"
+        },
+        {
+          "name": "Ghost",
+          "description": "Figma variant = ghost.",
+          "code": "const Ghost = () => <IconButton\n    iconName=\"copy\"\n    label=\"Copy link\"\n    variant=\"ghost\"\n    size=\"small\"\n    disabled={false}\n    onClick={() => {}} />;"
+        },
+        {
+          "name": "Danger",
+          "description": "Figma variant = danger, for a destructive action.",
+          "code": "const Danger = () => <IconButton\n    iconName=\"trash-2\"\n    label=\"Delete\"\n    variant=\"danger\"\n    size=\"small\"\n    disabled={false}\n    onClick={() => {}} />;"
+        },
+        {
+          "name": "Sizes",
+          "description": "Figma size = small (32px), medium (40px) and large (48px), with 16, 20 and 24px icons.",
+          "code": "const Sizes = () => <div\n    style={{ display: 'flex', alignItems: 'center', gap: 'var(--keel-spacing-2x)' }}>\n    <IconButton\n        iconName=\"copy\"\n        label=\"Copy link\"\n        variant=\"primary\"\n        disabled={false}\n        onClick={() => {}}\n        size=\"small\" />\n    <IconButton\n        iconName=\"copy\"\n        label=\"Copy link\"\n        variant=\"primary\"\n        disabled={false}\n        onClick={() => {}}\n        size=\"medium\" />\n    <IconButton\n        iconName=\"copy\"\n        label=\"Copy link\"\n        variant=\"primary\"\n        disabled={false}\n        onClick={() => {}}\n        size=\"large\" />\n</div>;"
+        },
+        {
+          "name": "Disabled",
+          "description": "Figma disabled = true, for every variant.",
+          "code": "const Disabled = () => <div\n    style={{ display: 'flex', alignItems: 'center', gap: 'var(--keel-spacing-2x)' }}>\n    <IconButton\n        iconName=\"copy\"\n        label=\"Copy link\"\n        size=\"small\"\n        disabled\n        onClick={() => {}}\n        variant=\"primary\" />\n    <IconButton\n        iconName=\"copy\"\n        label=\"Copy link\"\n        size=\"small\"\n        disabled\n        onClick={() => {}}\n        variant=\"ghost\" />\n    <IconButton\n        iconName=\"copy\"\n        label=\"Copy link\"\n        size=\"small\"\n        disabled\n        onClick={() => {}}\n        variant=\"danger\" />\n</div>;"
+        },
+        {
+          "name": "All Variants",
+          "description": "Every Figma variant and size side by side.",
+          "code": "const AllVariants = (args) => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', alignItems: 'center', gap: 'var(--keel-spacing-2x)' }}>\n    {(['primary', 'ghost', 'danger'] as const).flatMap((variant) =>\n      (['small', 'medium', 'large'] as const).map((size) => (\n        <IconButton key={`${variant}-${size}`} {...args} variant={variant} size={size} />\n      )),\n    )}\n  </div>\n);"
+        },
+        {
+          "name": "Toolbar",
+          "description": "A ghost toolbar: low-emphasis actions that each explain themselves with an icon.",
+          "code": "const Toolbar = () => <div\n    role=\"toolbar\"\n    aria-label=\"Text formatting\"\n    style={{ display: 'flex', gap: 'var(--keel-spacing-1x)' }}>\n    <IconButton\n        size=\"small\"\n        disabled={false}\n        onClick={() => {}}\n        variant=\"ghost\"\n        iconName=\"copy\"\n        label=\"Copy\" />\n    <IconButton\n        size=\"small\"\n        disabled={false}\n        onClick={() => {}}\n        variant=\"ghost\"\n        iconName=\"search\"\n        label=\"Search\" />\n    <IconButton\n        size=\"small\"\n        disabled={false}\n        onClick={() => {}}\n        variant=\"ghost\"\n        iconName=\"chevron-down\"\n        label=\"More options\" />\n</div>;"
+        }
+      ]
+    },
+    {
       "name": "Label",
       "import": "import { Label } from 'keel';",
       "description": "Use a label to name a form field, like a text field. Keep it short and specific, and use\n`required` to mark fields people must fill in. Point it at its field with `htmlFor` so that\nclicking the label focuses the field and screen readers read it out.",

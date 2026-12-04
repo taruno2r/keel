@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-04T10:41:59.968Z"
+    "exportedAt": "2026-12-04T16:45:57.356Z"
   },
   "components": [
     {
@@ -222,6 +222,107 @@
         "size=medium",
         "size=small",
         "size=xsmall"
+      ]
+    },
+    {
+      "name": "IconButton",
+      "page": "IconButton",
+      "nodeId": "10454:693",
+      "key": "7ac25ae6911784fcf5cb329c9707591ede30bad3",
+      "properties": [
+        {
+          "name": "State",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "hover",
+            "active",
+            "focused"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "iconName",
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/copy"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "options": [
+            "primary",
+            "ghost",
+            "danger"
+          ],
+          "default": "primary"
+        }
+      ],
+      "description": "Use an icon button for a common action that a familiar icon explains on its own, like copying, closing or opening a menu, when there isn’t room for a label. Use Primary for the main action, Ghost for low-emphasis actions, like the tools in a toolbar, and Danger for destructive actions, like deleting. Always give it a name that says what it does, for screen readers. When the icon might not be clear, use a button with a visible label instead.",
+      "variants": [
+        "variant=danger, size=large, State=active, disabled=false",
+        "variant=danger, size=large, State=default, disabled=false",
+        "variant=danger, size=large, State=default, disabled=true",
+        "variant=danger, size=large, State=focused, disabled=false",
+        "variant=danger, size=large, State=hover, disabled=false",
+        "variant=danger, size=medium, State=active, disabled=false",
+        "variant=danger, size=medium, State=default, disabled=false",
+        "variant=danger, size=medium, State=default, disabled=true",
+        "variant=danger, size=medium, State=focused, disabled=false",
+        "variant=danger, size=medium, State=hover, disabled=false",
+        "variant=danger, size=small, State=active, disabled=false",
+        "variant=danger, size=small, State=default, disabled=false",
+        "variant=danger, size=small, State=default, disabled=true",
+        "variant=danger, size=small, State=focused, disabled=false",
+        "variant=danger, size=small, State=hover, disabled=false",
+        "variant=ghost, size=large, State=active, disabled=false",
+        "variant=ghost, size=large, State=default, disabled=false",
+        "variant=ghost, size=large, State=default, disabled=true",
+        "variant=ghost, size=large, State=focused, disabled=false",
+        "variant=ghost, size=large, State=hover, disabled=false",
+        "variant=ghost, size=medium, State=active, disabled=false",
+        "variant=ghost, size=medium, State=default, disabled=false",
+        "variant=ghost, size=medium, State=default, disabled=true",
+        "variant=ghost, size=medium, State=focused, disabled=false",
+        "variant=ghost, size=medium, State=hover, disabled=false",
+        "variant=ghost, size=small, State=active, disabled=false",
+        "variant=ghost, size=small, State=default, disabled=false",
+        "variant=ghost, size=small, State=default, disabled=true",
+        "variant=ghost, size=small, State=focused, disabled=false",
+        "variant=ghost, size=small, State=hover, disabled=false",
+        "variant=primary, size=large, State=active, disabled=false",
+        "variant=primary, size=large, State=default, disabled=false",
+        "variant=primary, size=large, State=default, disabled=true",
+        "variant=primary, size=large, State=focused, disabled=false",
+        "variant=primary, size=large, State=hover, disabled=false",
+        "variant=primary, size=medium, State=active, disabled=false",
+        "variant=primary, size=medium, State=default, disabled=false",
+        "variant=primary, size=medium, State=default, disabled=true",
+        "variant=primary, size=medium, State=focused, disabled=false",
+        "variant=primary, size=medium, State=hover, disabled=false",
+        "variant=primary, size=small, State=active, disabled=false",
+        "variant=primary, size=small, State=default, disabled=false",
+        "variant=primary, size=small, State=default, disabled=true",
+        "variant=primary, size=small, State=focused, disabled=false",
+        "variant=primary, size=small, State=hover, disabled=false"
       ]
     },
     {

@@ -54,6 +54,22 @@
         "label": "Accessible name for an icon that means something on its own. Not visible, so not in Figma."
       }
     },
+    "IconButton": {
+      "properties": {
+        "iconName": {
+          "code": "iconName",
+          "note": "Figma swaps an icon component from the Icons page; code takes the icon name."
+        },
+        "State": {
+          "code": null,
+          "note": "Hover, active and focused are browser states (:hover, :active, :focus-visible)."
+        }
+      },
+      "codeOnly": {
+        "label": "The accessible name screen readers announce, since the button has no visible text. Not visible, so not in Figma.",
+        "type": "The HTML button type (button, submit or reset). Not a design property."
+      }
+    },
     "Label": {
       "properties": {},
       "codeOnly": {}

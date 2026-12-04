@@ -1,0 +1,95 @@
+/*
+ * IconButton: Figma Keel, component set "IconButton" (IconButton page, node 10454:693).
+ * A square Button with only an icon: the same radius, colours, hover, press, focus ring and disabled look.
+ */
+.keel-icon-button {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: var(--keel-border-radius-lg);
+  background: transparent;
+  cursor: pointer;
+  /* Hover and press animate over motion/duration-1, as on Button. */
+  transition:
+    background-color var(--keel-motion-duration-1),
+    transform var(--keel-motion-duration-1);
+}
+
+/* size: a fixed square (plain px, like Button's heights). The icon size is set per size in IconButton.tsx. */
+.keel-icon-button--small {
+  width: 32px;
+  height: 32px;
+}
+.keel-icon-button--medium {
+  width: 40px;
+  height: 40px;
+}
+.keel-icon-button--large {
+  width: 48px;
+  height: 48px;
+}
+
+/* variant (State = default, then State = hover / active: Figma's active variants use the hover colours).
+   Icon colour per variant, unchanged on hover and focus: icon/on-accent on primary, icon/on-feedback on
+   danger, and icon/default (the Icon default) on ghost. */
+.keel-icon-button--primary {
+  background: var(--keel-color-surface-accent);
+}
+.keel-icon-button--primary .keel-icon-button__icon {
+  color: var(--keel-color-icon-on-accent);
+}
+.keel-icon-button--primary:hover:not(:disabled),
+.keel-icon-button--primary:active:not(:disabled) {
+  background: var(--keel-color-surface-accent-hover);
+}
+
+.keel-icon-button--danger {
+  background: var(--keel-color-surface-danger);
+}
+.keel-icon-button--danger .keel-icon-button__icon {
+  color: var(--keel-color-icon-on-feedback);
+}
+.keel-icon-button--danger:hover:not(:disabled),
+.keel-icon-button--danger:active:not(:disabled) {
+  background: var(--keel-color-surface-danger-hover);
+}
+
+.keel-icon-button--ghost:hover:not(:disabled),
+.keel-icon-button--ghost:active:not(:disabled) {
+  background: var(--keel-color-surface-page-hover);
+}
+
+/* State = active: pressing also scales the button down to interactive/active/scale-3, as on Button.
+   Code-only (Figma can't bind a variable to scale), and turned off for reduced motion. */
+.keel-icon-button:active:not(:disabled) {
+  transform: scale(var(--keel-interactive-active-scale-3));
+}
+@media (prefers-reduced-motion: reduce) {
+  .keel-icon-button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* disabled = true (drawn only with State = default): the default look at layer opacity interactive/disabled.
+   No hover or press (the :not(:disabled) selectors above). */
+.keel-icon-button:disabled {
+  opacity: var(--keel-interactive-disabled);
+  cursor: not-allowed;
+}
+
+/* State = focused: Figma "Focus Ring", the same as Button's: interactive/focus-ring/offset (2px) outside the
+   button, interactive/focus-ring/width in border/focus, corners interactive/focus-ring/radius/lg (radius/lg +
+   offset). The outline follows the button's radius plus the offset, so the browser draws those corners. */
+.keel-icon-button:focus {
+  outline: none;
+}
+.keel-icon-button:focus-visible {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}

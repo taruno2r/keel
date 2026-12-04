@@ -54,6 +54,11 @@ never assume what changed.
   - Tokens the component doesn't need (an `Avatar/background` token).
 - **Properties.** Names and values make sense in code (`image` = `yes`/`no` should be `true`/`false`). Capitalised
   Figma-only properties (`State`, `Populated`) are on purpose: don't ask to rename them.
+- **Nested components.** A nested instance with "expose nested instance" on shows **all** its properties in the
+  parent's panel, so designers can change things code fixes (Button's nested Icon exposed `size`, letting a small
+  button get a large icon). To let designers swap an icon, put the icon itself (`Icon/<name>`) at a fixed size and
+  add an `INSTANCE_SWAP` property on the parent, as IconButton does (`iconName`). Check `isExposedInstance` on
+  nested instances.
 - **Variants.** Which combinations are drawn (disabled only with `State` = `default`)? Decide what code does for
   the rest.
 - **Text.** Every text layer uses a Keel text style.
@@ -207,5 +212,8 @@ Wait for the user. When they ask to ship:
   128px and Figma was fixed to match.
 - **Resizing:** TextArea resizes both ways (`resize: both` on the box, `overflow: hidden`, min 80×80px, no
   maximum), and a click on the resize corner mustn't move focus into the text.
+- **Exposed nested instances (Button, 2026-12):** Button's `IconLeft`/`IconRight` are exposed Icon instances, so
+  Figma lets designers set the icon's size independently of the button and break it. Code ties the icon size to the
+  button size. IconButton's structure (the icon itself plus an `INSTANCE_SWAP` on the parent) avoids it.
 - **Storybook index:** a new story file sometimes isn't picked up until Storybook restarts.
 - **Default branch:** it's `master`. `gh pr create --base main` fails.

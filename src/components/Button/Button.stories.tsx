@@ -15,9 +15,7 @@ const meta = {
           'Use a button to trigger an action, like submitting a form, saving changes, or confirming a choice. ' +
           'Use **Primary** for the main action in a page or dialog, and **Secondary** for supporting actions next to it. ' +
           'Use **Ghost** for low-emphasis actions, and **Danger** for destructive actions like deleting. ' +
-          'To take people to another page, use a link instead.\n\n' +
-          'Hover, press and keyboard focus are real browser states: hover the button, press and hold it to see it scale down, or press Tab to see the focus ring. ' +
-          'Figma’s `disabled` property is the `disabled` prop.',
+          'To take people to another page, use a link instead.',
       },
     },
   },

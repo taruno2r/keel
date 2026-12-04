@@ -13,10 +13,7 @@ const meta = {
         component:
           'Use a text field to let people enter a short piece of text on one line, like a name, an email address or a ' +
           'search term. Always give it a clear label. Use `description` for a hint about the format, and `error` to ' +
-          'explain what’s wrong and how to fix it.\n\n' +
-          'Hover, press and focus are real browser states: hover the field, press on it, or click or Tab into it to see ' +
-          'the focus ring. Figma’s `inputText` and `Populated` are the field’s value (`value` or `defaultValue`). ' +
-          'The field fills its container; these stories show it at Figma’s 328px width.',
+          'explain what’s wrong and how to fix it.',
       },
     },
   },

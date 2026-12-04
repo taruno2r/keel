@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-04T10:15:00.000Z"
+    "exportedAt": "2026-12-04T10:41:59.968Z"
   },
   "components": [
     {
@@ -25,7 +25,7 @@
           "default": "true"
         }
       ],
-      "description": "Use an avatar to show who a person is, like the author of a comment or the signed-in user. Set image to true to show their photo, cropped to fill the circle, or false to show their initials (fallback, one or two letters). Avatars come in one size, 32px. In code, if the photo can’t load, the initials show instead. When the person’s name isn’t shown next to the avatar, give it an accessible name (alt in code).",
+      "description": "Use an avatar to show who a person is, like the author of a comment or the signed-in user. It shows their photo, or their initials when there’s no photo. When the person’s name isn’t shown next to the avatar, give it an accessible name.",
       "variants": [
         "image=false",
         "image=true"
@@ -55,6 +55,7 @@
           "default": "default"
         }
       ],
+      "description": "Use a badge to label an item with a short status or category, like “New”, “Beta” or “Draft”. Badges are for reading only: people can’t click them. Keep the label to one or two words.",
       "variants": [
         "variant=accent",
         "variant=danger",
@@ -239,6 +240,86 @@
           "type": "BOOLEAN",
           "default": false
         }
+      ],
+      "description": "Use a label to name a form field, like a text field. Keep it short and specific, and use required to mark fields people must fill in."
+    },
+    {
+      "name": "TextArea",
+      "page": "TextArea",
+      "nodeId": "10454:528",
+      "key": "bff31d8f6d41d819d700193b5119c961e2ead4c5",
+      "properties": [
+        {
+          "name": "Populated",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "State",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "hover",
+            "active",
+            "focused"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "description",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "descriptionText",
+          "type": "TEXT",
+          "default": "Description Text"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "error",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "errorText",
+          "type": "TEXT",
+          "default": "Error Text"
+        },
+        {
+          "name": "inputText",
+          "type": "TEXT",
+          "default": "Input Text"
+        },
+        {
+          "name": "label",
+          "type": "BOOLEAN",
+          "default": true
+        }
+      ],
+      "description": "Use a text area to let people enter longer text over several lines, like a comment, a message or a description. For a single line, like a name or an email address, use a text field. Always give it a clear label. Use description for a hint, and error to explain what’s wrong and how to fix it.",
+      "variants": [
+        "State=active, disabled=false, error=false",
+        "State=active, disabled=false, error=true",
+        "State=default, disabled=false, error=false",
+        "State=default, disabled=false, error=true",
+        "State=default, disabled=true, error=false",
+        "State=focused, disabled=false, error=false",
+        "State=focused, disabled=false, error=true",
+        "State=hover, disabled=false, error=false",
+        "State=hover, disabled=false, error=true"
       ]
     },
     {
@@ -307,6 +388,7 @@
           "default": true
         }
       ],
+      "description": "Use a text field to let people enter a short piece of text on one line, like a name, an email address or a search term. Always give it a clear label. Use description for a hint about the format, and error to explain what’s wrong and how to fix it.",
       "variants": [
         "State=active, disabled=false, error=false",
         "State=active, disabled=false, error=true",

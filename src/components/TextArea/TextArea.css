@@ -1,0 +1,113 @@
+/*
+ * TextArea: Figma Keel, component set "TextArea" (TextArea page, node 10454:528).
+ * Built like TextField: label, input box and helper or error text stack with spacing/1x between them.
+ */
+.keel-text-area {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--keel-spacing-1x);
+  /* Figma's component is a fixed 328px wide; in code it fills its container instead. */
+  width: 100%;
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+}
+
+/* Figma "Input": a 1px border that counts toward the size, padding of spacing/3x (top and bottom) and
+   spacing/2x (sides), items spacing/2x apart, and the icon at the top right.
+   Size: the box starts as wide as its container and 128px tall, as Figma draws it. People can drag the
+   bottom-right corner to make it taller or wider (or smaller), with no maximum. Figma's minimum height is
+   80px; it has no minimum width, so 80px is used for that too. Dragged wider than its container, the box
+   overflows it; the label and messages stay at the container's width. */
+.keel-text-area__input {
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  gap: var(--keel-spacing-2x);
+  width: 100%;
+  min-width: 80px;
+  height: 128px;
+  min-height: 80px;
+  padding: var(--keel-spacing-3x) var(--keel-spacing-2x);
+  border: var(--keel-border-width-sm) solid var(--keel-color-border-default);
+  border-radius: var(--keel-border-radius-lg);
+  background: transparent;
+  cursor: text;
+  overflow: hidden;
+  resize: both;
+}
+
+/* Figma "Input Text": Typography/Body/Medium in text/primary. It wraps onto as many lines as fit, and
+   scrolls inside the box when there's more. */
+.keel-text-area__control {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--keel-color-text-primary);
+  font: inherit;
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+  resize: none;
+  overflow: auto;
+}
+
+.keel-text-area__icon {
+  flex: none;
+  align-self: flex-start;
+}
+
+/* Figma "Helper Text" (description) and "Error Text": Typography/Body/XSmall. */
+.keel-text-area__description,
+.keel-text-area__error {
+  margin: 0;
+  font-size: var(--keel-typography-font-size-12);
+  line-height: var(--keel-typography-line-height-16);
+}
+.keel-text-area__description {
+  color: var(--keel-color-text-secondary);
+}
+.keel-text-area__error {
+  color: var(--keel-color-text-danger);
+}
+
+/* State = hover and active: the box fills with surface/page-hover (Figma draws both the same). With
+   error = true, Figma keeps the error look on hover and press, so the :not() selectors leave it alone. */
+.keel-text-area:not(.keel-text-area--disabled):not(.keel-text-area--error) .keel-text-area__input:hover,
+.keel-text-area:not(.keel-text-area--disabled):not(.keel-text-area--error) .keel-text-area__input:active {
+  background: var(--keel-color-surface-page-hover);
+}
+
+/* State = focused: Figma "Focus Ring", the same as TextField's: interactive/focus-ring/offset (2px) outside
+   the box, interactive/focus-ring/width in border/focus, corners of interactive/focus-ring/radius/lg (radius/lg
+   + offset). The box's own border stays as it is. With error = true, the same ring goes around the danger
+   border. */
+.keel-text-area__input:has(.keel-text-area__control:focus-visible) {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}
+
+/* error = true: surface/danger-subtle fill, border/danger stroke, text/danger text, and the circle-alert icon
+   (medium, icon/danger) at the top right. */
+.keel-text-area--error .keel-text-area__input {
+  border-color: var(--keel-color-border-danger);
+  background: var(--keel-color-surface-danger-subtle);
+}
+.keel-text-area--error .keel-text-area__control {
+  color: var(--keel-color-text-danger);
+}
+
+/* disabled = true (drawn only with State = default, error = false): only the box is at layer opacity
+   interactive/disabled; the label and helper text keep full opacity. No hover, and no resizing. */
+.keel-text-area--disabled .keel-text-area__input {
+  opacity: var(--keel-interactive-disabled);
+  cursor: not-allowed;
+  resize: none;
+}
+.keel-text-area--disabled .keel-text-area__control {
+  cursor: not-allowed;
+}

@@ -44,12 +44,6 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
  * Use a text field to let people enter a short piece of text on one line, like a name, an email
  * address or a search term. Always give it a clear label. Use `description` for a hint about the
  * format, and `error` to explain what's wrong and how to fix it.
- *
- * Figma's `inputText` and `Populated` are the field's value: pass `value` (with `onChange`) or
- * `defaultValue`. Hover, active and focus are real browser states (`:hover`, `:active` and
- * `:focus-visible` on the input), matching Figma's `State` = `hover` / `active` / `focused` variants.
- * They combine with `error`, as in Figma: an error field keeps its error look on hover and press, and
- * shows the focus ring when focused.
  */
 export function TextField({
   label,

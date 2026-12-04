@@ -58,6 +58,46 @@
       "properties": {},
       "codeOnly": {}
     },
+    "TextArea": {
+      "properties": {
+        "Populated": {
+          "code": null,
+          "note": "Figma-only: whether the text area shows inputText. In code it is the value (value or defaultValue)."
+        },
+        "inputText": {
+          "code": null,
+          "note": "Figma-only: the text in the text area. In code it is the value (value or defaultValue)."
+        },
+        "State": {
+          "code": null,
+          "note": "Hover, active and focused are browser states (:hover, :active, :focus-visible)."
+        },
+        "label": {
+          "code": "hideLabel",
+          "note": "Figma's label boolean shows the label; code's hideLabel hides it (the opposite)."
+        },
+        "description": {
+          "code": "description",
+          "note": "Figma's boolean shows the description; in code, passing description text shows it."
+        },
+        "descriptionText": {
+          "code": "description",
+          "note": "The description text."
+        },
+        "error": {
+          "code": "error",
+          "note": "Figma's error = true shows the error look; in code, passing error text shows it."
+        },
+        "errorText": {
+          "code": "error",
+          "note": "The error message."
+        }
+      },
+      "codeOnly": {
+        "label": "The label text. In Figma it is set on the nested Label instance.",
+        "required": "Shows the required symbol. In Figma it is set on the nested Label instance."
+      }
+    },
     "TextField": {
       "properties": {
         "Populated": {

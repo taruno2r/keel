@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Prototypes/Overview" />
+
+# Prototypes
+
+A playground for building interactive prototypes out of Keel components, to try ideas and test them with
+people before they become real product. Each prototype is a working screen or flow: you can type into it,
+click through it and switch themes with the paintbrush in the toolbar.
+
+Prototypes are not part of the design system. They are not exported from the package, and they don't need to
+match a Figma component. They only *use* Keel, so they show how the components hold up together in a real
+layout.
+
+## Rules for prototypes
+
+- **Use Keel, not copies of it.** Import components from the package entry point (`src/index.ts`), never from a
+  component's own folder, so a prototype only uses what a product could use.
+- **Style layouts with tokens.** Spacing, colours, corner radius and type use Keel tokens like
+  `--keel-spacing-4x` and `--keel-color-surface-card`, never raw values. Plain values are fine only where Keel
+  has no token yet, like a page's maximum width.
+- **Don't restyle components.** If a component can't do what a prototype needs, that is a finding: note it in
+  the prototype's description so it can be designed in Figma, instead of patching it in the prototype.
+- **Content can be made up.** Copy and data are placeholders, so keep them realistic but don't treat them as
+  final.
+
+## Adding a prototype
+
+1. Create a folder in `src/prototypes/`, named after the prototype, like `src/prototypes/Checkout/`.
+2. Add `Checkout.tsx` for the prototype itself, an optional `Checkout.css` for its layout, and
+   `Checkout.stories.tsx` with `title: 'Prototypes/Checkout'` and `layout: 'fullscreen'`.
+3. Use one story per scenario you want to test, like an empty form and a form with errors.
+
+**Sign up** is a working example to copy from: a form that checks what you type, shows errors and confirms
+when you're done.

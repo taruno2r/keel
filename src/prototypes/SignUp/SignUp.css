@@ -1,0 +1,49 @@
+/* Sign up prototype: page layout only, all from Keel tokens. Components keep their own styles. */
+.proto-signup {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: var(--keel-spacing-12x) var(--keel-spacing-4x);
+  background: var(--keel-color-surface-page);
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+}
+
+.proto-signup__card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+  padding: var(--keel-spacing-8x);
+  border-radius: var(--keel-border-radius-xlg);
+  background: var(--keel-color-surface-card);
+}
+
+.proto-signup__form,
+.proto-signup__done {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--keel-spacing-6x);
+}
+.proto-signup__done {
+  align-items: flex-start;
+  gap: var(--keel-spacing-4x);
+}
+
+.proto-signup__title {
+  margin: 0;
+  color: var(--keel-color-text-primary);
+  font-family: var(--keel-font-family-title);
+  font-weight: var(--keel-font-weight-inter-semi-bold);
+  font-size: var(--keel-typography-font-size-24);
+  line-height: var(--keel-typography-line-height-32);
+}
+
+.proto-signup__text {
+  margin: var(--keel-spacing-1x) 0 0;
+  color: var(--keel-color-text-secondary);
+  font-size: var(--keel-typography-font-size-14);
+  line-height: var(--keel-typography-line-height-20);
+}

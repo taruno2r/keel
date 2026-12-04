@@ -15,13 +15,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Same as Figma `size`: `small` (32px tall), `medium` (40px) or `large` (48px). */
   size?: 'small' | 'medium' | 'large'
   /**
-   * Figma `iconLeft`: an icon before the label. Pass an icon name (Figma's default is `search`);
-   * leave it out for no icon. Sized to the button (12 / 16 / 20px) and coloured per variant.
+   * Figma `iconLeft` (show or hide) and `iconLeftName` (which icon) in one prop: an icon before the
+   * label. Pass an icon name (Figma's default is `search`); leave it out for no icon. Sized to the
+   * button (12 / 16 / 20px) and coloured per variant; neither can be changed.
    */
   iconLeft?: IconName
   /**
-   * Figma `iconRight`: an icon after the label. Pass an icon name (Figma's default is
-   * `chevron-down`); leave it out for no icon.
+   * Figma `iconRight` (show or hide) and `iconRightName` (which icon) in one prop: an icon after the
+   * label. Pass an icon name (Figma's default is `chevron-down`); leave it out for no icon.
    */
   iconRight?: IconName
   /**

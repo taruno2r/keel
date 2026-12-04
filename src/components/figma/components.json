@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-04T16:45:57.356Z"
+    "exportedAt": "2026-12-04T17:02:21.469Z"
   },
   "components": [
     {
@@ -96,9 +96,19 @@
           "default": false
         },
         {
+          "name": "iconLeftName",
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/search"
+        },
+        {
           "name": "iconRight",
           "type": "BOOLEAN",
           "default": false
+        },
+        {
+          "name": "iconRightName",
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/chevron-down"
         },
         {
           "name": "label",

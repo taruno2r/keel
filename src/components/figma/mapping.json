@@ -30,11 +30,19 @@
         },
         "iconLeft": {
           "code": "iconLeft",
-          "note": "Figma shows or hides the icon; code takes the icon's name, and no name means no icon."
+          "note": "Figma shows or hides the left icon; in code, passing iconLeft shows it and leaving it out hides it."
+        },
+        "iconLeftName": {
+          "code": "iconLeft",
+          "note": "The icon to show on the left, as its name (Figma Icon/search is iconLeft=\"search\")."
         },
         "iconRight": {
           "code": "iconRight",
-          "note": "Figma shows or hides the icon; code takes the icon's name, and no name means no icon."
+          "note": "Figma shows or hides the right icon; in code, passing iconRight shows it and leaving it out hides it."
+        },
+        "iconRightName": {
+          "code": "iconRight",
+          "note": "The icon to show on the right, as its name (Figma Icon/chevron-down is iconRight=\"chevron-down\")."
         }
       },
       "codeOnly": {

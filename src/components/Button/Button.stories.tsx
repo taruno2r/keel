@@ -53,9 +53,24 @@ export const Danger: Story = {
   args: { variant: 'danger', children: 'Delete' },
 }
 
-/** Figma iconLeft and iconRight, with Figma's default icons. Pick other icons in the controls. */
+/** Figma iconLeft and iconRight on, with the default iconLeftName and iconRightName. Pick other icons in the
+ * controls. */
 export const WithIcons: Story = {
   args: { iconLeft: 'search', iconRight: 'chevron-down' },
+}
+
+/** Icons in every Figma variant and size: 12, 16 and 20px, coloured to match the label. */
+export const IconsAllVariants: Story = {
+  args: { iconLeft: 'search', iconRight: 'chevron-down' },
+  render: (args) => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', alignItems: 'center', gap: 'var(--keel-spacing-2x)' }}>
+      {(['primary', 'secondary', 'ghost', 'danger'] as const).flatMap((variant) =>
+        (['small', 'medium', 'large'] as const).map((size) => (
+          <Button key={`${variant}-${size}`} {...args} variant={variant} size={size} />
+        )),
+      )}
+    </div>
+  ),
 }
 
 /** Figma disabled = true: every variant at the interactive/disabled opacity, with no hover or press. */

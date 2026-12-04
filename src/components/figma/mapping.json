@@ -1,0 +1,90 @@
+{
+  "$comment": "How Figma component properties (components.json) map to code props (../manifest.json), for the components built in code. A Figma property with no entry maps to the code prop of the same name. `code: null` marks a Figma-only property. `codeOnly` lists code props with no Figma property. Every entry needs a note saying why. Checked by `npm run components:check`.",
+  "components": {
+    "Badge": {
+      "properties": {},
+      "codeOnly": {}
+    },
+    "Button": {
+      "properties": {
+        "label": {
+          "code": "children",
+          "note": "The button text is its children."
+        },
+        "State": {
+          "code": null,
+          "note": "Hover, active and focused are browser states (:hover, :active, :focus-visible)."
+        },
+        "iconLeft": {
+          "code": "iconLeft",
+          "note": "Figma shows or hides the icon; code takes the icon's name, and no name means no icon."
+        },
+        "iconRight": {
+          "code": "iconRight",
+          "note": "Figma shows or hides the icon; code takes the icon's name, and no name means no icon."
+        }
+      },
+      "codeOnly": {
+        "type": "The HTML button type (button, submit or reset). Not a design property."
+      }
+    },
+    "Icon": {
+      "properties": {
+        "name": {
+          "code": "name",
+          "note": "Figma swaps an icon component from the Icons page; code takes the icon's name."
+        }
+      },
+      "codeOnly": {
+        "customSize": "The size in px when size is custom. In Figma you resize the instance instead.",
+        "color": "Any colour or token. In Figma the colour comes from the parent or is overridden on the instance.",
+        "label": "Accessible name for an icon that means something on its own. Not visible, so not in Figma."
+      }
+    },
+    "Label": {
+      "properties": {},
+      "codeOnly": {}
+    },
+    "TextField": {
+      "properties": {
+        "Populated": {
+          "code": null,
+          "note": "Figma-only: whether the field shows inputText. In code it's the field's value (value or defaultValue)."
+        },
+        "inputText": {
+          "code": null,
+          "note": "Figma-only: the text in the field. In code it's the field's value (value or defaultValue)."
+        },
+        "State": {
+          "code": null,
+          "note": "Hover, active and focused are browser states (:hover, :active, :focus-visible)."
+        },
+        "label": {
+          "code": "hideLabel",
+          "note": "Figma's label boolean shows the label; code's hideLabel hides it (the opposite)."
+        },
+        "description": {
+          "code": "description",
+          "note": "Figma's boolean shows the description; in code, passing description text shows it."
+        },
+        "descriptionText": {
+          "code": "description",
+          "note": "The description text."
+        },
+        "error": {
+          "code": "error",
+          "note": "Figma's error = true shows the error look; in code, passing error text shows it."
+        },
+        "errorText": {
+          "code": "error",
+          "note": "The error message."
+        }
+      },
+      "codeOnly": {
+        "label": "The label text. In Figma it's set on the nested Label instance.",
+        "required": "Shows the required symbol. In Figma it's set on the nested Label instance.",
+        "type": "The HTML input type, like email. Not a design property."
+      }
+    }
+  }
+}

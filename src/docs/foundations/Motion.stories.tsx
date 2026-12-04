@@ -42,6 +42,8 @@ function DurationSample({ cssVar }: { cssVar: string }) {
 
 const meta = {
   title: 'Foundations/Motion',
+  // Not a component, so it stays out of the component manifest agents read.
+  tags: ['!manifest'],
   parameters: { layout: 'padded' },
 } satisfies Meta
 

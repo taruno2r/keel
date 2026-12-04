@@ -6,6 +6,8 @@ import { Code, Section } from './TokenDisplay'
 
 const meta = {
   title: 'Foundations/Icons',
+  // Not a component, so it stays out of the component manifest agents read.
+  tags: ['!manifest'],
   parameters: { layout: 'padded' },
 } satisfies Meta
 

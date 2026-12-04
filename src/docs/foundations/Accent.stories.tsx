@@ -8,6 +8,8 @@ const themeLabel = (t: string) => t[0].toUpperCase() + t.slice(1)
 
 const meta = {
   title: 'Foundations/Accent',
+  // Not a component, so it stays out of the component manifest agents read.
+  tags: ['!manifest'],
   parameters: { layout: 'padded' },
 } satisfies Meta
 

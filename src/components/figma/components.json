@@ -1,9 +1,36 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-04T08:20:42.926Z"
+    "exportedAt": "2026-12-04T10:15:00.000Z"
   },
   "components": [
+    {
+      "name": "Avatar",
+      "page": "Avatar",
+      "nodeId": "10386:2901",
+      "key": "51c74407e3fd9ebdf5631ca1af972d5941dc5888",
+      "properties": [
+        {
+          "name": "fallback",
+          "type": "TEXT",
+          "default": "TO"
+        },
+        {
+          "name": "image",
+          "type": "VARIANT",
+          "options": [
+            "true",
+            "false"
+          ],
+          "default": "true"
+        }
+      ],
+      "description": "Use an avatar to show who a person is, like the author of a comment or the signed-in user. Set image to true to show their photo, cropped to fill the circle, or false to show their initials (fallback, one or two letters). Avatars come in one size, 32px. In code, if the photo can’t load, the initials show instead. When the person’s name isn’t shown next to the avatar, give it an accessible name (alt in code).",
+      "variants": [
+        "image=false",
+        "image=true"
+      ]
+    },
     {
       "name": "Badge",
       "page": "Badge",

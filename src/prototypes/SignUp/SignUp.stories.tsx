@@ -3,6 +3,8 @@ import { SignUp } from './SignUp'
 
 const meta = {
   title: 'Prototypes/Sign up',
+  // Not a component, so it stays out of the component manifest agents read.
+  tags: ['!manifest'],
   component: SignUp,
   parameters: {
     layout: 'fullscreen',

@@ -1,0 +1,20 @@
+# Keel for agents
+
+Keel is a React design system. Figma is the source of truth, and Storybook documents every component.
+
+## Which components exist
+
+Read `src/components/manifest.json` before building UI. It lists every component with its import, a
+description of when to use it, its props (type, allowed values, default) and example code. Props typed
+`IconName` take one of the names in its `iconNames` list. Import components only from the package entry
+point: `import { Button } from 'keel'` (inside this repo, `src/index.ts`).
+
+While Storybook is running (`npm run storybook`), the same information is available from its MCP server at
+`http://localhost:6006/mcp`, set up in `.mcp.json`.
+
+Use only these components and their props. Style layouts with Keel tokens (`--keel-*` CSS variables), and
+don't restyle components: if one can't do what you need, say so instead of working around it.
+
+## After changing a component
+
+Run `npm run manifest` to regenerate the manifest, then `npm run manifest:check`.

@@ -28,7 +28,8 @@ layout.
 
 1. Create a folder in `src/prototypes/`, named after the prototype, like `src/prototypes/Checkout/`.
 2. Add `Checkout.tsx` for the prototype itself, an optional `Checkout.css` for its layout, and
-   `Checkout.stories.tsx` with `title: 'Prototypes/Checkout'` and `layout: 'fullscreen'`.
+   `Checkout.stories.tsx` with `title: 'Prototypes/Checkout'`, `tags: ['!manifest']` (so agents don't
+   mistake it for a component) and `layout: 'fullscreen'`.
 3. Use one story per scenario you want to test, like an empty form and a form with errors.
 
 **Sign up** is a working example to copy from: a form that checks what you type, shows errors and confirms

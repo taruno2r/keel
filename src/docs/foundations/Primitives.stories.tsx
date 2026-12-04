@@ -78,6 +78,8 @@ function Fonts() {
 
 const meta = {
   title: 'Foundations/Primitives',
+  // Not a component, so it stays out of the component manifest agents read.
+  tags: ['!manifest'],
   parameters: { layout: 'padded' },
 } satisfies Meta
 

@@ -28,7 +28,7 @@ rmSync(dir, { recursive: true, force: true });
 // react-docgen can't resolve some types. Imported ones, like IconName, come back as unknown: for
 // those, read the type as written in the component's own source (`prop?: Type`). HTML attributes
 // a component only gives a default to, like `type`, come back with no type: use the HTML one.
-const htmlTypes = { Button: { type: "'button' | 'submit' | 'reset'" }, TextField: { type: 'string' } };
+const htmlTypes = { Button: { type: "'button' | 'submit' | 'reset'" }, IconButton: { type: "'button' | 'submit' | 'reset'" }, TextField: { type: 'string' } };
 const propType = (component, docgen, name, p) => expandKeyof(docgen, rawType(component, docgen, name, p));
 
 // `keyof typeof SIZES` means little to an agent: spell out the keys, read from the object in the

@@ -90,13 +90,13 @@
 
 /* Icons (Figma iconLeft / iconRight). The gap to the label is spacing/2x (above);
    the icon size is set per button size in Button.tsx. Colour per variant, unchanged
-   on hover and focus: icon/on-accent on primary, icon/on-danger on danger, and
+   on hover and focus: icon/on-accent on primary, icon/on-feedback on danger, and
    icon/default (the Icon default) on secondary and ghost. */
 .keel-button--primary .keel-button__icon {
   color: var(--keel-color-icon-on-accent);
 }
 .keel-button--danger .keel-button__icon {
-  color: var(--keel-color-icon-on-danger);
+  color: var(--keel-color-icon-on-feedback);
 }
 
 /* State = active: pressing also scales the button down to interactive/active/scale-3 (every size).

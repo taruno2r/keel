@@ -17,7 +17,7 @@ const meta = {
           'Use **Ghost** for low-emphasis actions, and **Danger** for destructive actions like deleting. ' +
           'To take people to another page, use a link instead.\n\n' +
           'Hover, press and keyboard focus are real browser states: hover the button, press and hold it to see it scale down, or press Tab to see the focus ring. ' +
-          'Figma’s disabled state is the `disabled` prop.',
+          'Figma’s `disabled` property is the `disabled` prop.',
       },
     },
   },
@@ -60,7 +60,7 @@ export const WithIcons: Story = {
   args: { iconLeft: 'search', iconRight: 'chevron-down' },
 }
 
-/** Figma State = disabled: every variant at the interactive/disabled opacity, with no hover or press. */
+/** Figma disabled = true: every variant at the interactive/disabled opacity, with no hover or press. */
 export const Disabled: Story = {
   args: { disabled: true },
   render: (args) => (

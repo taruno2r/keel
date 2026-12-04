@@ -81,7 +81,7 @@
 
 .keel-button--danger {
   background: var(--keel-color-surface-danger);
-  color: var(--keel-color-text-on-accent);
+  color: var(--keel-color-text-on-feedback);
 }
 .keel-button--danger:hover:not(:disabled),
 .keel-button--danger:active:not(:disabled) {
@@ -111,8 +111,8 @@
   }
 }
 
-/* State = disabled: the default look at layer opacity interactive/disabled (Figma binds the
-   variant's opacity to it). Hover and press don't apply (the :not(:disabled) selectors above). */
+/* disabled = true (its own Figma property, drawn only with State = default): the default look at
+   layer opacity interactive/disabled (Figma binds the variant's opacity to it). Hover and press don't apply (the :not(:disabled) selectors above). */
 .keel-button:disabled {
   opacity: var(--keel-interactive-disabled);
   cursor: not-allowed;

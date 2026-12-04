@@ -2172,6 +2172,22 @@ export const tokens: Token[] = [
   },
   {
     "collection": "Accent",
+    "figmaName": "keel-color/text/on-feedback",
+    "cssVar": "--keel-color-text-on-feedback",
+    "type": "COLOR",
+    "values": {
+      "default": {
+        "alias": "--keel-color-slate-50",
+        "figmaAlias": "keel-color/slate/50"
+      },
+      "indigo": {
+        "alias": "--keel-color-slate-50",
+        "figmaAlias": "keel-color/slate/50"
+      }
+    }
+  },
+  {
+    "collection": "Accent",
     "figmaName": "keel-color/text/primary",
     "cssVar": "--keel-color-text-primary",
     "type": "COLOR",

@@ -25,8 +25,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    */
   iconRight?: IconName
   /**
-   * Figma `State` = `disabled`: shown at `--keel-interactive-disabled` opacity, with no hover or
-   * press. A disabled button can't be focused or clicked, so say nearby why the action is unavailable.
+   * Same as Figma `disabled` (its own property, separate from `State`): shown at
+   * `--keel-interactive-disabled` opacity, with no hover, press or focus. A disabled button can't be focused or clicked, so say nearby why the action is unavailable.
    */
   disabled?: boolean
   /** Figma `label`. A concise, action-oriented label. */
@@ -43,7 +43,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  * Hover, active and focus are real browser states (`:hover`, `:active`, `:focus-visible`),
  * matching Figma's `State` = `hover` / `active` / `focused` variants. Active uses the hover
  * colours and scales the button to `--keel-interactive-active-scale-3` (not with reduced motion).
- * Hover and press animate over `--keel-motion-duration-1`. `State` = `disabled` is the `disabled` prop.
+ * Hover and press animate over `--keel-motion-duration-1`. Figma's `disabled` property is the
+ * `disabled` prop; Figma only draws it with `State` = `default`, since a disabled button has no other state.
  */
 export function Button({
   variant = 'primary',

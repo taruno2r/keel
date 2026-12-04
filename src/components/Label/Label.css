@@ -1,0 +1,20 @@
+/*
+ * Label: Figma Keel, component "Label" (Label page, node 10454:279).
+ * The label text and the required symbol sit side by side with no gap (Figma auto layout, gap 0).
+ */
+.keel-label {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  color: var(--keel-color-text-primary);
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  /* Text style "Typography/Body/XSmall". */
+  font-size: var(--keel-typography-font-size-12);
+  line-height: var(--keel-typography-line-height-16);
+}
+
+/* Figma "Required Symbol": an asterisk in text/warning, shown when required = true. */
+.keel-label__required {
+  color: var(--keel-color-text-warning);
+}

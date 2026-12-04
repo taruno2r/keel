@@ -135,13 +135,13 @@
           "name": "iconLeft",
           "type": "IconName",
           "required": false,
-          "description": "Figma `iconLeft`: an icon before the label. Pass an icon name (Figma's default is `search`);\nleave it out for no icon. Sized to the button (12 / 16 / 20px) and coloured per variant."
+          "description": "Figma `iconLeft` (show or hide) and `iconLeftName` (which icon) in one prop: an icon before the\nlabel. Pass an icon name (Figma's default is `search`); leave it out for no icon. Sized to the\nbutton (12 / 16 / 20px) and coloured per variant; neither can be changed."
         },
         {
           "name": "iconRight",
           "type": "IconName",
           "required": false,
-          "description": "Figma `iconRight`: an icon after the label. Pass an icon name (Figma's default is\n`chevron-down`); leave it out for no icon."
+          "description": "Figma `iconRight` (show or hide) and `iconRightName` (which icon) in one prop: an icon after the\nlabel. Pass an icon name (Figma's default is `chevron-down`); leave it out for no icon."
         },
         {
           "name": "disabled",
@@ -182,8 +182,13 @@
         },
         {
           "name": "With Icons",
-          "description": "Figma iconLeft and iconRight, with Figma's default icons. Pick other icons in the controls.",
+          "description": "Figma iconLeft and iconRight on, with the default iconLeftName and iconRightName. Pick other icons in the\ncontrols.",
           "code": "const WithIcons = () => <Button\n    variant=\"primary\"\n    size=\"small\"\n    disabled={false}\n    onClick={() => {}}\n    iconLeft=\"search\"\n    iconRight=\"chevron-down\">Label</Button>;"
+        },
+        {
+          "name": "Icons All Variants",
+          "description": "Icons in every Figma variant and size: 12, 16 and 20px, coloured to match the label.",
+          "code": "const IconsAllVariants = (args) => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', alignItems: 'center', gap: 'var(--keel-spacing-2x)' }}>\n    {(['primary', 'secondary', 'ghost', 'danger'] as const).flatMap((variant) =>\n      (['small', 'medium', 'large'] as const).map((size) => (\n        <Button key={`${variant}-${size}`} {...args} variant={variant} size={size} />\n      )),\n    )}\n  </div>\n);"
         },
         {
           "name": "Disabled",

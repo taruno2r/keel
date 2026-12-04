@@ -29,6 +29,7 @@ src/
     index.css            Token entry point + base body styles
   components/            One folder per component, with its stories
   docs/                  Introduction + Foundations stories (colors, spacing, border, type)
+  prototypes/            Interactive prototypes built from Keel components (not exported)
   index.ts               Public exports
 ```
 

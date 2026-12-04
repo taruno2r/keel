@@ -17,10 +17,11 @@ const preview: Preview = {
     // Canvas background comes from the theme tokens, not the backgrounds addon.
     backgrounds: { disable: true },
     options: {
-      // Introduction and Foundations keep this order; anything not listed (e.g. each component) is alphabetical.
+      // Introduction, Foundations, Components, then Prototypes (Overview first). Anything not listed, like each
+      // component or prototype, is alphabetical.
       storySort: {
         method: 'alphabetical',
-        order: ['Introduction', 'Foundations', ['Primitives', 'Accent', 'Typography', 'Spacing', 'Border', 'Interactive', 'Motion', 'Icons'], 'Components'],
+        order: ['Introduction', 'Foundations', ['Primitives', 'Accent', 'Typography', 'Spacing', 'Border', 'Interactive', 'Motion', 'Icons'], 'Components', 'Prototypes', ['Overview', '*']],
       },
     },
     a11y: {

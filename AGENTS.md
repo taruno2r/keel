@@ -20,6 +20,10 @@ While Storybook is running (`npm run storybook`), the same information is availa
 Use only these components and their props. Style layouts with Keel tokens (`--keel-*` CSS variables), and
 don't restyle components: if one can't do what you need, say so instead of working around it.
 
+## Building a new component
+
+To build a component from its Figma component set, follow `.claude/skills/figma-to-code/SKILL.md` (`/figma-to-code`).
+
 ## After changing a component
 
 Run `npm run manifest` to regenerate the manifest, then `npm run manifest:check` and `npm run components:check`.

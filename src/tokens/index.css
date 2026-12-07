@@ -1,11 +1,14 @@
 /* Entry point for all design tokens. Import once at the app root. */
 @import './generated/index.css';
 
+/* The page's base text is text style "Typography/Body/Medium", so text and components that take the font of
+   the text around them (like Link) match Figma without setting it themselves. */
 body {
   margin: 0;
   font-family: var(--keel-font-family-body);
   font-weight: var(--keel-font-weight-inter-regular);
-  line-height: 1.5;
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
   color: var(--keel-color-text-primary);
   background: var(--keel-color-surface-page);
 }

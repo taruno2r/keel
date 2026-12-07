@@ -103,7 +103,8 @@ Files: `src/components/Name/` with `Name.tsx`, `Name.css`, `Name.stories.tsx` an
   the transition, not when disabled, and `transform: none` under `prefers-reduced-motion: reduce`. Scale the
   control that's pressed (Checkbox's box, not its label). Pick N by size: `scale-3` (0.97) for buttons, `scale-1`
   (0.93) for 20px controls like Checkbox and RadioButton, where 0.97 wouldn't show. Figma can't bind a variable to
-  scale, so it's never in the read-out: don't wait for it there.
+  scale, so it's never in the read-out: don't wait for it there. **Exception:** text that sits inside a sentence,
+  like Link, doesn't scale: it would make the line jump.
 - When an error state keeps its look on hover and press in Figma, exclude it with `:not(.keel-name--error)`.
 - Disabled opacity (`--keel-interactive-disabled`) goes on the layer Figma puts it on, not always the whole component.
 - Comment every place that differs from Figma or isn't in Figma, with the reason.

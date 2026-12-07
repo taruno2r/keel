@@ -104,6 +104,21 @@
       "properties": {},
       "codeOnly": {}
     },
+    "Link": {
+      "properties": {
+        "label": {
+          "code": "children",
+          "note": "The link text is its children, like Button, so a link can sit inside a sentence."
+        },
+        "State": {
+          "code": null,
+          "note": "Hover and focused are browser states (:hover, :focus-visible). Figma has no active state, and code adds no press scale: scaling text inside a sentence would make the line jump."
+        }
+      },
+      "codeOnly": {
+        "href": "Where the link goes. Not a design property; always required, because something without a destination is a button."
+      }
+    },
     "RadioButton": {
       "properties": {
         "State": {

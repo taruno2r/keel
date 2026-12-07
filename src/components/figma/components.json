@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-07T11:31:32.172Z"
+    "exportedAt": "2026-12-07T11:50:18.762Z"
   },
   "components": [
     {
@@ -456,6 +456,35 @@
         }
       ],
       "description": "Use a label to name a form field, like a text field. Keep it short and specific, and use required to mark fields people must fill in."
+    },
+    {
+      "name": "Link",
+      "page": "Link",
+      "nodeId": "10467:1658",
+      "key": "e435d1c272f2733a8e9575b1ec3dc01b88ac53a0",
+      "properties": [
+        {
+          "name": "State",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "hover",
+            "focused"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Link"
+        }
+      ],
+      "description": "Use a link to take people to another page or place, like a help article or the terms. It can sit inside a sentence, where it takes the size of the text around it. To do something, like saving or opening a dialog, use a button instead. Write the label so it says where the link goes, like “Read the privacy policy”, not “Click here”.",
+      "variants": [
+        "State=default",
+        "State=focused",
+        "State=hover"
+      ]
     },
     {
       "name": "RadioButton",

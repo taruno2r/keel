@@ -1,0 +1,32 @@
+/*
+ * Link: Figma Keel, component set "Link" (Link page, node 10467:1658).
+ * Text in text/accent, always underlined (solid, automatic offset and thickness, as Figma).
+ */
+.keel-link {
+  /* Figma draws the link in text style "Typography/Body/Medium". In code it takes the font of the text
+     around it instead, so a link inside smaller or bolder text matches it; on its own in body text it's
+     Body/Medium. Only the colour and underline are the link's own. */
+  font: inherit;
+  color: var(--keel-color-text-accent);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  border-radius: var(--keel-interactive-focus-ring-radius-sm);
+  cursor: pointer;
+  /* Hover animates over motion/duration-1, like Button. No easing token yet, so the CSS default. */
+  transition: color var(--keel-motion-duration-1);
+  /* No press scale: Figma has no active state, and scaling text inside a sentence would make the line jump. */
+}
+
+/* State = hover: text/accent-hover, still underlined. */
+.keel-link:hover {
+  color: var(--keel-color-text-accent-hover);
+}
+
+/* State = focused: Figma "Focus Ring" sits interactive/focus-ring/offset (2px) outside the text, with a stroke
+   of interactive/focus-ring/width in border/focus and corners of interactive/focus-ring/radius/sm (set as the
+   link's border-radius above, which the outline follows). Only for keyboard focus (:focus-visible). A link that
+   wraps onto two lines gets a ring around each line. */
+.keel-link:focus-visible {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}

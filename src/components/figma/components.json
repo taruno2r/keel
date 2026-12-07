@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-07T11:50:18.762Z"
+    "exportedAt": "2026-12-07T12:06:42.392Z"
   },
   "components": [
     {
@@ -578,6 +578,14 @@
         "gap=default, error=false",
         "gap=default, error=true"
       ]
+    },
+    {
+      "name": "Separator",
+      "page": "Separator",
+      "nodeId": "10454:1198",
+      "key": "cdb75c9658130a3f7ea00f3202456e4ba28872c0",
+      "properties": [],
+      "description": "Use a separator to divide groups of content, like the sections of a settings page or the items above and below a list. It stretches across its container; set the space around it with the layout’s gap. Use it sparingly: spacing alone often separates content well enough."
     },
     {
       "name": "TextArea",

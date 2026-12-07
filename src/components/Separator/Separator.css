@@ -1,0 +1,17 @@
+/*
+ * Separator: Figma Keel, component "Separator" (Separator page, node 10454:1198).
+ * Figma draws a rectangle filled with border/default, its height bound to border/width/sm. Code draws the
+ * same line as the <hr>'s top border: with no height of its own, the border is the separator's whole height,
+ * so it takes up exactly border/width/sm, as the rectangle does in Figma.
+ */
+.keel-separator {
+  box-sizing: content-box;
+  height: 0;
+  margin: 0;
+  border: none;
+  border-top: var(--keel-border-width-sm) solid var(--keel-color-border-default);
+  /* Figma's component is a fixed 347px wide; in code the separator fills its container instead. */
+  width: 100%;
+  /* Never squeezed by a flex layout around it. */
+  flex: none;
+}

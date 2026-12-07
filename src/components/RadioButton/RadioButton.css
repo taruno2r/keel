@@ -1,0 +1,135 @@
+/*
+ * RadioButton: Figma Keel, component "RadioButton" (RadioButton page, node 5057:557), with the circle drawn
+ * from the private component set ".RadioButtonInput" (node 5057:508).
+ * The circle and the label sit side by side, spacing/3x apart, aligned to the top so a long label wraps
+ * under itself and the circle stays next to its first line.
+ */
+.keel-radio-button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--keel-spacing-3x);
+  /* Figma's component is a fixed 328px wide; in code the radio button fills its container instead. */
+  width: 100%;
+  cursor: pointer;
+}
+
+/* The native input sits invisibly on top of the circle, so a click on the circle hits the real control. */
+.keel-radio-button__control {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.keel-radio-button__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* .RadioButtonInput, checked = false: a 20px circle (border/radius/max) with a border/width/sm stroke
+   (inside, so it counts toward the 20px) in border/default, and no fill. */
+.keel-radio-button__circle {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: var(--keel-border-width-sm) solid var(--keel-color-border-default);
+  border-radius: var(--keel-border-radius-max);
+  background: transparent;
+  pointer-events: none;
+  /* Hover and press animate over motion/duration-1, like Button. No easing token yet, so the CSS default. */
+  transition:
+    background-color var(--keel-motion-duration-1),
+    transform var(--keel-motion-duration-1);
+}
+
+/* "Inner Circle": 10px in element/on-accent, shown only when checked. */
+.keel-radio-button__dot {
+  display: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--keel-border-radius-max);
+  background: var(--keel-color-element-on-accent);
+}
+
+/* Text style "Typography/Body/Medium" in text/primary. */
+.keel-radio-button__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--keel-color-text-primary);
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+}
+
+/* checked = true: surface/accent fill, no stroke, and the inner circle. */
+.keel-radio-button__input:checked + .keel-radio-button__circle {
+  border-color: transparent;
+  background: var(--keel-color-surface-accent);
+}
+.keel-radio-button__input:checked + .keel-radio-button__circle .keel-radio-button__dot {
+  display: block;
+}
+
+/* State = hover and active (Figma draws both the same). Hovering anywhere on the radio button, label
+   included, counts, because a click on the label picks it too.
+   checked = false: surface/page-hover fill, except with error = true, where Figma keeps the error look.
+   checked = true: surface/accent-hover, with or without error (a checked radio button has no error look). */
+.keel-radio-button:not(.keel-radio-button--disabled):not(.keel-radio-button--error):is(:hover, :active)
+  .keel-radio-button__input:not(:checked)
+  + .keel-radio-button__circle {
+  background: var(--keel-color-surface-page-hover);
+}
+.keel-radio-button:not(.keel-radio-button--disabled):is(:hover, :active)
+  .keel-radio-button__input:checked
+  + .keel-radio-button__circle {
+  background: var(--keel-color-surface-accent-hover);
+}
+
+/* State = active: pressing anywhere on the radio button (label included) also scales the circle down to
+   interactive/active/scale-1, as Checkbox does (20px is too small for Button's scale-3 to show). Only the
+   circle scales, not the label. Code-only (Figma can't bind a variable to scale), and turned off for
+   reduced motion. */
+.keel-radio-button:not(.keel-radio-button--disabled):active .keel-radio-button__circle {
+  transform: scale(var(--keel-interactive-active-scale-1));
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Only the scale goes: the colour fade doesn't move anything, so its transition stays. */
+  .keel-radio-button:not(.keel-radio-button--disabled):active .keel-radio-button__circle {
+    transform: none;
+  }
+}
+
+/* State = focused: Figma "Focus Ring" sits interactive/focus-ring/offset (2px) outside the circle (24px),
+   with a stroke of interactive/focus-ring/width in border/focus, fully rounded. The outline follows the
+   circle's radius. Only for keyboard focus (:focus-visible), not on click. Figma draws the same ring with
+   error = true, over the error look. */
+.keel-radio-button__input:focus-visible + .keel-radio-button__circle {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}
+
+/* error = true, checked = false: surface/danger-subtle fill and a border/danger stroke, on hover, press and
+   focus too (Figma draws the focused one with the error look and the focus ring), as Checkbox. Figma doesn't
+   draw error with checked = true (picking an option ends the error), so a checked one keeps its normal look. */
+.keel-radio-button--error .keel-radio-button__input:not(:checked) + .keel-radio-button__circle {
+  border-color: var(--keel-color-border-danger);
+  background: var(--keel-color-surface-danger-subtle);
+}
+
+/* disabled = true (drawn only with State = default and error = false): only the circle is at layer opacity
+   interactive/disabled; the label keeps full opacity. No hover or press (the :not() selectors above). */
+.keel-radio-button--disabled {
+  cursor: not-allowed;
+}
+.keel-radio-button--disabled .keel-radio-button__circle {
+  opacity: var(--keel-interactive-disabled);
+}

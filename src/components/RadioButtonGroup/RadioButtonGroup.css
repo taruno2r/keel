@@ -1,0 +1,16 @@
+/*
+ * RadioButtonGroup: Figma Keel, component set "RadioButtonGroup" (RadioButton page, node 10550:550).
+ * The "RadioButton Items" slot stacks its radio buttons top to bottom.
+ * gap = default: spacing/4x apart. gap = custom: any spacing variable (drawn at spacing/6x in Figma, and
+ * annotated "Should allow custom values for gap from the available spacing variables"); code sets it from
+ * `customGap` through --keel-radio-button-group-gap.
+ */
+.keel-radio-button-group {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--keel-radio-button-group-gap, var(--keel-spacing-4x));
+  /* Figma's component is a fixed 328px wide; in code the group fills its container instead. */
+  width: 100%;
+}

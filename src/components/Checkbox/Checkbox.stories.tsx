@@ -86,7 +86,8 @@ export const ErrorState: Story = {
   },
 }
 
-/** Figma error = true, checked = true. Hover or press to see the danger-hover fill. */
+/** Code only: Figma draws error only unchecked, because checking the box answers it. If `error` is still set, a
+ * checked box keeps its normal checked look (it stays `aria-invalid`). */
 export const ErrorChecked: Story = {
   name: 'Error, checked',
   args: { label: 'I agree to the terms', error: true, defaultChecked: true },
@@ -167,7 +168,7 @@ export const SelectAll: Story = {
   },
 }
 
-/** Every drawn Figma variant of the box: unchecked, checked and indeterminate, with and without error, and disabled.
+/** Every drawn Figma variant of the box: unchecked, checked and indeterminate, error (unchecked only), and disabled.
  * Hover, press or Tab to each to see Figma's hover, active and focused variants. */
 export const AllVariants: Story = {
   name: 'All variants',
@@ -176,9 +177,9 @@ export const AllVariants: Story = {
       <Checkbox label="Off" />
       <Checkbox label="On" defaultChecked />
       <Checkbox label="Mixed" defaultChecked indeterminate />
-      <Checkbox label="Off" error />
-      <Checkbox label="On" error defaultChecked />
-      <Checkbox label="Mixed" error defaultChecked indeterminate />
+      <Checkbox label="Error" error />
+      <span />
+      <span />
       <Checkbox label="Off" disabled />
       <Checkbox label="On" disabled defaultChecked />
       <Checkbox label="Mixed" disabled defaultChecked indeterminate />

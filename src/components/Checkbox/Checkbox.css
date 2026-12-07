@@ -44,6 +44,10 @@
   border-radius: var(--keel-border-radius-md);
   background: transparent;
   pointer-events: none;
+  /* Hover and press animate over motion/duration-1, like Button. No easing token yet, so the CSS default. */
+  transition:
+    background-color var(--keel-motion-duration-1),
+    transform var(--keel-motion-duration-1);
 }
 
 /* The check (Icon/check) and the dash (Icon/minus) are 12px (xsmall) in icon/on-accent, shown only when
@@ -80,15 +84,30 @@
 
 /* State = hover and active (Figma draws both the same). Hovering anywhere on the checkbox, label
    included, counts, because a click on the label toggles it too.
-   checked = false: surface/page-hover fill. checked = true: surface/accent-hover. With error = true,
-   the unchecked box keeps its error look, so the :not() selectors leave it alone. */
+   checked = false: surface/page-hover fill, except with error = true, where Figma keeps the error look.
+   checked = true: surface/accent-hover, with or without error (a checked box has no error look). */
 .keel-checkbox:not(.keel-checkbox--disabled):not(.keel-checkbox--error):is(:hover, :active) .keel-checkbox__box {
   background: var(--keel-color-surface-page-hover);
 }
-.keel-checkbox:not(.keel-checkbox--disabled):not(.keel-checkbox--error):is(:hover, :active)
+.keel-checkbox:not(.keel-checkbox--disabled):is(:hover, :active)
   .keel-checkbox__input:is(:checked, :indeterminate)
   + .keel-checkbox__box {
   background: var(--keel-color-surface-accent-hover);
+}
+
+/* State = active: pressing anywhere on the checkbox (label included) also scales the box down to
+   interactive/active/scale-1, the strongest scale, because 20px is the smallest pressable size in Keel (Button
+   and IconButton use scale-3). Only the box scales, not the label. Error included: Figma draws the error
+   colours the same on press, and the scale is motion, not colour. Code-only (Figma can't bind a variable to
+   scale), and turned off for reduced motion. */
+.keel-checkbox:not(.keel-checkbox--disabled):active .keel-checkbox__box {
+  transform: scale(var(--keel-interactive-active-scale-1));
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Only the scale goes: the colour fade doesn't move anything, so its transition stays. */
+  .keel-checkbox:not(.keel-checkbox--disabled):active .keel-checkbox__box {
+    transform: none;
+  }
 }
 
 /* State = focused: Figma "Focus Ring" sits interactive/focus-ring/offset (2px) outside the box, with a
@@ -101,26 +120,12 @@
   outline-offset: var(--keel-interactive-focus-ring-offset);
 }
 
-/* error = true, checked = false: surface/danger-subtle fill and a border/danger stroke, on hover and
-   press too. */
-.keel-checkbox--error .keel-checkbox__box {
+/* error = true, checked = false: surface/danger-subtle fill and a border/danger stroke, on hover, press and
+   focus too (Figma draws the focused one with the error look and the focus ring). Figma draws error only
+   unchecked: checking the box answers it, so a checked or indeterminate box keeps its normal look. */
+.keel-checkbox--error .keel-checkbox__input:not(:checked):not(:indeterminate) + .keel-checkbox__box {
   border-color: var(--keel-color-border-danger);
   background: var(--keel-color-surface-danger-subtle);
-}
-.keel-checkbox--error .keel-checkbox__check,
-.keel-checkbox--error .keel-checkbox__dash {
-  color: var(--keel-color-icon-on-feedback);
-}
-/* error = true, checked = true: surface/danger fill, still with the border/danger stroke, and the icon in
-   icon/on-feedback. Hover and active: surface/danger-hover. Focused keeps surface/danger, as in Figma. */
-.keel-checkbox--error .keel-checkbox__input:is(:checked, :indeterminate) + .keel-checkbox__box {
-  border-color: var(--keel-color-border-danger);
-  background: var(--keel-color-surface-danger);
-}
-.keel-checkbox--error:not(.keel-checkbox--disabled):is(:hover, :active)
-  .keel-checkbox__input:is(:checked, :indeterminate)
-  + .keel-checkbox__box {
-  background: var(--keel-color-surface-danger-hover);
 }
 
 /* disabled = true (its own Figma property, drawn only with State = default and error = false): only the

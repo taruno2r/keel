@@ -1,5 +1,6 @@
-import { useEffect, useRef, type InputHTMLAttributes } from 'react'
+import { useContext, useEffect, useRef, type InputHTMLAttributes } from 'react'
 import { Icon } from '../Icon'
+import { CheckboxGroupContext } from './context'
 import './Checkbox.css'
 
 /**
@@ -25,7 +26,8 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
   indeterminate?: boolean
   /**
    * Figma `error` on the nested `.CheckboxInput`: shows the danger look and marks the checkbox as
-   * invalid (`aria-invalid`). Figma has no error message for a single checkbox yet.
+   * invalid (`aria-invalid`). Figma draws it only unchecked: a checked or indeterminate box keeps its
+   * normal look. Inside a `CheckboxGroup`, set the group's `error` instead. Figma has no error message yet.
    */
   error?: boolean
   /**
@@ -45,7 +47,7 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
 export function Checkbox({
   label,
   indeterminate = false,
-  error = false,
+  error: ownError = false,
   disabled = false,
   className,
   style,
@@ -53,6 +55,9 @@ export function Checkbox({
   ...rest
 }: CheckboxProps) {
   const inputRef = useRef<HTMLInputElement>(null)
+  // A group's error applies to every checkbox in it.
+  const group = useContext(CheckboxGroupContext)
+  const error = ownError || Boolean(group?.error)
 
   // HTML has no indeterminate attribute: it can only be set on the element.
   useEffect(() => {

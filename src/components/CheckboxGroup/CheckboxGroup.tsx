@@ -1,4 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react'
+import { CheckboxGroupContext } from '../Checkbox/context'
 import './CheckboxGroup.css'
 
 /** The Keel spacing tokens (`--keel-spacing-*`), for `customGap`. */
@@ -19,26 +20,43 @@ export interface CheckboxGroupProps extends HTMLAttributes<HTMLDivElement> {
    * in Figma. Ignored when `gap` is `default`.
    */
   customGap?: CheckboxGroupSpacing
+  /**
+   * Figma `error`: every checkbox in the group shows its error look and is marked invalid (`aria-invalid`),
+   * like when at least one option has to be chosen. Clear it once one is. Figma has no error message for
+   * the group yet. Defaults to `false`.
+   */
+  error?: boolean
 }
 
 /**
  * Use a checkbox group to stack related checkboxes that answer one question, like which notifications
  * to get. People can select any number of the checkboxes in it. Figma has no heading for the group, so
  * name it for screen readers: point `aria-labelledby` at the heading or question above it, or give it an
- * `aria-label`. Keep the default `gap`; use `custom` with a `customGap` only when the layout needs
+ * `aria-label`. Set `error` when at least one option has to be chosen and none is, and clear it once one
+ * is. Keep the default `gap`; use `custom` with a `customGap` only when the layout needs
  * tighter or looser spacing.
  */
-export function CheckboxGroup({ children, gap = 'default', customGap = '6x', className, style, ...rest }: CheckboxGroupProps) {
+export function CheckboxGroup({
+  children,
+  gap = 'default',
+  customGap = '6x',
+  error = false,
+  className,
+  style,
+  ...rest
+}: CheckboxGroupProps) {
   const gapStyle: CSSProperties | undefined =
     gap === 'custom' ? ({ '--keel-checkbox-group-gap': `var(--keel-spacing-${customGap})` } as CSSProperties) : undefined
   return (
-    <div
-      role="group"
-      className={['keel-checkbox-group', className].filter(Boolean).join(' ')}
-      style={gapStyle ? { ...gapStyle, ...style } : style}
-      {...rest}
-    >
-      {children}
-    </div>
+    <CheckboxGroupContext.Provider value={{ error }}>
+      <div
+        role="group"
+        className={['keel-checkbox-group', className].filter(Boolean).join(' ')}
+        style={gapStyle ? { ...gapStyle, ...style } : style}
+        {...rest}
+      >
+        {children}
+      </div>
+    </CheckboxGroupContext.Provider>
   )
 }

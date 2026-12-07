@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-07T09:27:41.170Z"
+    "exportedAt": "2026-12-07T11:31:32.172Z"
   },
   "components": [
     {
@@ -278,6 +278,15 @@
           "type": "SLOT"
         },
         {
+          "name": "error",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
           "name": "gap",
           "type": "VARIANT",
           "options": [
@@ -287,10 +296,12 @@
           "default": "default"
         }
       ],
-      "description": "Use a checkbox group to stack related checkboxes that answer one question, like which notifications to get. People can select any number of the checkboxes in it. Put the question or a heading above the group so people know what the options are for. Keep the default gap; use custom only when the layout needs tighter or looser spacing, and set it to a spacing variable.",
+      "description": "Use a checkbox group to stack related checkboxes that answer one question, like which notifications to get. People can select any number of the checkboxes in it. Put the question or a heading above the group so people know what the options are for. Set error when at least one option has to be chosen and none is, and clear it once one is. Keep the default gap; use custom only when the layout needs tighter or looser spacing, and set it to a spacing variable.",
       "variants": [
-        "gap=custom",
-        "gap=default"
+        "gap=custom, error=false",
+        "gap=custom, error=true",
+        "gap=default, error=false",
+        "gap=default, error=true"
       ]
     },
     {
@@ -445,6 +456,99 @@
         }
       ],
       "description": "Use a label to name a form field, like a text field. Keep it short and specific, and use required to mark fields people must fill in."
+    },
+    {
+      "name": "RadioButton",
+      "page": "RadioButton",
+      "nodeId": "5057:557",
+      "key": "10f34e0d16655c1a958691dba4fc8074d0786bf2",
+      "properties": [
+        {
+          "name": "State",
+          "type": "VARIANT",
+          "nested": ".RadioButtonInput",
+          "options": [
+            "default",
+            "hover",
+            "active",
+            "focused"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "nested": ".RadioButtonInput",
+          "options": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "nested": ".RadioButtonInput",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "error",
+          "type": "VARIANT",
+          "nested": ".RadioButtonInput",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Label"
+        }
+      ],
+      "description": "Use radio buttons to let people choose exactly one option from a short list, like a delivery speed. Put them in a RadioButtonGroup, so only one can be selected at a time. When people can choose any number of options, use checkboxes instead. Write the label as the option itself, like “Standard delivery”. When a required question is left unanswered, set error on the group, and clear it once an option is picked."
+    },
+    {
+      "name": "RadioButtonGroup",
+      "page": "RadioButton",
+      "nodeId": "10550:550",
+      "key": "ad2145fc112faeff440ffa273a0d4d3fd2f579fd",
+      "properties": [
+        {
+          "name": "RadioButton Items",
+          "type": "SLOT"
+        },
+        {
+          "name": "error",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "gap",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "custom"
+          ],
+          "default": "default"
+        }
+      ],
+      "description": "Use a radio button group to stack the radio buttons that answer one question, like which delivery speed to use. Only one of them can be selected. The group has no heading, so put the question above it, where screen readers can use it as the group’s name. Set error when the question is required and left unanswered, and clear it once an option is picked. Keep the default gap; use custom only when the layout needs tighter or looser spacing.",
+      "variants": [
+        "gap=custom, error=false",
+        "gap=custom, error=true",
+        "gap=default, error=false",
+        "gap=default, error=true"
+      ]
     },
     {
       "name": "TextArea",

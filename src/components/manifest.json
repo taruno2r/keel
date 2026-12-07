@@ -782,6 +782,29 @@
       ]
     },
     {
+      "name": "Separator",
+      "import": "import { Separator } from 'keel';",
+      "description": "Use a separator to divide groups of content, like the sections of a settings page or the items above\nand below a list. It stretches across its container; set the space around it with the layout’s gap.\nUse it sparingly: spacing alone often separates content well enough. For a line that’s only decoration,\npass `aria-hidden`, so screen readers don’t announce it.",
+      "props": [],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma Separator: a border/default line, border/width/sm (1px) thick, across the container.",
+          "code": "const Default = () => <Separator />;"
+        },
+        {
+          "name": "Between sections",
+          "description": "Code only: between two sections in a column layout, with the space set by the layout's gap.",
+          "code": "const BetweenSections = () => <div\n    style={{ display: 'flex', flexDirection: 'column', gap: 'var(--keel-spacing-4x)' }}>\n    <p style={{ margin: 0 }}>Email notifications</p>\n    <Separator />\n    <p style={{ margin: 0 }}>Push notifications</p>\n</div>;"
+        },
+        {
+          "name": "Decorative",
+          "description": "Code only: a purely visual line, hidden from screen readers with `aria-hidden`.",
+          "code": "const Decorative = () => <Separator aria-hidden />;"
+        }
+      ]
+    },
+    {
       "name": "TextArea",
       "import": "import { TextArea } from 'keel';",
       "description": "Use a text area to let people enter longer text over several lines, like a comment, a message or\na description. For a single line, like a name or an email address, use a text field. Always give it\na clear label. Use `description` for a hint, and `error` to explain what's wrong and how to fix it.",

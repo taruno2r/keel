@@ -232,7 +232,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Figma `error` on the nested `.CheckboxInput`: shows the danger look and marks the checkbox as\ninvalid (`aria-invalid`). Figma has no error message for a single checkbox yet."
+          "description": "Figma `error` on the nested `.CheckboxInput`: shows the danger look and marks the checkbox as\ninvalid (`aria-invalid`). Figma draws it only unchecked: a checked or indeterminate box keeps its\nnormal look. Inside a `CheckboxGroup`, set the group's `error` instead. Figma has no error message yet."
         },
         {
           "name": "disabled",
@@ -265,7 +265,7 @@
         },
         {
           "name": "Error, checked",
-          "description": "Figma error = true, checked = true. Hover or press to see the danger-hover fill.",
+          "description": "Code only: Figma draws error only unchecked, because checking the box answers it. If `error` is still set, a\nchecked box keeps its normal checked look (it stays `aria-invalid`).",
           "code": "const ErrorChecked = () => <Checkbox\n    label=\"I agree to the terms\"\n    indeterminate={false}\n    error\n    disabled={false}\n    onChange={() => {}}\n    defaultChecked />;"
         },
         {
@@ -295,15 +295,15 @@
         },
         {
           "name": "All variants",
-          "description": "Every drawn Figma variant of the box: unchecked, checked and indeterminate, with and without error, and disabled.\nHover, press or Tab to each to see Figma's hover, active and focused variants.",
-          "code": "const AllVariants = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, auto)', gap: 'var(--keel-spacing-4x)' }}>\n    <Checkbox label=\"Off\" />\n    <Checkbox label=\"On\" defaultChecked />\n    <Checkbox label=\"Mixed\" defaultChecked indeterminate />\n    <Checkbox label=\"Off\" error />\n    <Checkbox label=\"On\" error defaultChecked />\n    <Checkbox label=\"Mixed\" error defaultChecked indeterminate />\n    <Checkbox label=\"Off\" disabled />\n    <Checkbox label=\"On\" disabled defaultChecked />\n    <Checkbox label=\"Mixed\" disabled defaultChecked indeterminate />\n  </div>\n);"
+          "description": "Every drawn Figma variant of the box: unchecked, checked and indeterminate, error (unchecked only), and disabled.\nHover, press or Tab to each to see Figma's hover, active and focused variants.",
+          "code": "const AllVariants = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, auto)', gap: 'var(--keel-spacing-4x)' }}>\n    <Checkbox label=\"Off\" />\n    <Checkbox label=\"On\" defaultChecked />\n    <Checkbox label=\"Mixed\" defaultChecked indeterminate />\n    <Checkbox label=\"Error\" error />\n    <span />\n    <span />\n    <Checkbox label=\"Off\" disabled />\n    <Checkbox label=\"On\" disabled defaultChecked />\n    <Checkbox label=\"Mixed\" disabled defaultChecked indeterminate />\n  </div>\n);"
         }
       ]
     },
     {
       "name": "CheckboxGroup",
       "import": "import { CheckboxGroup } from 'keel';",
-      "description": "Use a checkbox group to stack related checkboxes that answer one question, like which notifications\nto get. People can select any number of the checkboxes in it. Figma has no heading for the group, so\nname it for screen readers: point `aria-labelledby` at the heading or question above it, or give it an\n`aria-label`. Keep the default `gap`; use `custom` with a `customGap` only when the layout needs\ntighter or looser spacing.",
+      "description": "Use a checkbox group to stack related checkboxes that answer one question, like which notifications\nto get. People can select any number of the checkboxes in it. Figma has no heading for the group, so\nname it for screen readers: point `aria-labelledby` at the heading or question above it, or give it an\n`aria-label`. Set `error` when at least one option has to be chosen and none is, and clear it once one\nis. Keep the default `gap`; use `custom` with a `customGap` only when the layout needs\ntighter or looser spacing.",
       "props": [
         {
           "name": "children",
@@ -324,33 +324,49 @@
           "required": false,
           "default": "'6x'",
           "description": "Code only (in Figma you set the custom variant's gap to a spacing variable). The spacing token to use\nwhen `gap` is `custom`, like `2x` for `--keel-spacing-2x`. Defaults to `6x`, the custom variant's gap\nin Figma. Ignored when `gap` is `default`."
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Figma `error`: every checkbox in the group shows its error look and is marked invalid (`aria-invalid`),\nlike when at least one option has to be chosen. Clear it once one is. Figma has no error message for\nthe group yet. Defaults to `false`."
         }
       ],
       "examples": [
         {
           "name": "Default",
-          "description": "Figma gap = default (16px), with three Checkbox instances in its Checkbox Items slot. Each one toggles on its own.",
-          "code": "const Default = () => <CheckboxGroup aria-label=\"Notifications\">(<>\n      <Checkbox label=\"Comments\" defaultChecked />\n      <Checkbox label=\"Mentions\" />\n      <Checkbox label=\"Weekly summary\" />\n    </>)</CheckboxGroup>;"
+          "description": "Figma gap = default (16px), error = false, with three unchecked Checkbox instances in its Checkbox Items slot, as\nFigma draws it. Its test doesn't check anything, so you can try `error` and the other controls on it.",
+          "code": "const Default = args => {\n    const [, updateArgs] = useArgs()\n\n    return (\n        <CheckboxGroup\n            aria-label=\"Notifications\"\n            onChange={(event) => {\n              args.onChange?.(event)\n              if (args.error && (event.target as HTMLInputElement).checked) updateArgs({ error: false })\n            }}><>\n                <Checkbox label=\"Comments\" />\n                <Checkbox label=\"Mentions\" />\n                <Checkbox label=\"Weekly summary\" />\n            </></CheckboxGroup>\n    );\n};"
+        },
+        {
+          "name": "Checking options",
+          "description": "Code only: each checkbox in the group toggles on its own, so any number can be checked.",
+          "code": "const Checking = args => {\n    const [, updateArgs] = useArgs()\n\n    return (\n        <CheckboxGroup\n            aria-label=\"Notifications\"\n            onChange={(event) => {\n              args.onChange?.(event)\n              if (args.error && (event.target as HTMLInputElement).checked) updateArgs({ error: false })\n            }}><>\n                <Checkbox label=\"Comments\" />\n                <Checkbox label=\"Mentions\" />\n                <Checkbox label=\"Weekly summary\" />\n            </></CheckboxGroup>\n    );\n};"
         },
         {
           "name": "Custom gap",
           "description": "Figma gap = custom, at the 6x (24px) Figma draws. Any spacing token works: pick one with `customGap`.",
-          "code": "const CustomGap = () => <CheckboxGroup aria-label=\"Notifications\" gap=\"custom\" customGap=\"6x\">(<>\n      <Checkbox label=\"Comments\" defaultChecked />\n      <Checkbox label=\"Mentions\" />\n      <Checkbox label=\"Weekly summary\" />\n    </>)</CheckboxGroup>;"
+          "code": "const CustomGap = args => {\n    const [, updateArgs] = useArgs()\n\n    return (\n        <CheckboxGroup\n            aria-label=\"Notifications\"\n            gap=\"custom\"\n            customGap=\"6x\"\n            onChange={(event) => {\n              args.onChange?.(event)\n              if (args.error && (event.target as HTMLInputElement).checked) updateArgs({ error: false })\n            }}><>\n                <Checkbox label=\"Comments\" />\n                <Checkbox label=\"Mentions\" />\n                <Checkbox label=\"Weekly summary\" />\n            </></CheckboxGroup>\n    );\n};"
         },
         {
           "name": "Custom gap, tight",
           "description": "Figma gap = custom, set to a tighter spacing variable (2x, 8px).",
-          "code": "const CustomGapTight = () => <CheckboxGroup aria-label=\"Notifications\" gap=\"custom\" customGap=\"2x\">(<>\n      <Checkbox label=\"Comments\" defaultChecked />\n      <Checkbox label=\"Mentions\" />\n      <Checkbox label=\"Weekly summary\" />\n    </>)</CheckboxGroup>;"
+          "code": "const CustomGapTight = args => {\n    const [, updateArgs] = useArgs()\n\n    return (\n        <CheckboxGroup\n            aria-label=\"Notifications\"\n            gap=\"custom\"\n            customGap=\"2x\"\n            onChange={(event) => {\n              args.onChange?.(event)\n              if (args.error && (event.target as HTMLInputElement).checked) updateArgs({ error: false })\n            }}><>\n                <Checkbox label=\"Comments\" />\n                <Checkbox label=\"Mentions\" />\n                <Checkbox label=\"Weekly summary\" />\n            </></CheckboxGroup>\n    );\n};"
         },
         {
           "name": "Labelled by a heading",
           "description": "Code only: named by the question above it with `aria-labelledby`. Figma doesn't design the heading; this one\nis plain text for the example.",
-          "code": "const LabelledByHeading = () => <CheckboxGroup aria-label={undefined} aria-labelledby=\"notify-heading\">(<>\n      <Checkbox label=\"Comments\" defaultChecked />\n      <Checkbox label=\"Mentions\" />\n      <Checkbox label=\"Weekly summary\" />\n    </>)</CheckboxGroup>;"
+          "code": "const LabelledByHeading = args => {\n    const [, updateArgs] = useArgs()\n\n    return (\n        <CheckboxGroup\n            aria-label={undefined}\n            aria-labelledby=\"notify-heading\"\n            onChange={(event) => {\n              args.onChange?.(event)\n              if (args.error && (event.target as HTMLInputElement).checked) updateArgs({ error: false })\n            }}><>\n                <Checkbox label=\"Comments\" />\n                <Checkbox label=\"Mentions\" />\n                <Checkbox label=\"Weekly summary\" />\n            </></CheckboxGroup>\n    );\n};"
         },
         {
           "name": "Error",
-          "description": "A group with an error on each checkbox, like when at least one option has to be chosen.",
-          "code": "const ErrorState = () => <CheckboxGroup aria-label=\"Notifications\">(<>\n      <Checkbox label=\"Comments\" error />\n      <Checkbox label=\"Mentions\" error />\n      <Checkbox label=\"Weekly summary\" error />\n    </>)</CheckboxGroup>;"
+          "code": "const ErrorState = () => {\n    const [picked, setPicked] = useState(0)\n\n    return (\n        <CheckboxGroup\n            aria-label=\"Notifications\"\n            error={picked === 0}\n            onChange={(event) => {\n              const target = event.target as HTMLInputElement\n              setPicked((n) => n + (target.checked ? 1 : -1))\n            }}><>\n                <Checkbox label=\"Comments\" />\n                <Checkbox label=\"Mentions\" />\n                <Checkbox label=\"Weekly summary\" />\n            </></CheckboxGroup>\n    );\n};"
+        },
+        {
+          "name": "Error, then checked",
+          "description": "The Error story, tested: Tab focuses the first box, which keeps the error look with the focus ring (Figma\nState = focused, error = true). Checking a box then clears the error.",
+          "code": "const ErrorThenChecked = () => {\n    const [picked, setPicked] = useState(0)\n\n    return (\n        <CheckboxGroup\n            aria-label=\"Notifications\"\n            error={picked === 0}\n            onChange={(event) => {\n              const target = event.target as HTMLInputElement\n              setPicked((n) => n + (target.checked ? 1 : -1))\n            }}><>\n                <Checkbox label=\"Comments\" />\n                <Checkbox label=\"Mentions\" />\n                <Checkbox label=\"Weekly summary\" />\n            </></CheckboxGroup>\n    );\n};"
         }
       ]
     },
@@ -525,6 +541,197 @@
           "name": "Required",
           "description": "Figma required = true: the required symbol (*) in text/warning.",
           "code": "const Required = () => <Label label=\"Label\" required />;"
+        }
+      ]
+    },
+    {
+      "name": "RadioButton",
+      "import": "import { RadioButton } from 'keel';",
+      "description": "Use radio buttons to let people choose exactly one option from a short list, like a delivery speed.\nPut them in a `RadioButtonGroup`, so only one can be selected at a time. When people can choose any\nnumber of options, use checkboxes instead. Write the `label` as the option itself, like “Standard\ndelivery”. When a required question is left unanswered, set `error` on the group, and clear it once\nan option is picked.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Figma `label`: the text next to the circle. Always required, so the radio button has an accessible name."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Code only: the value this option stands for, sent with the form and passed to the group's `onChange`\nwhen the option is picked. Figma's label is only the text people see."
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `checked` on the nested `.RadioButtonInput`: whether this option is the one selected. Inside a\n`RadioButtonGroup`, set the group's `value` instead."
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `checked` on the nested `.RadioButtonInput`, for a radio button that manages itself."
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Figma `error` on the nested `.RadioButtonInput`: shows the danger look (a light danger fill and ring) and marks the radio button as\ninvalid (`aria-invalid`). Inside a `RadioButtonGroup`, set the group's `error` instead, which applies to\nevery option. Figma draws it only unchecked: a checked radio button keeps its checked look."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Figma `disabled` on the nested `.RadioButtonInput`: the circle is shown at `--keel-interactive-disabled`\nopacity (the label isn't dimmed, as in Figma) and can't be focused or picked."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma State = default, checked = false. Clicking the label picks it; clicking again leaves it picked.",
+          "code": "const Default = () => <RadioButton\n    label=\"Standard delivery\"\n    value=\"standard\"\n    error={false}\n    disabled={false}\n    onChange={() => {}} />;"
+        },
+        {
+          "name": "Checked",
+          "description": "Figma checked = true.",
+          "code": "const Checked = () => <RadioButton\n    label=\"Standard delivery\"\n    value=\"standard\"\n    error={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultChecked />;"
+        },
+        {
+          "name": "Error",
+          "description": "Figma error = true, checked = false: a light danger fill and a danger ring, marked invalid for screen readers.",
+          "code": "const ErrorState = () => <RadioButton\n    label=\"Standard delivery\"\n    value=\"standard\"\n    error\n    disabled={false}\n    onChange={() => {}} />;"
+        },
+        {
+          "name": "Error, checked",
+          "description": "Code only: Figma doesn't draw error with checked = true, because picking an option ends the error. If\n`error` is still set, a checked radio button keeps its normal checked look.",
+          "code": "const ErrorChecked = () => <RadioButton\n    label=\"Standard delivery\"\n    value=\"standard\"\n    error\n    disabled={false}\n    onChange={() => {}}\n    defaultChecked />;"
+        },
+        {
+          "name": "Disabled",
+          "description": "Figma disabled = true: the circle at the interactive/disabled opacity; it can't be focused or picked.",
+          "code": "const Disabled = () => <RadioButton\n    label=\"Standard delivery\"\n    value=\"standard\"\n    error={false}\n    disabled\n    onChange={() => {}} />;"
+        },
+        {
+          "name": "Disabled, checked",
+          "description": "Figma disabled = true, checked = true.",
+          "code": "const DisabledChecked = () => <RadioButton\n    label=\"Standard delivery\"\n    value=\"standard\"\n    error={false}\n    disabled\n    onChange={() => {}}\n    defaultChecked />;"
+        },
+        {
+          "name": "Long Label",
+          "description": "A long label wraps under itself; the circle stays next to its first line.",
+          "code": "const LongLabel = () => <RadioButton\n    label=\"Standard delivery, 3 to 5 working days, free on orders over the minimum amount\"\n    value=\"standard\"\n    error={false}\n    disabled={false}\n    onChange={() => {}} />;"
+        },
+        {
+          "name": "All variants",
+          "description": "Every drawn Figma variant side by side (hover, press and focus are browser states: try them).",
+          "code": "const AllVariants = () => (\n  <div style={{ display: 'grid', gap: 'var(--keel-spacing-4x)' }}>\n    <RadioButton name=\"v1\" value=\"a\" label=\"Unchecked\" />\n    <RadioButton name=\"v2\" value=\"a\" label=\"Checked\" defaultChecked />\n    <RadioButton name=\"v3\" value=\"a\" label=\"Error\" error />\n    <RadioButton name=\"v4\" value=\"a\" label=\"Disabled\" disabled />\n    <RadioButton name=\"v5\" value=\"a\" label=\"Disabled, checked\" disabled defaultChecked />\n  </div>\n);"
+        }
+      ]
+    },
+    {
+      "name": "RadioButtonGroup",
+      "import": "import { RadioButtonGroup } from 'keel';",
+      "description": "Use a radio button group to stack the radio buttons that answer one question, like which delivery\nspeed to use. Only one of them can be selected, and the arrow keys move between them. Figma has no\nheading for the group, so name it for screen readers: point `aria-labelledby` at the question above it,\nor give it an `aria-label`. Set the selected option with `value` (or `defaultValue`). Set `error` when\nthe question is required and left unanswered, and clear it once an option is picked. Keep the default\n`gap`; use `custom` with a `customGap` only when the layout needs tighter or looser spacing.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Figma `RadioButton Items` (a slot for RadioButton): the `RadioButton` components in the group, top to bottom."
+        },
+        {
+          "name": "gap",
+          "type": "'default' | 'custom'",
+          "required": false,
+          "default": "'default'",
+          "description": "Same as Figma `gap`: `default` puts the radio buttons `--keel-spacing-4x` (16px) apart; `custom` uses\n`customGap`. Defaults to `default`, like Figma."
+        },
+        {
+          "name": "customGap",
+          "type": "'0' | '1x' | '2x' | '3x' | '4x' | '5x' | '6x' | '8x' | '10x' | '12x' | '16x'",
+          "required": false,
+          "default": "'6x'",
+          "description": "Code only (in Figma you set the custom variant's gap to a spacing variable). The spacing token to use\nwhen `gap` is `custom`, like `2x` for `--keel-spacing-2x`. Defaults to `6x`, the custom variant's gap\nin Figma. Ignored when `gap` is `default`."
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Figma `error`: every radio button in the group shows its error look, and the group and its options are\nmarked invalid (`aria-invalid`), like when a required question is left unanswered. Clear it once an\noption is picked. Figma has no error message for the group yet. Defaults to `false`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Code only: the form field name every radio button in the group shares, which is what lets only one be\nselected and the arrow keys move between them. Defaults to a generated name."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Code only: the `value` of the selected radio button. Use with `onChange`; use `defaultValue` instead to let the group manage itself."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Code only: the `value` of the radio button selected at first, for a group that manages itself."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string, event: ChangeEvent<HTMLInputElement>) => void",
+          "required": false,
+          "description": "Code only: called with the picked radio button's `value` when the selection changes."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma gap = default (16px), error = false, with three unchecked RadioButton instances in its RadioButton Items\nslot, as Figma draws it. Its test doesn't pick anything, so you can try `error` and the other controls on it.",
+          "code": "const Default = args => {\n    const [, updateArgs] = useArgs()\n\n    return (\n        <RadioButtonGroup\n            aria-label=\"Delivery\"\n            onChange={(value, event) => {\n              args.onChange?.(value, event)\n              if (args.error) updateArgs({ error: false })\n            }}>{options()}</RadioButtonGroup>\n    );\n};"
+        },
+        {
+          "name": "Picking an option",
+          "description": "Code only: `defaultValue` picks an option at first. Picking another unpicks it, and `onChange` gets the picked\nvalue.",
+          "code": "const Picking = args => {\n    const [, updateArgs] = useArgs()\n\n    return (\n        <RadioButtonGroup\n            aria-label=\"Delivery\"\n            defaultValue=\"standard\"\n            onChange={(value, event) => {\n              args.onChange?.(value, event)\n              if (args.error) updateArgs({ error: false })\n            }}>{options()}</RadioButtonGroup>\n    );\n};"
+        },
+        {
+          "name": "Keyboard",
+          "description": "Code only: Tab moves to the selected option, the arrow keys move and pick, and Tab again leaves the group.",
+          "code": "const Keyboard = () => <>\n    <RadioButtonGroup aria-label=\"Delivery\" onChange={() => {}} defaultValue=\"express\">{options()}</RadioButtonGroup>\n    <button type=\"button\" style={{ marginTop: 'var(--keel-spacing-4x)' }}>Next\n              </button>\n</>;"
+        },
+        {
+          "name": "Controlled",
+          "description": "Code only: the group's `value` set from state, so the app decides what's selected.",
+          "code": "const Controlled = args => {\n    const [value, setValue] = useState('pickup')\n\n    return (\n        <>\n            <RadioButtonGroup\n                aria-label=\"Delivery\"\n                value={value}\n                onChange={(next, event) => {\n                  setValue(next)\n                  args.onChange?.(next, event)\n                }}>{options()}</RadioButtonGroup>\n            <p style={{ margin: 'var(--keel-spacing-4x) 0 0', font: 'inherit' }}>Selected: {value}</p>\n        </>\n    );\n};"
+        },
+        {
+          "name": "Custom gap",
+          "description": "Figma gap = custom, at the 6x (24px) Figma draws. Any spacing token works: pick one with `customGap`.",
+          "code": "const CustomGap = args => {\n    const [, updateArgs] = useArgs()\n\n    return (\n        <RadioButtonGroup\n            aria-label=\"Delivery\"\n            gap=\"custom\"\n            customGap=\"6x\"\n            onChange={(value, event) => {\n              args.onChange?.(value, event)\n              if (args.error) updateArgs({ error: false })\n            }}>{options()}</RadioButtonGroup>\n    );\n};"
+        },
+        {
+          "name": "Custom gap, tight",
+          "description": "Figma gap = custom, set to a tighter spacing variable (2x, 8px).",
+          "code": "const CustomGapTight = args => {\n    const [, updateArgs] = useArgs()\n\n    return (\n        <RadioButtonGroup\n            aria-label=\"Delivery\"\n            gap=\"custom\"\n            customGap=\"2x\"\n            onChange={(value, event) => {\n              args.onChange?.(value, event)\n              if (args.error) updateArgs({ error: false })\n            }}>{options()}</RadioButtonGroup>\n    );\n};"
+        },
+        {
+          "name": "Labelled by a heading",
+          "description": "Code only: named by the question above it with `aria-labelledby`. Figma doesn't design the heading; this one\nis plain text for the example.",
+          "code": "const LabelledByHeading = args => {\n    const [, updateArgs] = useArgs()\n\n    return (\n        <RadioButtonGroup\n            aria-label={undefined}\n            aria-labelledby=\"delivery-heading\"\n            onChange={(value, event) => {\n              args.onChange?.(value, event)\n              if (args.error) updateArgs({ error: false })\n            }}>{options()}</RadioButtonGroup>\n    );\n};"
+        },
+        {
+          "name": "Error",
+          "code": "const ErrorState = () => {\n    const [value, setValue] = useState<string>()\n\n    return (\n        <RadioButtonGroup\n            aria-label=\"Delivery\"\n            error={value === undefined}\n            value={value}\n            onChange={(next) => setValue(next)}>{options()}</RadioButtonGroup>\n    );\n};"
+        },
+        {
+          "name": "Error, then picked",
+          "description": "The Error story, tested: Tab focuses the first option without picking it, and it keeps the error look with the\nfocus ring (Figma State = focused, error = true). Picking an option then clears the error.",
+          "code": "const ErrorThenPicked = () => {\n    const [value, setValue] = useState<string>()\n\n    return (\n        <RadioButtonGroup\n            aria-label=\"Delivery\"\n            error={value === undefined}\n            value={value}\n            onChange={(next) => setValue(next)}>{options()}</RadioButtonGroup>\n    );\n};"
         }
       ]
     },

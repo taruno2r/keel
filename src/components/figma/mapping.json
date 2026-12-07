@@ -104,6 +104,33 @@
       "properties": {},
       "codeOnly": {}
     },
+    "RadioButton": {
+      "properties": {
+        "State": {
+          "code": null,
+          "note": "Hover, active and focused are browser states (:hover, :active, :focus-visible)."
+        }
+      },
+      "codeOnly": {
+        "value": "The value the option stands for, sent with the form and passed to the group's onChange. Figma's label is only the text people see.",
+        "defaultChecked": "The starting value of checked for a radio button that manages itself (React's uncontrolled form of checked). Not a separate design property."
+      }
+    },
+    "RadioButtonGroup": {
+      "properties": {
+        "RadioButton Items": {
+          "code": "children",
+          "note": "Figma's slot holds the RadioButton instances; in code they're the group's children."
+        }
+      },
+      "codeOnly": {
+        "customGap": "The spacing token when gap is custom. In Figma you set the custom variant's gap to a spacing variable instead (like CheckboxGroup's customGap).",
+        "name": "The form field name the radio buttons share, so only one can be selected and the arrow keys move between them. Browser behaviour, not a design property.",
+        "value": "Which radio button is selected; in Figma you set checked on one of the RadioButton instances instead.",
+        "defaultValue": "Which radio button is selected at first, for a group that manages itself (React's uncontrolled form of value).",
+        "onChange": "Called with the picked radio button's value. Behaviour, not a design property."
+      }
+    },
     "TextArea": {
       "properties": {
         "Populated": {

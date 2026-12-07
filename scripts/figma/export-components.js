@@ -10,7 +10,8 @@
 // components that aren't a variant of a set. Components not built yet are listed by name in
 // `notInCode`, for the report only; their details are added once they're built. `missingInFigma`
 // lists coded components Figma doesn't have. Names starting with "." or "_" are private building
-// blocks and are skipped, and so is the Icons page: icons are synced by /sync-icons.
+// blocks and are skipped, and so is the Icons page: icons are synced by /sync-icons. Properties of an
+// exposed nested instance (even a private one) are exported as the parent's, marked with `nested`.
 
 const CODE_COMPONENTS = /*CODE_COMPONENTS*/ null;
 if (!Array.isArray(CODE_COMPONENTS)) throw new Error('Run `npm run -s components:export` and pass its output instead of this file.');
@@ -40,6 +41,33 @@ for (const page of figma.root.children) {
         prop.default = main ? main.name : def.defaultValue;
       } else prop.default = def.defaultValue;
       properties.push(prop);
+    }
+    // Exposed nested instances: their properties show in the parent's panel in Figma, so they're the
+    // parent's properties too (Checkbox exposes its .CheckboxInput, so selected, error and the rest are
+    // set on Checkbox). Read from the default variant; `nested` names the instance they come from. A name
+    // the parent already uses is prefixed with the instance name, like "Label.required". Only the
+    // component's own instances count: not ones inside another instance or a slot (CheckboxGroup's slot
+    // holds Checkboxes, whose exposed boxes belong to Checkbox).
+    const first = node.type === 'COMPONENT_SET' ? node.defaultVariant || node.children[0] : node;
+    const own = new Set(properties.map((p) => p.name));
+    const direct = (n) => {
+      for (let p = n.parent; p && p !== first; p = p.parent) if (p.type === 'INSTANCE' || p.type === 'SLOT') return false;
+      return true;
+    };
+    for (const inst of first.findAll((n) => n.type === 'INSTANCE' && n.isExposedInstance && direct(n))) {
+      const main = await inst.getMainComponentAsync();
+      const owner = main && main.parent && main.parent.type === 'COMPONENT_SET' ? main.parent : main;
+      const defs = owner ? owner.componentPropertyDefinitions : {};
+      for (const [key, value] of Object.entries(inst.componentProperties)) {
+        const name = clean(key);
+        const prop = { name: own.has(name) ? `${inst.name}.${name}` : name, type: value.type, nested: inst.name };
+        if (value.type === 'VARIANT') prop.options = defs[key] ? defs[key].variantOptions : [];
+        if (value.type === 'INSTANCE_SWAP') {
+          const swapped = await figma.getNodeByIdAsync(value.value);
+          prop.default = swapped ? swapped.name : value.value;
+        } else prop.default = value.value;
+        properties.push(prop);
+      }
     }
     properties.sort((a, b) => a.name.localeCompare(b.name));
     const entry = { name: node.name, page: page.name, nodeId: node.id, key: node.key, properties };

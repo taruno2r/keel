@@ -96,9 +96,22 @@ for (const name of codeByName.keys())
 for (const name of Object.keys(mapping.components))
   if (!codeByName.has(name)) errors.push(`${name}: mapping.json has an entry, but there's no ${name} in code.`);
 
+// Differences that mapping.json allows on purpose, listed on every run so they stay visible: a renamed
+// property, a Figma-only property, or a code-only prop. Each is a place where Figma and code don't match
+// one to one, to flag whenever a component is created or updated.
+const allowed = [];
+for (const [name, map] of Object.entries(mapping.components)) {
+  for (const [prop, m] of Object.entries(map.properties ?? {})) {
+    if (m.code === null) allowed.push(`${name}: Figma "${prop}" has no code prop (${m.note})`);
+    else if (m.code !== prop) allowed.push(`${name}: Figma "${prop}" is code "${m.code}"`);
+  }
+  for (const prop of Object.keys(map.codeOnly ?? {})) allowed.push(`${name}: code "${prop}" has no Figma property`);
+}
+
 const fp = fingerprint(figma);
 if (errors.length) {
   console.error(`✗ Figma and code components differ:\n${errors.map((e) => `  - ${e}`).join('\n')}`);
   process.exit(1);
 }
 console.log(`✓ All ${codeByName.size} coded components match the Figma snapshot (fingerprint ${fp.hash})`);
+if (allowed.length) console.log(`  Allowed differences (mapping.json), ${allowed.length}:\n${allowed.map((a) => `  - ${a}`).join('\n')}`);

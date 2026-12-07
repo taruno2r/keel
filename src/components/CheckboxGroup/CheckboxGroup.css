@@ -1,0 +1,15 @@
+/*
+ * CheckboxGroup: Figma Keel, component set "CheckboxGroup" (Checkbox page, node 10533:522).
+ * The "Checkbox Items" slot stacks its checkboxes top to bottom.
+ * gap = default: spacing/4x apart. gap = custom: any spacing variable (drawn at spacing/6x in Figma); code
+ * sets it from `customGap` through --keel-checkbox-group-gap.
+ */
+.keel-checkbox-group {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--keel-checkbox-group-gap, var(--keel-spacing-4x));
+  /* Figma's component is a fixed 328px wide; in code the group fills its container instead. */
+  width: 100%;
+}

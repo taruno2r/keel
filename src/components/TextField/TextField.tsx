@@ -9,16 +9,19 @@ import './TextField.css'
  */
 export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'children' | 'placeholder'> {
   /**
-   * The text of Figma's nested Label (its `label`). Always required, so the field has an accessible
-   * name; use `hideLabel` to leave it off screen.
+   * Figma `label` on the exposed nested Label: the label text. Always required, so the field has an accessible
+   * name; set `showLabel` to false to leave it off screen.
    */
   label: string
   /**
-   * Figma `label` = false: hides the label. Screen readers still announce it (it becomes the
-   * field's `aria-label`).
+   * Figma `showLabel`: shows the label (the default). Set it to false to hide it; screen readers still
+   * announce it (it becomes the field's `aria-label`).
    */
-  hideLabel?: boolean
-  /** Figma Label `required`: shows the required symbol (*) and marks the field as required. */
+  showLabel?: boolean
+  /**
+   * Figma `required` on the exposed nested Label: shows the required symbol (*) and marks the field
+   * as required.
+   */
   required?: boolean
   /**
    * Figma `description` and `descriptionText`: helper text under the field, like a format hint.
@@ -47,7 +50,7 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
  */
 export function TextField({
   label,
-  hideLabel = false,
+  showLabel = true,
   required = false,
   description,
   error,
@@ -83,7 +86,7 @@ export function TextField({
 
   return (
     <div className={classes}>
-      {!hideLabel && <Label label={label} required={required} htmlFor={inputId} />}
+      {showLabel && <Label label={label} required={required} htmlFor={inputId} />}
       <div className="keel-text-field__input" onMouseDown={focusInput}>
         <input
           ref={inputRef}
@@ -92,7 +95,7 @@ export function TextField({
           className="keel-text-field__control"
           disabled={disabled}
           required={required}
-          aria-label={hideLabel ? label : undefined}
+          aria-label={showLabel ? undefined : label}
           aria-invalid={hasError || undefined}
           aria-describedby={describedBy}
           {...rest}

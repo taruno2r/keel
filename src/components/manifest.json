@@ -198,6 +198,163 @@
       ]
     },
     {
+      "name": "Checkbox",
+      "import": "import { Checkbox } from 'keel';",
+      "description": "Use a checkbox to let people turn a single option on or off, like agreeing to the terms or choosing\nwhich emails to get. Each checkbox works on its own, so people can select any number of them; when\nonly one option can be chosen, don’t use checkboxes. Write the `label` as the option itself, like\n“Email me about new features”. Use `indeterminate` on a “select all” checkbox when only some of the\noptions under it are selected, and `error` when a required checkbox is left unchecked.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Figma `label`: the text next to the box. Always required, so the checkbox has an accessible name."
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `checked` on the nested `.CheckboxInput`: whether the box is checked. Use with `onChange`;\nuse `defaultChecked` instead to let the checkbox manage itself."
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `checked` on the nested `.CheckboxInput`, for a checkbox that manages itself."
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Figma `indeterminate` on the nested `.CheckboxInput`: shows a dash instead of a check, for a\n“select all” checkbox when only some of its options are selected. Screen readers announce it as\n“mixed”. It's display only: the browser clears it when the checkbox is clicked, and your\n`onChange` decides what happens next."
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Figma `error` on the nested `.CheckboxInput`: shows the danger look and marks the checkbox as\ninvalid (`aria-invalid`). Figma has no error message for a single checkbox yet."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Figma `disabled` on the nested `.CheckboxInput`: the box is shown at `--keel-interactive-disabled`\nopacity (the label isn't dimmed, as in Figma) and can't be focused or changed."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma State = default, checked = false. Clicking the label toggles the box.",
+          "code": "const Default = () => <Checkbox\n    label=\"Email me about new features\"\n    indeterminate={false}\n    error={false}\n    disabled={false}\n    onChange={() => {}} />;"
+        },
+        {
+          "name": "Checked",
+          "description": "Figma checked = true.",
+          "code": "const Checked = () => <Checkbox\n    label=\"Email me about new features\"\n    indeterminate={false}\n    error={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultChecked />;"
+        },
+        {
+          "name": "Indeterminate",
+          "description": "Figma checked = true, indeterminate = true: a dash, announced as “mixed”.",
+          "code": "const Indeterminate = () => <Checkbox\n    label=\"Select all\"\n    indeterminate\n    error={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultChecked />;"
+        },
+        {
+          "name": "Error",
+          "description": "Figma error = true, checked = false. Hover keeps the error look, as in Figma.",
+          "code": "const ErrorState = () => <Checkbox\n    label=\"I agree to the terms\"\n    indeterminate={false}\n    error\n    disabled={false}\n    onChange={() => {}} />;"
+        },
+        {
+          "name": "Error, checked",
+          "description": "Figma error = true, checked = true. Hover or press to see the danger-hover fill.",
+          "code": "const ErrorChecked = () => <Checkbox\n    label=\"I agree to the terms\"\n    indeterminate={false}\n    error\n    disabled={false}\n    onChange={() => {}}\n    defaultChecked />;"
+        },
+        {
+          "name": "Disabled",
+          "description": "Figma disabled = true: only the box is dimmed, and it can't be changed.",
+          "code": "const Disabled = () => <Checkbox\n    label=\"Email me about new features\"\n    indeterminate={false}\n    error={false}\n    disabled\n    onChange={() => {}} />;"
+        },
+        {
+          "name": "Disabled, checked",
+          "description": "Figma disabled = true, checked = true.",
+          "code": "const DisabledChecked = () => <Checkbox\n    label=\"Email me about new features\"\n    indeterminate={false}\n    error={false}\n    disabled\n    onChange={() => {}}\n    defaultChecked />;"
+        },
+        {
+          "name": "Long Label",
+          "description": "Code only: a long label wraps under itself, and the box stays next to its first line.",
+          "code": "const LongLabel = () => <Checkbox\n    label=\"Send me a weekly summary of everything that changed in the projects I follow, including comments\"\n    indeterminate={false}\n    error={false}\n    disabled={false}\n    onChange={() => {}} />;"
+        },
+        {
+          "name": "Keyboard",
+          "description": "Keyboard: Tab shows the focus ring (Figma State = focused), and Space toggles the box.",
+          "code": "const Keyboard = () => <Checkbox\n    label=\"Email me about new features\"\n    indeterminate={false}\n    error={false}\n    disabled={false}\n    onChange={() => {}} />;"
+        },
+        {
+          "name": "Select All",
+          "description": "A “select all” checkbox: indeterminate while only some options are selected.",
+          "code": "const SelectAll = function SelectAllStory() {\n  const options = ['Comments', 'Mentions', 'Weekly summary']\n  const [selected, setSelected] = useState<string[]>(['Comments'])\n  const all = selected.length === options.length\n  const some = selected.length > 0 && !all\n  return (\n    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--keel-spacing-4x)' }}>\n      <Checkbox\n        label=\"All notifications\"\n        checked={all}\n        indeterminate={some}\n        onChange={() => setSelected(all ? [] : options)}\n      />\n      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--keel-spacing-4x)', paddingLeft: 'var(--keel-spacing-8x)' }}>\n        {options.map((o) => (\n          <Checkbox\n            key={o}\n            label={o}\n            checked={selected.includes(o)}\n            onChange={(e) => setSelected((s) => (e.target.checked ? [...s, o] : s.filter((x) => x !== o)))}\n          />\n        ))}\n      </div>\n    </div>\n  )\n};"
+        },
+        {
+          "name": "All variants",
+          "description": "Every drawn Figma variant of the box: unchecked, checked and indeterminate, with and without error, and disabled.\nHover, press or Tab to each to see Figma's hover, active and focused variants.",
+          "code": "const AllVariants = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, auto)', gap: 'var(--keel-spacing-4x)' }}>\n    <Checkbox label=\"Off\" />\n    <Checkbox label=\"On\" defaultChecked />\n    <Checkbox label=\"Mixed\" defaultChecked indeterminate />\n    <Checkbox label=\"Off\" error />\n    <Checkbox label=\"On\" error defaultChecked />\n    <Checkbox label=\"Mixed\" error defaultChecked indeterminate />\n    <Checkbox label=\"Off\" disabled />\n    <Checkbox label=\"On\" disabled defaultChecked />\n    <Checkbox label=\"Mixed\" disabled defaultChecked indeterminate />\n  </div>\n);"
+        }
+      ]
+    },
+    {
+      "name": "CheckboxGroup",
+      "import": "import { CheckboxGroup } from 'keel';",
+      "description": "Use a checkbox group to stack related checkboxes that answer one question, like which notifications\nto get. People can select any number of the checkboxes in it. Figma has no heading for the group, so\nname it for screen readers: point `aria-labelledby` at the heading or question above it, or give it an\n`aria-label`. Keep the default `gap`; use `custom` with a `customGap` only when the layout needs\ntighter or looser spacing.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Figma `Checkbox Items` (a slot for Checkbox): the `Checkbox` components in the group, top to bottom."
+        },
+        {
+          "name": "gap",
+          "type": "'default' | 'custom'",
+          "required": false,
+          "default": "'default'",
+          "description": "Same as Figma `gap`: `default` puts the checkboxes `--keel-spacing-4x` (16px) apart; `custom` uses\n`customGap`. Defaults to `default`, like Figma."
+        },
+        {
+          "name": "customGap",
+          "type": "'0' | '1x' | '2x' | '3x' | '4x' | '5x' | '6x' | '8x' | '10x' | '12x' | '16x'",
+          "required": false,
+          "default": "'6x'",
+          "description": "Code only (in Figma you set the custom variant's gap to a spacing variable). The spacing token to use\nwhen `gap` is `custom`, like `2x` for `--keel-spacing-2x`. Defaults to `6x`, the custom variant's gap\nin Figma. Ignored when `gap` is `default`."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma gap = default (16px), with three Checkbox instances in its Checkbox Items slot. Each one toggles on its own.",
+          "code": "const Default = () => <CheckboxGroup aria-label=\"Notifications\">(<>\n      <Checkbox label=\"Comments\" defaultChecked />\n      <Checkbox label=\"Mentions\" />\n      <Checkbox label=\"Weekly summary\" />\n    </>)</CheckboxGroup>;"
+        },
+        {
+          "name": "Custom gap",
+          "description": "Figma gap = custom, at the 6x (24px) Figma draws. Any spacing token works: pick one with `customGap`.",
+          "code": "const CustomGap = () => <CheckboxGroup aria-label=\"Notifications\" gap=\"custom\" customGap=\"6x\">(<>\n      <Checkbox label=\"Comments\" defaultChecked />\n      <Checkbox label=\"Mentions\" />\n      <Checkbox label=\"Weekly summary\" />\n    </>)</CheckboxGroup>;"
+        },
+        {
+          "name": "Custom gap, tight",
+          "description": "Figma gap = custom, set to a tighter spacing variable (2x, 8px).",
+          "code": "const CustomGapTight = () => <CheckboxGroup aria-label=\"Notifications\" gap=\"custom\" customGap=\"2x\">(<>\n      <Checkbox label=\"Comments\" defaultChecked />\n      <Checkbox label=\"Mentions\" />\n      <Checkbox label=\"Weekly summary\" />\n    </>)</CheckboxGroup>;"
+        },
+        {
+          "name": "Labelled by a heading",
+          "description": "Code only: named by the question above it with `aria-labelledby`. Figma doesn't design the heading; this one\nis plain text for the example.",
+          "code": "const LabelledByHeading = () => <CheckboxGroup aria-label={undefined} aria-labelledby=\"notify-heading\">(<>\n      <Checkbox label=\"Comments\" defaultChecked />\n      <Checkbox label=\"Mentions\" />\n      <Checkbox label=\"Weekly summary\" />\n    </>)</CheckboxGroup>;"
+        },
+        {
+          "name": "Error",
+          "description": "A group with an error on each checkbox, like when at least one option has to be chosen.",
+          "code": "const ErrorState = () => <CheckboxGroup aria-label=\"Notifications\">(<>\n      <Checkbox label=\"Comments\" error />\n      <Checkbox label=\"Mentions\" error />\n      <Checkbox label=\"Weekly summary\" error />\n    </>)</CheckboxGroup>;"
+        }
+      ]
+    },
+    {
       "name": "Icon",
       "import": "import { Icon } from 'keel';",
       "description": "Use an icon to support a label or action with a familiar symbol, like a chevron on a\ndropdown or a check in a confirmation. Choose the symbol with `name`, from Foundations /\nIcons in Storybook. The size is small (16px) by default; use xsmall (12px), medium (20px) or large\n(24px), or custom for any size from 12px up. When an icon is the only content of a control,\ngive the control an accessible name.",
@@ -380,21 +537,21 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "The text of Figma's nested Label (its `label`). Always required, so the text area has an\naccessible name; use `hideLabel` to leave it off screen."
+          "description": "Figma `label` on the exposed nested Label: the label text. Always required, so the text area has an\naccessible name; set `showLabel` to false to leave it off screen."
         },
         {
-          "name": "hideLabel",
+          "name": "showLabel",
           "type": "boolean",
           "required": false,
-          "default": "false",
-          "description": "Figma `label` = false: hides the label. Screen readers still announce it (it becomes the text\narea's `aria-label`)."
+          "default": "true",
+          "description": "Figma `showLabel`: shows the label (the default). Set it to false to hide it; screen readers still\nannounce it (it becomes the text area's `aria-label`)."
         },
         {
           "name": "required",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Figma Label `required`: shows the required symbol (*) and marks the text area as required."
+          "description": "Figma `required` on the exposed nested Label: shows the required symbol (*) and marks the text\narea as required."
         },
         {
           "name": "description",
@@ -420,42 +577,42 @@
         {
           "name": "Default",
           "description": "Figma State = default, error = false, disabled = false, with Populated = false.",
-          "code": "const Default = () => <TextArea\n    label=\"Label\"\n    hideLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}} />;"
+          "code": "const Default = () => <TextArea label=\"Label\" showLabel required={false} disabled={false} onChange={() => {}} />;"
         },
         {
           "name": "Populated",
           "description": "Figma Populated = true: the text area has a value. Long text wraps and scrolls inside the box.",
-          "code": "const Populated = () => <TextArea\n    label=\"Message\"\n    hideLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultValue={'The parcel arrived two days late and the box was damaged on one corner. The items inside were fine, but the ' +\n    'packing slip was missing, so I wasn’t sure the order was complete. Could you send a copy of the invoice and ' +\n    'confirm whether the second item is still on its way? Thanks for your help.'} />;"
+          "code": "const Populated = () => <TextArea\n    label=\"Message\"\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultValue={'The parcel arrived two days late and the box was damaged on one corner. The items inside were fine, but the ' +\n    'packing slip was missing, so I wasn’t sure the order was complete. Could you send a copy of the invoice and ' +\n    'confirm whether the second item is still on its way? Thanks for your help.'} />;"
         },
         {
           "name": "With Description",
           "description": "Figma description = true: helper text under the text area.",
-          "code": "const WithDescription = () => <TextArea\n    label=\"Feedback\"\n    hideLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    description=\"Tell us what worked and what didn’t.\" />;"
+          "code": "const WithDescription = () => <TextArea\n    label=\"Feedback\"\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    description=\"Tell us what worked and what didn’t.\" />;"
         },
         {
           "name": "Required",
           "description": "Figma Label required = true: the required symbol, and the text area is marked as required.",
-          "code": "const Required = () => <TextArea\n    label=\"Reason for return\"\n    hideLabel={false}\n    required\n    disabled={false}\n    onChange={() => {}} />;"
+          "code": "const Required = () => <TextArea\n    label=\"Reason for return\"\n    showLabel\n    required\n    disabled={false}\n    onChange={() => {}} />;"
         },
         {
           "name": "Error",
           "description": "Figma error = true, with its errorText. The description stays, under the error message. Hover, press or\nfocus the text area to see Figma's error + hover, active and focused variants.",
-          "code": "const ErrorState = () => <TextArea\n    label=\"Reason for return\"\n    hideLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultValue=\"Broken\"\n    description=\"Tell us what happened so we can fix it.\"\n    error=\"Add a few more details, at least 20 characters.\" />;"
+          "code": "const ErrorState = () => <TextArea\n    label=\"Reason for return\"\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultValue=\"Broken\"\n    description=\"Tell us what happened so we can fix it.\"\n    error=\"Add a few more details, at least 20 characters.\" />;"
         },
         {
           "name": "Error, empty",
           "description": "Figma error = true with Populated = false: a required text area left empty.",
-          "code": "const ErrorEmpty = () => <TextArea\n    label=\"Reason for return\"\n    hideLabel={false}\n    required\n    disabled={false}\n    onChange={() => {}}\n    error=\"Enter a reason for the return.\" />;"
+          "code": "const ErrorEmpty = () => <TextArea\n    label=\"Reason for return\"\n    showLabel\n    required\n    disabled={false}\n    onChange={() => {}}\n    error=\"Enter a reason for the return.\" />;"
         },
         {
           "name": "Disabled",
           "description": "Figma disabled = true: only the box is dimmed, the label keeps full opacity.",
-          "code": "const Disabled = () => <TextArea label=\"Label\" hideLabel={false} required={false} disabled onChange={() => {}} />;"
+          "code": "const Disabled = () => <TextArea label=\"Label\" showLabel required={false} disabled onChange={() => {}} />;"
         },
         {
           "name": "Hidden Label",
-          "description": "Figma label = false: no visible label. Screen readers still announce “Comment”.",
-          "code": "const HiddenLabel = () => <TextArea\n    label=\"Comment\"\n    hideLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}} />;"
+          "description": "Figma showLabel = false: no visible label. Screen readers still announce “Comment”.",
+          "code": "const HiddenLabel = () => <TextArea\n    label=\"Comment\"\n    showLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}} />;"
         }
       ]
     },
@@ -468,21 +625,21 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "The text of Figma's nested Label (its `label`). Always required, so the field has an accessible\nname; use `hideLabel` to leave it off screen."
+          "description": "Figma `label` on the exposed nested Label: the label text. Always required, so the field has an accessible\nname; set `showLabel` to false to leave it off screen."
         },
         {
-          "name": "hideLabel",
+          "name": "showLabel",
           "type": "boolean",
           "required": false,
-          "default": "false",
-          "description": "Figma `label` = false: hides the label. Screen readers still announce it (it becomes the\nfield's `aria-label`)."
+          "default": "true",
+          "description": "Figma `showLabel`: shows the label (the default). Set it to false to hide it; screen readers still\nannounce it (it becomes the field's `aria-label`)."
         },
         {
           "name": "required",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Figma Label `required`: shows the required symbol (*) and marks the field as required."
+          "description": "Figma `required` on the exposed nested Label: shows the required symbol (*) and marks the field\nas required."
         },
         {
           "name": "description",
@@ -515,42 +672,42 @@
         {
           "name": "Default",
           "description": "Figma State = default, error = false, disabled = false, with Populated = false.",
-          "code": "const Default = () => <TextField\n    label=\"Label\"\n    hideLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}} />;"
+          "code": "const Default = () => <TextField label=\"Label\" showLabel required={false} disabled={false} onChange={() => {}} />;"
         },
         {
           "name": "Populated",
           "description": "Figma Populated = true: the field has a value.",
-          "code": "const Populated = () => <TextField\n    label=\"Label\"\n    hideLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultValue=\"Input Text\" />;"
+          "code": "const Populated = () => <TextField\n    label=\"Label\"\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultValue=\"Input Text\" />;"
         },
         {
           "name": "With Description",
           "description": "Figma description = true: helper text under the field.",
-          "code": "const WithDescription = () => <TextField\n    label=\"Email address\"\n    hideLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    description=\"We’ll only use this to send your receipt.\" />;"
+          "code": "const WithDescription = () => <TextField\n    label=\"Email address\"\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    description=\"We’ll only use this to send your receipt.\" />;"
         },
         {
           "name": "Required",
           "description": "Figma Label required = true: the required symbol, and the field is marked as required.",
-          "code": "const Required = () => <TextField\n    label=\"Full name\"\n    hideLabel={false}\n    required\n    disabled={false}\n    onChange={() => {}} />;"
+          "code": "const Required = () => <TextField label=\"Full name\" showLabel required disabled={false} onChange={() => {}} />;"
         },
         {
           "name": "Error",
           "description": "Figma error = true, with its errorText. The description stays, under the error message. Hover, press or\nfocus the field to see Figma's error + hover, active and focused variants.",
-          "code": "const ErrorState = () => <TextField\n    label=\"Email address\"\n    hideLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultValue=\"name@example\"\n    description=\"We’ll only use this to send your receipt.\"\n    error=\"Enter an email address like name@example.com.\" />;"
+          "code": "const ErrorState = () => <TextField\n    label=\"Email address\"\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    defaultValue=\"name@example\"\n    description=\"We’ll only use this to send your receipt.\"\n    error=\"Enter an email address like name@example.com.\" />;"
         },
         {
           "name": "Error, empty",
           "description": "Figma error = true with Populated = false: a required field left empty.",
-          "code": "const ErrorEmpty = () => <TextField\n    label=\"Full name\"\n    hideLabel={false}\n    required\n    disabled={false}\n    onChange={() => {}}\n    error=\"Enter your full name.\" />;"
+          "code": "const ErrorEmpty = () => <TextField\n    label=\"Full name\"\n    showLabel\n    required\n    disabled={false}\n    onChange={() => {}}\n    error=\"Enter your full name.\" />;"
         },
         {
           "name": "Disabled",
           "description": "Figma disabled = true: only the input is dimmed, the label keeps full opacity.",
-          "code": "const Disabled = () => <TextField label=\"Label\" hideLabel={false} required={false} disabled onChange={() => {}} />;"
+          "code": "const Disabled = () => <TextField label=\"Label\" showLabel required={false} disabled onChange={() => {}} />;"
         },
         {
           "name": "Hidden Label",
-          "description": "Figma label = false: no visible label. Screen readers still announce “Search”.",
-          "code": "const HiddenLabel = () => <TextField\n    label=\"Search\"\n    hideLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}} />;"
+          "description": "Figma showLabel = false: no visible label. Screen readers still announce “Search”.",
+          "code": "const HiddenLabel = () => <TextField\n    label=\"Search\"\n    showLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}} />;"
         }
       ]
     }

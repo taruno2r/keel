@@ -27,14 +27,14 @@ const meta = {
   ],
   args: {
     label: 'Label',
-    hideLabel: false,
+    showLabel: true,
     required: false,
     disabled: false,
     onChange: fn(),
   },
   argTypes: {
     label: { control: 'text' },
-    hideLabel: { control: 'boolean' },
+    showLabel: { control: 'boolean' },
     required: { control: 'boolean' },
     description: { control: 'text' },
     error: { control: 'text' },
@@ -91,7 +91,7 @@ export const Disabled: Story = {
   args: { disabled: true },
 }
 
-/** Figma label = false: no visible label. Screen readers still announce “Search”. */
+/** Figma showLabel = false: no visible label. Screen readers still announce “Search”. */
 export const HiddenLabel: Story = {
-  args: { label: 'Search', hideLabel: true },
+  args: { label: 'Search', showLabel: false },
 }

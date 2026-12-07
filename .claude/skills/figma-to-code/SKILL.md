@@ -54,6 +54,13 @@ never assume what changed.
   - Tokens the component doesn't need (an `Avatar/background` token).
 - **Properties.** Names and values make sense in code (`image` = `yes`/`no` should be `true`/`false`). Capitalised
   Figma-only properties (`State`, `Populated`) are on purpose: don't ask to rename them.
+- **Property parity (always flag).** Figma and code properties must match one to one. Before coding, list every
+  Figma property next to the code prop it will become, and flag each one that won't match by name: a rename
+  (`selected` → `checked`), a Figma-only property, or a code prop with no Figma property. A code prop that changes
+  how the component looks (a state, a variant, visible text) must have a Figma property, on the component or on
+  an exposed nested instance; `codeOnly` is only for things Figma can't show (accessible names, HTML attributes,
+  React's `defaultX` forms). Propose a Figma fix for each mismatch, and add a `mapping.json` entry only for the
+  ones the user keeps on purpose.
 - **Nested components.** A nested instance with "expose nested instance" on shows **all** its properties in the
   parent's panel, so designers can change things code fixes (Button's nested Icon exposed `size`, letting a small
   button get a large icon). To let designers swap an icon, put the icon itself (`Icon/<name>`) at a fixed size and
@@ -62,6 +69,9 @@ never assume what changed.
 - **Variants.** Which combinations are drawn (disabled only with `State` = `default`)? Decide what code does for
   the rest.
 - **Text.** Every text layer uses a Keel text style.
+- **Annotations.** Every Dev Mode annotation (listed in `issues`) is a design requirement for code, like
+  "Gap can be any spacing variable". Say how code will handle each one, and check it against property parity:
+  an annotation that lets designers change something the component has no property for still needs a decision.
 - **Behaviour Figma can't show.** Resizing, overflow and truncation (an editable text area can't end in "…"),
   loading and failure (a photo that doesn't load), focus, accessible names.
 - **Sizes that hide behaviour.** A fixed component height that makes a part shrink in some variants (TextArea's
@@ -98,7 +108,8 @@ Files: `src/components/Name/` with `Name.tsx`, `Name.css`, `Name.stories.tsx` an
 - Map Figma properties to props the way earlier components did (check `mapping.json`):
   - A boolean plus its text becomes one optional string: `description` + `descriptionText` → `description?: string`;
     `error` + `errorText` → `error?: string`.
-  - Invert a boolean when that reads better: Figma `label` (show) → `hideLabel`.
+  - Keep a boolean's Figma name and meaning: Figma `showLabel` (a layer's visibility, so true = shown) →
+    `showLabel`, defaulting to `true`. Don't invert it in code (`hideLabel`): the names would no longer match.
   - `inputText` and `Populated` → `value` / `defaultValue`. A content variant like Avatar's `image` → "`src` is set".
   - `State` → browser states.
 - Extend the right HTML attributes, and `Omit` what isn't designed (`placeholder`, `rows`, `cols`), explaining
@@ -185,7 +196,8 @@ Add `npm run tokens:check` if tokens changed.
 
 Report:
 - what was built (props, stories, files);
-- how each Figma property maps to code;
+- how each Figma property maps to code, as a table, with every property that doesn't match one to one flagged
+  (the "Allowed differences" that `npm run components:check` prints for the component);
 - the gaps: things to fix in Figma, decisions needed, and things left out on purpose;
 - what was checked.
 
@@ -217,3 +229,9 @@ Wait for the user. When they ask to ship:
   button size. IconButton's structure (the icon itself plus an `INSTANCE_SWAP` on the parent) avoids it.
 - **Storybook index:** a new story file sometimes isn't picked up until Storybook restarts.
 - **Default branch:** it's `master`. `gh pr create --base main` fails.
+- **Annotations (CheckboxGroup, 2026-12):** a Dev Mode annotation on CheckboxGroup ("Gap can be customized to any
+  available spacing variable") was missed because the read script didn't read annotations. It does now.
+- **Exposed nested properties (Checkbox, 2026-12):** Checkbox's `selected`, `indeterminate`, `error` and `disabled`
+  live on its exposed `.CheckboxInput`, so the export first missed them and the mapping marked them code-only.
+  The export now includes an exposed nested instance's properties (marked `nested`), so they're checked like
+  the component's own.

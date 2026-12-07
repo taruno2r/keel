@@ -43,15 +43,26 @@ and `npm run components:check` compares it with the code manifest
    - **A coded component missing from Figma** (`missingInFigma`): it was renamed or deleted in Figma. Ask the
      user what happened; don't remove the code.
    - **Stale mapping entries**: remove or update them.
+   - **Allowed differences.** When it passes, it lists every difference `mapping.json` allows (renames,
+     Figma-only properties, code-only props). Figma and code properties should match one to one: flag the
+     ones for any component that changed, and propose a Figma fix for those that aren't truly Figma-only or
+     code-only (a code prop that changes how the component looks needs a Figma property).
 
 7. **Missing states.** For components in code, look at `variants` in the snapshot. A combination that isn't
    drawn (like a disabled button only in `State` = `default`) is fine when it's on purpose; flag any that
    look like a gap, following the Introduction rule that a component's states come from its Figma variants.
 
+7a. **Annotations.** For every component that changed, read all Dev Mode annotations on its page (the set, each
+   variant and every layer: walk `node.annotations`, read-only). Each one is a requirement for code: say how
+   the code handles it, and flag any it doesn't.
+
 8. **Verify.** `npx tsc -b`, `npm run lint`, `npm run manifest:check`, `npm run components:check`.
 
-9. **Report.** What changed in Figma, every difference from the code and what was done about it, and
-   anything left for the user to decide.
+9. **Report.** What changed in Figma, every difference from the code and what was done about it, the
+   property mismatches flagged in step 6, and anything left for the user to decide.
+
+Properties of an exposed nested instance (like Checkbox's `.CheckboxInput`) are exported as the parent's,
+marked `nested`, because designers set them on the parent.
 
 ## Rules
 

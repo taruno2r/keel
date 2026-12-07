@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-07T12:28:26.963Z"
+    "exportedAt": "2026-12-07T12:50:13.350Z"
   },
   "components": [
     {
@@ -780,6 +780,56 @@
         "State=focused, disabled=false, error=true",
         "State=hover, disabled=false, error=false",
         "State=hover, disabled=false, error=true"
+      ]
+    },
+    {
+      "name": "Toggle",
+      "page": "Toggle",
+      "nodeId": "5057:565",
+      "key": "34fa2a7ec4c39ef36485517a96bbd9c62a21af97",
+      "properties": [
+        {
+          "name": "State",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "hover",
+            "active",
+            "focused"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        }
+      ],
+      "description": "Use a toggle to turn a single setting on or off when the change takes effect straight away, like turning on notifications. For a choice that’s only saved when a form is submitted, use a checkbox instead. Always put a label next to it that names the setting, like “Email notifications”.",
+      "variants": [
+        "State=active, checked=false, disabled=false",
+        "State=active, checked=true, disabled=false",
+        "State=default, checked=false, disabled=false",
+        "State=default, checked=false, disabled=true",
+        "State=default, checked=true, disabled=false",
+        "State=default, checked=true, disabled=true",
+        "State=focused, checked=false, disabled=false",
+        "State=focused, checked=true, disabled=false",
+        "State=hover, checked=false, disabled=false",
+        "State=hover, checked=true, disabled=false"
       ]
     }
   ]

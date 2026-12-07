@@ -226,6 +226,17 @@
       "codeOnly": {
         "type": "The HTML input type, like email. Not a design property."
       }
+    },
+    "Toggle": {
+      "properties": {
+        "State": {
+          "code": null,
+          "note": "Hover, active and focused are browser states (:hover, :active, :focus-visible)."
+        }
+      },
+      "codeOnly": {
+        "defaultChecked": "The starting value of checked for a toggle that manages itself (React's uncontrolled form of checked). Not a separate design property."
+      }
     }
   }
 }

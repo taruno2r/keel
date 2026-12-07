@@ -49,6 +49,28 @@
         "type": "The HTML button type (button, submit or reset). Not a design property."
       }
     },
+    "Checkbox": {
+      "properties": {
+        "State": {
+          "code": null,
+          "note": "Hover, active and focused are browser states (:hover, :active, :focus-visible)."
+        }
+      },
+      "codeOnly": {
+        "defaultChecked": "The starting value of checked for a checkbox that manages itself (React's uncontrolled form of checked). Not a separate design property."
+      }
+    },
+    "CheckboxGroup": {
+      "properties": {
+        "Checkbox Items": {
+          "code": "children",
+          "note": "Figma's slot holds the Checkbox instances; in code they're the group's children."
+        }
+      },
+      "codeOnly": {
+        "customGap": "The spacing token when gap is custom. In Figma you set the custom variant's gap to a spacing variable instead (like Icon's customSize)."
+      }
+    },
     "Icon": {
       "properties": {
         "name": {
@@ -96,10 +118,6 @@
           "code": null,
           "note": "Hover, active and focused are browser states (:hover, :active, :focus-visible)."
         },
-        "label": {
-          "code": "hideLabel",
-          "note": "Figma's label boolean shows the label; code's hideLabel hides it (the opposite)."
-        },
         "description": {
           "code": "description",
           "note": "Figma's boolean shows the description; in code, passing description text shows it."
@@ -117,10 +135,7 @@
           "note": "The error message."
         }
       },
-      "codeOnly": {
-        "label": "The label text. In Figma it is set on the nested Label instance.",
-        "required": "Shows the required symbol. In Figma it is set on the nested Label instance."
-      }
+      "codeOnly": {}
     },
     "TextField": {
       "properties": {
@@ -136,10 +151,6 @@
           "code": null,
           "note": "Hover, active and focused are browser states (:hover, :active, :focus-visible)."
         },
-        "label": {
-          "code": "hideLabel",
-          "note": "Figma's label boolean shows the label; code's hideLabel hides it (the opposite)."
-        },
         "description": {
           "code": "description",
           "note": "Figma's boolean shows the description; in code, passing description text shows it."
@@ -158,8 +169,6 @@
         }
       },
       "codeOnly": {
-        "label": "The label text. In Figma it's set on the nested Label instance.",
-        "required": "Shows the required symbol. In Figma it's set on the nested Label instance.",
         "type": "The HTML input type, like email. Not a design property."
       }
     }

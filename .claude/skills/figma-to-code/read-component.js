@@ -40,6 +40,18 @@ async function readNode(node, variant, issues) {
   const r = { name: node.name, type: node.type, size: [round(node.width), round(node.height)] };
   if (node.visible === false) r.hidden = true;
 
+  // Dev Mode annotations: design notes for code, like "Gap can be any spacing variable". Each one is also
+  // listed in `issues`, so it's never missed.
+  if (Array.isArray(node.annotations) && node.annotations.length) {
+    r.annotations = [];
+    for (const a of node.annotations) {
+      const text = a.labelMarkdown || a.label || '';
+      const props = (a.properties || []).map((p) => p.type);
+      r.annotations.push(props.length ? { text, properties: props } : { text });
+      issues.push(`${variant} › ${node.name}: annotation "${text}"${props.length ? ` (pinned: ${props.join(', ')})` : ''}`);
+    }
+  }
+
   if ('layoutMode' in node && node.layoutMode !== 'NONE') {
     r.layout = {
       mode: node.layoutMode,
@@ -150,6 +162,9 @@ for (const id of NODE_IDS) {
 
   const issues = [];
   if (!owner.description) issues.push(`${owner.name}: no component description`);
+  // Annotations on the set itself (readNode covers the variants and their layers).
+  if (owner.type === 'COMPONENT_SET' && Array.isArray(owner.annotations))
+    for (const a of owner.annotations) issues.push(`${owner.name}: annotation "${a.labelMarkdown || a.label || ''}"`);
   const variants = owner.type === 'COMPONENT_SET' ? owner.children : [owner];
   const read = [];
   for (const v of variants) {

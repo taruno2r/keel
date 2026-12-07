@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-04T17:02:21.469Z"
+    "exportedAt": "2026-12-07T09:27:41.170Z"
   },
   "components": [
     {
@@ -199,6 +199,98 @@
         "variant=secondary, size=small, disabled=false, State=focused",
         "variant=secondary, size=small, disabled=false, State=hover",
         "variant=secondary, size=small, disabled=true, State=default"
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "page": "Checkbox",
+      "nodeId": "5043:951",
+      "key": "a9a6269ab92658906e5c7e98a1886f3486495fa8",
+      "properties": [
+        {
+          "name": "State",
+          "type": "VARIANT",
+          "nested": ".CheckboxInput",
+          "options": [
+            "default",
+            "hover",
+            "active",
+            "focused"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "nested": ".CheckboxInput",
+          "options": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "nested": ".CheckboxInput",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "error",
+          "type": "VARIANT",
+          "nested": ".CheckboxInput",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "indeterminate",
+          "type": "VARIANT",
+          "nested": ".CheckboxInput",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Label"
+        }
+      ],
+      "description": "Use a checkbox to let people turn a single option on or off, like agreeing to the terms or choosing which emails to get. Each checkbox works on its own, so people can select any number of them; when only one option can be chosen, don’t use checkboxes. Write the label as the option itself, like “Email me about new features”. Use indeterminate on a “select all” checkbox when only some of the options under it are selected, and error when a required checkbox is left unchecked."
+    },
+    {
+      "name": "CheckboxGroup",
+      "page": "Checkbox",
+      "nodeId": "10533:522",
+      "key": "6efeacc5deca55b809a8129c169dd8e2dd1c5e06",
+      "properties": [
+        {
+          "name": "Checkbox Items",
+          "type": "SLOT"
+        },
+        {
+          "name": "gap",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "custom"
+          ],
+          "default": "default"
+        }
+      ],
+      "description": "Use a checkbox group to stack related checkboxes that answer one question, like which notifications to get. People can select any number of the checkboxes in it. Put the question or a heading above the group so people know what the options are for. Keep the default gap; use custom only when the layout needs tighter or looser spacing, and set it to a spacing variable.",
+      "variants": [
+        "gap=custom",
+        "gap=default"
       ]
     },
     {
@@ -416,6 +508,18 @@
         },
         {
           "name": "label",
+          "type": "TEXT",
+          "nested": "Label",
+          "default": "Label"
+        },
+        {
+          "name": "required",
+          "type": "BOOLEAN",
+          "nested": "Label",
+          "default": false
+        },
+        {
+          "name": "showLabel",
           "type": "BOOLEAN",
           "default": true
         }
@@ -495,6 +599,18 @@
         },
         {
           "name": "label",
+          "type": "TEXT",
+          "nested": "Label",
+          "default": "Label"
+        },
+        {
+          "name": "required",
+          "type": "BOOLEAN",
+          "nested": "Label",
+          "default": false
+        },
+        {
+          "name": "showLabel",
           "type": "BOOLEAN",
           "default": true
         }

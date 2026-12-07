@@ -1,0 +1,134 @@
+/*
+ * Checkbox: Figma Keel, component "Checkbox" (Checkbox page, node 5043:951), with the box drawn from
+ * the private component set ".CheckboxInput" (node 5043:826).
+ * The box and the label sit side by side, spacing/3x apart, aligned to the top so a long label wraps
+ * under itself and the box stays next to its first line.
+ */
+.keel-checkbox {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--keel-spacing-3x);
+  /* Figma's component is a fixed 328px wide; in code the checkbox fills its container instead. */
+  width: 100%;
+  cursor: pointer;
+}
+
+/* The native input sits invisibly on top of the box, so a click on the box hits the real control. */
+.keel-checkbox__control {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.keel-checkbox__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* .CheckboxInput, checked = false: a 20px box with a border/width/sm stroke (inside, so it counts toward
+   the 20px) in border/default, corners of border/radius/md, and no fill. */
+.keel-checkbox__box {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: var(--keel-border-width-sm) solid var(--keel-color-border-default);
+  border-radius: var(--keel-border-radius-md);
+  background: transparent;
+  pointer-events: none;
+}
+
+/* The check (Icon/check) and the dash (Icon/minus) are 12px (xsmall) in icon/on-accent, shown only when
+   needed. */
+.keel-checkbox__check,
+.keel-checkbox__dash {
+  display: none;
+  color: var(--keel-color-icon-on-accent);
+}
+.keel-checkbox__input:checked:not(:indeterminate) + .keel-checkbox__box .keel-checkbox__check,
+.keel-checkbox__input:indeterminate + .keel-checkbox__box .keel-checkbox__dash {
+  display: block;
+}
+
+/* Text style "Typography/Body/Medium" in text/primary. */
+.keel-checkbox__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--keel-color-text-primary);
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+}
+
+/* checked = true: surface/accent fill and no stroke. indeterminate = true is drawn only with
+   checked = true in Figma; code shows it the same way whether or not the box is checked underneath,
+   as browsers do. */
+.keel-checkbox__input:checked + .keel-checkbox__box,
+.keel-checkbox__input:indeterminate + .keel-checkbox__box {
+  border-color: transparent;
+  background: var(--keel-color-surface-accent);
+}
+
+/* State = hover and active (Figma draws both the same). Hovering anywhere on the checkbox, label
+   included, counts, because a click on the label toggles it too.
+   checked = false: surface/page-hover fill. checked = true: surface/accent-hover. With error = true,
+   the unchecked box keeps its error look, so the :not() selectors leave it alone. */
+.keel-checkbox:not(.keel-checkbox--disabled):not(.keel-checkbox--error):is(:hover, :active) .keel-checkbox__box {
+  background: var(--keel-color-surface-page-hover);
+}
+.keel-checkbox:not(.keel-checkbox--disabled):not(.keel-checkbox--error):is(:hover, :active)
+  .keel-checkbox__input:is(:checked, :indeterminate)
+  + .keel-checkbox__box {
+  background: var(--keel-color-surface-accent-hover);
+}
+
+/* State = focused: Figma "Focus Ring" sits interactive/focus-ring/offset (2px) outside the box, with a
+   stroke of interactive/focus-ring/width in border/focus and corners of interactive/focus-ring/radius/md
+   (radius/md + offset = 6px). The outline follows the box's radius plus the offset, so the browser draws
+   those corners itself. Only for keyboard focus (:focus-visible), not on click. Figma draws the same ring
+   with error = true. */
+.keel-checkbox__input:focus-visible + .keel-checkbox__box {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}
+
+/* error = true, checked = false: surface/danger-subtle fill and a border/danger stroke, on hover and
+   press too. */
+.keel-checkbox--error .keel-checkbox__box {
+  border-color: var(--keel-color-border-danger);
+  background: var(--keel-color-surface-danger-subtle);
+}
+.keel-checkbox--error .keel-checkbox__check,
+.keel-checkbox--error .keel-checkbox__dash {
+  color: var(--keel-color-icon-on-feedback);
+}
+/* error = true, checked = true: surface/danger fill, still with the border/danger stroke, and the icon in
+   icon/on-feedback. Hover and active: surface/danger-hover. Focused keeps surface/danger, as in Figma. */
+.keel-checkbox--error .keel-checkbox__input:is(:checked, :indeterminate) + .keel-checkbox__box {
+  border-color: var(--keel-color-border-danger);
+  background: var(--keel-color-surface-danger);
+}
+.keel-checkbox--error:not(.keel-checkbox--disabled):is(:hover, :active)
+  .keel-checkbox__input:is(:checked, :indeterminate)
+  + .keel-checkbox__box {
+  background: var(--keel-color-surface-danger-hover);
+}
+
+/* disabled = true (its own Figma property, drawn only with State = default and error = false): only the
+   box is at layer opacity interactive/disabled; the label keeps full opacity. No hover (the :not()
+   selectors above). Not drawn with error = true: code shows the error look at the same opacity. */
+.keel-checkbox--disabled {
+  cursor: not-allowed;
+}
+.keel-checkbox--disabled .keel-checkbox__box {
+  opacity: var(--keel-interactive-disabled);
+}

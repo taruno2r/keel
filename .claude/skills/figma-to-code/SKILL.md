@@ -236,6 +236,10 @@ Wait for the user. When they ask to ship:
   button size. IconButton's structure (the icon itself plus an `INSTANCE_SWAP` on the parent) avoids it.
 - **Press scale missed (Checkbox, 2026-12):** Checkbox shipped without the press scale Button and IconButton have,
   because it isn't in Figma. It's now a CSS rule above; check it in step 9 by pressing and holding.
+- **Private items in a slot (Tabs, 2026-12):** a dotted component placed in a parent's slot (`.Tab` in `Tabs`) is
+  only an item of that parent. Don't build it as its own coded component or Storybook page: the parent takes the
+  items as data (`items={[{ value, label }]}`), and only the parent is exported. A public component in a slot
+  (Checkbox in CheckboxGroup) stays its own component, passed as children.
 - **Storybook index:** a new story file sometimes isn't picked up until Storybook restarts.
 - **Default branch:** it's `master`. `gh pr create --base main` fails.
 - **Annotations (CheckboxGroup, 2026-12):** a Dev Mode annotation on CheckboxGroup ("Gap can be customized to any

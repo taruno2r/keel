@@ -545,6 +545,52 @@
       ]
     },
     {
+      "name": "Link",
+      "import": "import { Link } from 'keel';",
+      "description": "Use a link to take people to another page or place, like a help article or the terms. It can sit inside\na sentence, where it takes the size of the text around it. To do something, like saving or opening a\ndialog, use a button instead. Write the link text so it says where it goes, like “Read the privacy\npolicy”, not “Click here”.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Figma `label`: the link text. Write where it goes, like “Read the privacy policy”, not “Click here”."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "description": "Code only: where the link goes. Always required: something that does an action instead is a button."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma State = default: text/accent, underlined, in Body/Medium (Keel's base text). Hover it for Figma State = hover (text/accent-hover).",
+          "code": "const Default = () => <Link\n    href=\"#privacy\"\n    onClick={fn((event: React.MouseEvent) => event.preventDefault())}>Read the privacy policy</Link>;"
+        },
+        {
+          "name": "Keyboard",
+          "description": "Figma State = focused: Tab to the link for the focus ring (keyboard only, not on click).",
+          "code": "const Keyboard = () => <Link\n    href=\"#privacy\"\n    onClick={fn((event: React.MouseEvent) => event.preventDefault())}>Read the privacy policy</Link>;"
+        },
+        {
+          "name": "In a sentence",
+          "description": "Code only: inside a sentence, the link takes the text's size. A long link wraps with the text, underlined on\neach line.",
+          "code": "const InASentence = () => <p style={{ margin: 0, maxWidth: 328 }}>By creating an account you agree to the <Link\n        href=\"#privacy\"\n        onClick={fn((event: React.MouseEvent) => event.preventDefault())}>terms of service and the privacy policy</Link>, which\n          say how we use your data.\n        </p>;"
+        },
+        {
+          "name": "In small text",
+          "description": "Code only: in smaller text (Body/Small sizes here), the link is small too, because it takes the font around it.",
+          "code": "const InSmallText = () => <p\n    style={{\n      margin: 0,\n      fontSize: 'var(--keel-typography-font-size-14)',\n      lineHeight: 'var(--keel-typography-line-height-18)',\n    }}>Need help? <Link\n        href=\"#privacy\"\n        onClick={fn((event: React.MouseEvent) => event.preventDefault())}>Contact support</Link>\n</p>;"
+        },
+        {
+          "name": "Opens in a new tab",
+          "description": "Code only: `target=\"_blank\"` opens it in a new tab. Say so in the text, as Figma has no new-tab icon.",
+          "code": "const NewTab = () => <Link\n    href=\"#privacy\"\n    onClick={fn((event: React.MouseEvent) => event.preventDefault())}\n    target=\"_blank\"\n    rel=\"noreferrer\">Read the guide (opens in a new tab)</Link>;"
+        }
+      ]
+    },
+    {
       "name": "RadioButton",
       "import": "import { RadioButton } from 'keel';",
       "description": "Use radio buttons to let people choose exactly one option from a short list, like a delivery speed.\nPut them in a `RadioButtonGroup`, so only one can be selected at a time. When people can choose any\nnumber of options, use checkboxes instead. Write the `label` as the option itself, like “Standard\ndelivery”. When a required question is left unanswered, set `error` on the group, and clear it once\nan option is picked.",

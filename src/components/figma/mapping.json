@@ -146,6 +146,19 @@
         "onChange": "Called with the picked radio button's value. Behaviour, not a design property."
       }
     },
+    "Tabs": {
+      "properties": {
+        "Tab Items": {
+          "code": "items",
+          "note": "Figma's slot holds 2 to 5 private .Tab instances; in code each one is an item. .Tab's label is the item's label, and its selected is Tabs' value (the selected item's value). .Tab's State (hover, active, focused) is browser states."
+        }
+      },
+      "codeOnly": {
+        "value": "Which tab is selected; in Figma you set selected on one .Tab instead.",
+        "defaultValue": "Which tab is selected at first, for tabs that manage themselves (React's uncontrolled form of value).",
+        "onChange": "Called with the selected tab's value. Behaviour, not a design property."
+      }
+    },
     "TextArea": {
       "properties": {
         "Populated": {

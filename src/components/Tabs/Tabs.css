@@ -1,0 +1,77 @@
+/*
+ * Tabs: Figma Keel, component "Tabs" (Tab page, node 10005:402), with each tab drawn from the private component
+ * set ".Tab" (node 10005:384).
+ * A surface/accent-subtle bar with border/radius/lg corners and spacing/1x padding. Its "Tab Items" slot holds
+ * 2 to 5 tabs, spacing/2x apart. It hugs its tabs, as in Figma.
+ */
+.keel-tabs {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--keel-spacing-2x);
+  padding: var(--keel-spacing-1x);
+  border-radius: var(--keel-border-radius-lg);
+  background: var(--keel-color-surface-accent-subtle);
+}
+
+/* .Tab: padding spacing/1x (top and bottom) and spacing/2x (left and right), corners border/radius/md, no fill. */
+.keel-tabs__tab {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: var(--keel-spacing-1x) var(--keel-spacing-2x);
+  border: none;
+  border-radius: var(--keel-border-radius-md);
+  background: transparent;
+  /* Text style "Typography/Body/Medium" in text/primary. */
+  color: var(--keel-color-text-primary);
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+  /* Figma's label hugs its text and never wraps or truncates. */
+  white-space: nowrap;
+  cursor: pointer;
+  /* Hover and press animate over motion/duration-1, like Button. No easing token yet, so the CSS default. */
+  transition:
+    background-color var(--keel-motion-duration-1),
+    color var(--keel-motion-duration-1),
+    transform var(--keel-motion-duration-1);
+}
+
+/* State = hover and active, selected = false: surface/page-hover (Figma draws both the same).
+   Known issue, left for later: surface/page-hover is the same colour as the bar (surface/accent-subtle), so
+   the hover doesn't show inside Tabs. */
+.keel-tabs__tab:not(.keel-tabs__tab--selected):is(:hover, :active) {
+  background: var(--keel-color-surface-page-hover);
+}
+
+/* selected = true: surface/accent with the label in text/on-accent. Figma draws no hover or active look for a
+   selected tab, so it stays the same. */
+.keel-tabs__tab--selected {
+  background: var(--keel-color-surface-accent);
+  color: var(--keel-color-text-on-accent);
+}
+
+/* State = active: pressing also scales the tab down to interactive/active/scale-3, like Button. Code-only
+   (Figma can't bind a variable to scale), and turned off for reduced motion. */
+.keel-tabs__tab:active {
+  transform: scale(var(--keel-interactive-active-scale-3));
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Only the scale goes: the colour fade doesn't move anything, so its transition stays. */
+  .keel-tabs__tab:active {
+    transform: none;
+  }
+}
+
+/* State = focused (drawn with selected = true: focus moves with the selection): Figma "Focus Ring" sits
+   interactive/focus-ring/offset (2px) outside, with a stroke of interactive/focus-ring/width in border/focus and
+   corners of interactive/focus-ring/radius/md (radius/md + offset = 6px), which the outline draws by following
+   the tab's radius. Only for keyboard focus (:focus-visible). */
+.keel-tabs__tab:focus-visible {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}

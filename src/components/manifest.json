@@ -456,10 +456,30 @@
         },
         {
           "name": "size",
-          "type": "'small' | 'medium' | 'large'",
+          "type": "'small' | 'medium' | 'large' | 'custom'",
           "required": false,
           "default": "'small'",
-          "description": "Same as Figma `size`: `small` (32px square), `medium` (40px) or `large` (48px)."
+          "description": "Same as Figma `size`: `small` (32px square), `medium` (40px), `large` (48px), or `custom`, a square\nof `customSize` with an icon of `iconSize`."
+        },
+        {
+          "name": "customSize",
+          "type": "number",
+          "required": false,
+          "default": "32",
+          "description": "Width and height in pixels when `size` is `custom`. Defaults to 32, the custom variant's size in\nFigma, where you resize the instance instead. Ignored for the other sizes."
+        },
+        {
+          "name": "iconSize",
+          "type": "keyof typeof ICON_SIZES | 'custom'",
+          "required": false,
+          "default": "'small'",
+          "description": "The icon's size when `size` is `custom`: Figma's nested Icon `size` on the custom variant (`xsmall`\n12px, `small` 16px, `medium` 20px, `large` 24px, or `custom` for `iconCustomSize`). Defaults to\n`small`, like Figma. The other sizes set their own icon size."
+        },
+        {
+          "name": "iconCustomSize",
+          "type": "number",
+          "required": false,
+          "description": "The icon's width and height in pixels when `size` and `iconSize` are both `custom`, like Icon's\n`customSize`. Defaults to 32, as on Icon."
         },
         {
           "name": "disabled",
@@ -495,6 +515,11 @@
           "name": "Sizes",
           "description": "Figma size = small (32px), medium (40px) and large (48px), with 16, 20 and 24px icons.",
           "code": "const Sizes = () => <div\n    style={{ display: 'flex', alignItems: 'center', gap: 'var(--keel-spacing-2x)' }}>\n    <IconButton\n        iconName=\"copy\"\n        label=\"Copy link\"\n        variant=\"primary\"\n        disabled={false}\n        onClick={() => {}}\n        size=\"small\" />\n    <IconButton\n        iconName=\"copy\"\n        label=\"Copy link\"\n        variant=\"primary\"\n        disabled={false}\n        onClick={() => {}}\n        size=\"medium\" />\n    <IconButton\n        iconName=\"copy\"\n        label=\"Copy link\"\n        variant=\"primary\"\n        disabled={false}\n        onClick={() => {}}\n        size=\"large\" />\n</div>;"
+        },
+        {
+          "name": "Custom Size",
+          "description": "Figma size = custom: any square size (`customSize`) with any icon size (`iconSize`), like the 20px\nghost close button with a 16px icon in Toast.",
+          "code": "const CustomSize = () => <IconButton\n    iconName=\"x\"\n    label=\"Close\"\n    variant=\"ghost\"\n    size=\"custom\"\n    disabled={false}\n    onClick={() => {}}\n    customSize={20}\n    iconSize=\"small\" />;"
         },
         {
           "name": "Disabled",
@@ -1046,6 +1071,87 @@
       ]
     },
     {
+      "name": "Toast",
+      "import": "import { Toast } from 'keel';",
+      "description": "Use a toast to confirm the result of something people just did, like “Changes saved” or “Upload\nfailed”, without interrupting them. Use Success, Warning or Danger to show the outcome, and Default for\nneutral messages. Keep the title to a few words and put any detail in the description. Toasts\ndisappear on their own, so never use one for something people must act on or read later; use a\nmessage on the page instead.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Same as Figma `title`: what happened, in a few words. One line; longer text ends in “…”."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Figma `description` (show or hide) and `descriptionText` in one prop: more detail under the title.\nLeave it out for no description. Up to two lines; longer text ends in “…”."
+        },
+        {
+          "name": "variant",
+          "type": "'default' | 'success' | 'warning' | 'danger'",
+          "required": false,
+          "default": "'default'",
+          "description": "Same as Figma `variant`. `default` for neutral messages, and `success`, `warning` or `danger` for\nstatus, with a matching icon and colours."
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": false,
+          "description": "Called when the close button is pressed. Behaviour, not a design property."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Close'",
+          "description": "The close button's name for screen readers. Defaults to “Close”. Not visible, so not in Figma."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma variant = default.",
+          "code": "const Default = () => <Toast title=\"Toast title\" variant=\"default\" closeLabel=\"Close\" onClose={() => {}} />;"
+        },
+        {
+          "name": "Success",
+          "description": "Figma variant = success.",
+          "code": "const Success = () => <Toast title=\"Changes saved\" variant=\"success\" closeLabel=\"Close\" onClose={() => {}} />;"
+        },
+        {
+          "name": "Warning",
+          "description": "Figma variant = warning.",
+          "code": "const Warning = () => <Toast\n    title=\"Storage almost full\"\n    variant=\"warning\"\n    closeLabel=\"Close\"\n    onClose={() => {}} />;"
+        },
+        {
+          "name": "Danger",
+          "description": "Figma variant = danger.",
+          "code": "const Danger = () => <Toast title=\"Upload failed\" variant=\"danger\" closeLabel=\"Close\" onClose={() => {}} />;"
+        },
+        {
+          "name": "With Description",
+          "description": "Figma description = true, with descriptionText. Up to two lines; longer text ends in “…”.",
+          "code": "const WithDescription = () => <Toast\n    title=\"Invite sent\"\n    variant=\"success\"\n    closeLabel=\"Close\"\n    onClose={() => {}}\n    description=\"Taylor Owens will get an email with a link to join the project.\" />;"
+        },
+        {
+          "name": "Long Text",
+          "description": "Code only: a title longer than one line and a description longer than two end in “…”.",
+          "code": "const LongText = () => <Toast\n    title=\"This title is far too long to fit on a single line of the toast\"\n    variant=\"default\"\n    closeLabel=\"Close\"\n    onClose={() => {}}\n    description={'This description is long enough to need more than the two lines a toast allows, so the end of it is ' +\n    'cut off and replaced by an ellipsis instead of making the toast taller.'} />;"
+        },
+        {
+          "name": "All Variants",
+          "description": "Every Figma variant, with and without a description.",
+          "code": "const AllVariants = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--keel-spacing-4x)' }}>\n    {(['default', 'success', 'warning', 'danger'] as const).map((variant) => (\n      <Toast key={variant} {...args} variant={variant} />\n    ))}\n    {(['default', 'success', 'warning', 'danger'] as const).map((variant) => (\n      <Toast key={`${variant}-description`} {...args} variant={variant} description=\"Toast description\" />\n    ))}\n  </div>\n);"
+        },
+        {
+          "name": "Trigger Toasts",
+          "description": "Code only: press “Show toast” to show one at the bottom right of the screen. Each toast disappears after\n5 seconds, or when its close button is pressed. Several toasts stack 16px (spacing/4x) apart, each new one\nbelow the ones before: it slides up from the bottom and pushes the others up with it, and when one goes,\nthe ones above move down into its place.",
+          "code": "const TriggerToasts = () => <ToastDemo />;"
+        }
+      ]
+    },
+    {
       "name": "Toggle",
       "import": "import { Toggle } from 'keel';",
       "description": "Use a toggle to turn a single setting on or off when the change takes effect straight away, like\nturning on notifications. For a choice that’s only saved when a form is submitted, use a checkbox\ninstead. Always put a label next to it that names the setting, like “Email notifications”, and point\nthe label at the toggle (`<Label htmlFor>`), so clicking the label works and screen readers read it.",
@@ -1110,6 +1216,7 @@
     }
   ],
   "iconNames": [
+    "alert",
     "arrow-down",
     "arrow-left",
     "arrow-right",

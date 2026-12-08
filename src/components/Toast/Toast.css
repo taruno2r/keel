@@ -1,0 +1,144 @@
+/*
+ * Toast: Figma Keel, component set "Toast" (Toast page, node 10454:1203).
+ * Figma draws it 320px wide; here it fills its container (the stack it sits in sets the width).
+ */
+.keel-toast {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--keel-spacing-4x);
+  width: 100%;
+  padding: var(--keel-spacing-4x);
+  /* Figma's stroke is INSIDE (it doesn't add to the size), so it's an inset shadow, as on Button, not a
+     border: the toast is 52px tall with one line, like Figma. */
+  /* --toast-stroke: a local variable (not a Keel token) each variant sets to its border colour. */
+  --toast-stroke: var(--keel-color-border-default);
+  box-shadow: inset 0 0 0 var(--keel-border-width-sm) var(--toast-stroke);
+  border-radius: var(--keel-border-radius-lg);
+  background: var(--keel-color-surface-card);
+  /* Code only (Figma has no motion): the toast fades in and slides up from below over
+     motion/duration-3, easing in. Keel has no easing tokens, so it's the CSS ease-in keyword. */
+  animation: keel-toast-in var(--keel-motion-duration-3) ease-in both;
+}
+
+@keyframes keel-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--keel-spacing-4x));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reduced motion: no slide, only the fade. */
+@keyframes keel-toast-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .keel-toast {
+    animation-name: keel-toast-fade-in;
+  }
+}
+
+/* Status icon (success, warning, danger): a 20px circle (plain px, the fixed Figma size) in surface/<variant>,
+   radius/max, with a 16px icon in icon/on-feedback (set in Toast.tsx). */
+.keel-toast__status {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--keel-border-radius-max);
+}
+
+/* Text Elements: fills the space between the icon and the close button, gap spacing/0. */
+.keel-toast__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--keel-spacing-0);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.keel-toast__title,
+.keel-toast__description {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Title: text style "Typography/Body/Medium", one line ending in "…" (Figma truncation, max lines 1). */
+.keel-toast__title {
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+  white-space: nowrap;
+  color: var(--keel-color-text-primary);
+}
+
+/* Description: text style "Typography/Body/XSmall", up to two lines ending in "…" (Figma max lines 2).
+   Figma's layer shows a fixed 16px height only while hidden; shown, it hugs its text. */
+.keel-toast__description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-12);
+  line-height: var(--keel-typography-line-height-16);
+  color: var(--keel-color-text-secondary);
+}
+
+/* Close: a ghost IconButton at size custom (20px) with a small (16px) icon, as in Figma. */
+.keel-toast__close {
+  flex: none;
+}
+
+/* variant: background, border, status circle and text colours. Default keeps the rules above. */
+.keel-toast--success {
+  --toast-stroke: var(--keel-color-border-success);
+  background: var(--keel-color-surface-success-subtle);
+}
+.keel-toast--success .keel-toast__status {
+  background: var(--keel-color-surface-success);
+}
+.keel-toast--success .keel-toast__title,
+.keel-toast--success .keel-toast__description {
+  color: var(--keel-color-text-success);
+}
+
+.keel-toast--warning {
+  --toast-stroke: var(--keel-color-border-warning);
+  background: var(--keel-color-surface-warning-subtle);
+}
+.keel-toast--warning .keel-toast__status {
+  background: var(--keel-color-surface-warning);
+}
+.keel-toast--warning .keel-toast__title,
+.keel-toast--warning .keel-toast__description {
+  color: var(--keel-color-text-warning);
+}
+
+.keel-toast--danger {
+  --toast-stroke: var(--keel-color-border-danger);
+  background: var(--keel-color-surface-danger-subtle);
+}
+.keel-toast--danger .keel-toast__status {
+  background: var(--keel-color-surface-danger);
+}
+.keel-toast--danger .keel-toast__title,
+.keel-toast--danger .keel-toast__description {
+  color: var(--keel-color-text-danger);
+}

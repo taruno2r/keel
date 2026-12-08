@@ -21,7 +21,8 @@
     transform var(--keel-motion-duration-1);
 }
 
-/* size: a fixed square (plain px, like Button's heights). The icon size is set per size in IconButton.tsx. */
+/* size: a fixed square (plain px, like Button's heights). The icon size is set per size in IconButton.tsx.
+   size = custom has no class rule: IconButton.tsx sets its width and height from customSize. */
 .keel-icon-button--small {
   width: 32px;
   height: 32px;

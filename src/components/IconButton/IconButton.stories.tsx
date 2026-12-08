@@ -32,7 +32,10 @@ const meta = {
     iconName: { control: 'select', options: iconNames },
     label: { control: 'text' },
     variant: { control: 'select', options: ['primary', 'ghost', 'danger'] },
-    size: { control: 'select', options: ['small', 'medium', 'large'] },
+    size: { control: 'select', options: ['small', 'medium', 'large', 'custom'] },
+    customSize: { control: { type: 'number', min: 12 }, if: { arg: 'size', eq: 'custom' } },
+    iconSize: { control: 'select', options: ['xsmall', 'small', 'medium', 'large', 'custom'], if: { arg: 'size', eq: 'custom' } },
+    iconCustomSize: { control: { type: 'number', min: 12 }, if: { arg: 'iconSize', eq: 'custom' } },
     disabled: { control: 'boolean' },
   },
 } satisfies Meta<typeof IconButton>
@@ -63,6 +66,12 @@ export const Sizes: Story = {
       <IconButton {...args} size="large" />
     </div>
   ),
+}
+
+/** Figma size = custom: any square size (`customSize`) with any icon size (`iconSize`), like the 20px
+ * ghost close button with a 16px icon in Toast. */
+export const CustomSize: Story = {
+  args: { variant: 'ghost', size: 'custom', customSize: 20, iconSize: 'small', iconName: 'x', label: 'Close' },
 }
 
 /** Figma disabled = true, for every variant. */

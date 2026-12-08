@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-08T05:22:17.931Z"
+    "exportedAt": "2026-12-08T05:42:08.177Z"
   },
   "components": [
     {
@@ -888,6 +888,20 @@
         "State=hover, checked=false, disabled=false",
         "State=hover, checked=true, disabled=false"
       ]
+    },
+    {
+      "name": "Tooltip",
+      "page": "Tooltip",
+      "nodeId": "10467:1623",
+      "key": "1e30817fb85892402c2ca736379a853c031a331a",
+      "properties": [
+        {
+          "name": "content",
+          "type": "TEXT",
+          "default": "This is a tooltip"
+        }
+      ],
+      "description": "Use a tooltip to explain a control in a few words when people point at it or move focus to it, like what an icon button does or why a setting matters. Keep the content to a short line of plain text. Don’t put anything people need, like an error or instructions, only in a tooltip: people on touch screens can’t see it, so put it on the page instead."
     }
   ]
 }

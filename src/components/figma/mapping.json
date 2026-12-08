@@ -256,6 +256,14 @@
       "codeOnly": {
         "defaultChecked": "The starting value of checked for a toggle that manages itself (React's uncontrolled form of checked). Not a separate design property."
       }
+    },
+    "Tooltip": {
+      "properties": {},
+      "codeOnly": {
+        "children": "The trigger the tooltip describes, like a Button. Figma draws the tooltip alone, without a trigger.",
+        "placement": "Which side of the trigger the tooltip prefers (top, bottom, left or right); it moves to another side when it doesn't fit on screen. Figma draws the tooltip alone, so it has no trigger to sit next to.",
+        "align": "How the tooltip prefers to line up with the trigger along that side (start, center or end); it changes when that would push it off screen. Figma draws the tooltip alone, so it has no trigger to line up with."
+      }
     }
   }
 }

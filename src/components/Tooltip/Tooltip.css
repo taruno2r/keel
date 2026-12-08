@@ -1,0 +1,38 @@
+/*
+ * Tooltip: Figma Keel, component "Tooltip" (Tooltip page, node 10467:1623).
+ * Rendered into document.body and placed next to its trigger by place.ts (position: fixed), spacing/1x
+ * away, moving to another side or alignment when it doesn't fit on screen, and staying spacing/2x from the
+ * edges. Figma draws the tooltip alone, so the placement, alignment, gap and margin are code-only.
+ */
+.keel-tooltip {
+  position: fixed;
+  /* Code only: above the page's content. Keel has no z-index tokens. */
+  z-index: 1000;
+  box-sizing: border-box;
+  /* Figma hugs its text up to max width 240px, then wraps. max-content keeps it from shrinking near the
+     edge of the screen, where a fixed element would otherwise get narrower. */
+  width: max-content;
+  /* Figma's max width 240px; code only: on a screen narrower than that, it stays spacing/2x from both edges. */
+  max-width: min(240px, 100vw - 2 * var(--keel-spacing-2x));
+  padding: var(--keel-spacing-2x);
+  border-radius: var(--keel-border-radius-md);
+  background: var(--keel-color-surface-accent);
+  color: var(--keel-color-text-on-accent);
+  overflow-wrap: break-word;
+
+  /* Text style "Typography/Body/Medium". */
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+}
+
+.keel-tooltip[hidden] {
+  display: none;
+}
+
+/* The trigger wrapper only listens for hover and focus; it adds no box, so the trigger lays out as if the
+   wrapper weren't there. */
+.keel-tooltip__trigger {
+  display: contents;
+}

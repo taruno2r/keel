@@ -1213,6 +1213,71 @@
           "code": "const AllVariants = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, auto)', gap: 'var(--keel-spacing-4x)', justifyContent: 'start' }}>\n    <Toggle aria-label=\"Off\" />\n    <Toggle aria-label=\"On\" defaultChecked />\n    <Toggle aria-label=\"Disabled, off\" disabled />\n    <Toggle aria-label=\"Disabled, on\" disabled defaultChecked />\n  </div>\n);"
         }
       ]
+    },
+    {
+      "name": "Tooltip",
+      "import": "import { Tooltip } from 'keel';",
+      "description": "Use a tooltip to explain a control in a few words when people point at it or move focus to it, like\nwhat an icon button does or why a setting matters. Keep the `content` to a short line of plain text. Don’t put\nanything people need, like an error or instructions, only in a tooltip: people on touch screens can’t\nsee it, so put it on the page instead.",
+      "props": [
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "description": "Same as Figma `content`: the tooltip's text. Plain text, a few words; it wraps at 240px."
+        },
+        {
+          "name": "children",
+          "type": "ReactElement<{ 'aria-describedby'?: string }>",
+          "required": true,
+          "description": "The element the tooltip describes, like a Button or IconButton: one element people can point at and\nmove focus to. It gets `aria-describedby` pointing at the tooltip. Not in Figma, which draws the\ntooltip alone."
+        },
+        {
+          "name": "placement",
+          "type": "'top' | 'bottom' | 'left' | 'right'",
+          "required": false,
+          "default": "'top'",
+          "description": "Which side of the trigger the tooltip prefers: `top` (the default), `bottom`, `left` or `right`. When\nit doesn't fit on screen there, it moves to the opposite side, then to whichever other side has more\nroom. Not in Figma, which draws the tooltip alone."
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "required": false,
+          "default": "'center'",
+          "description": "How the tooltip prefers to line up with the trigger along that side: `start` (left or top edges line\nup), `center` (the default) or `end` (right or bottom edges line up). When that would push it off\nscreen, it tries the other alignments, then slides along until it fits. Not in Figma."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma's Tooltip, above its trigger. Hover the button (or Tab to it): the tooltip shows after 300ms.",
+          "code": "const Default = () => <Tooltip content=\"This is a tooltip\" placement=\"top\" align=\"center\"><Button variant=\"secondary\">Hover or focus me</Button></Tooltip>;"
+        },
+        {
+          "name": "Keyboard",
+          "description": "Code only: keyboard focus shows the tooltip and Escape hides it, leaving focus on the trigger.",
+          "code": "const Keyboard = () => <Tooltip content=\"This is a tooltip\" placement=\"top\" align=\"center\"><Button variant=\"secondary\">Hover or focus me</Button></Tooltip>;"
+        },
+        {
+          "name": "Long Content",
+          "description": "Figma's max width: longer text wraps at 240px. Hover or focus the button to see it.",
+          "code": "const LongContent = () => <Tooltip\n    content=\"Members can see every project in the workspace, but only admins can change its settings.\"\n    placement=\"top\"\n    align=\"center\"><Button variant=\"secondary\">Hover or focus me</Button></Tooltip>;"
+        },
+        {
+          "name": "On Icon Button",
+          "description": "On an icon button, the tooltip names the action for people who can see it; the button's own `label`\nnames it for screen readers. Hover or focus the button to see it.",
+          "code": "const OnIconButton = () => <Tooltip content=\"Copy link\" placement=\"top\" align=\"center\"><IconButton iconName=\"copy\" label=\"Copy link\" variant=\"ghost\" /></Tooltip>;"
+        },
+        {
+          "name": "Near The Edges",
+          "description": "Code only: triggers in the corners and at the edges of the screen, all with `placement` top and `align`\ncenter. Hover or focus one: where that doesn't fit, the tooltip moves to the side and alignment that does,\nso it's never cut off.",
+          "code": "const NearTheEdges = (args) => (\n  // Fills the screen (over the decorator's padding) so the triggers sit right at its edges.\n  <div style={{ position: 'fixed', inset: 0 }}>\n    {(\n      [\n        ['top-left', { top: 0, left: 0 }],\n        ['top', { top: 0, left: '50%', transform: 'translateX(-50%)' }],\n        ['top-right', { top: 0, right: 0 }],\n        ['left', { top: '50%', left: 0, transform: 'translateY(-50%)' }],\n        ['right', { top: '50%', right: 0, transform: 'translateY(-50%)' }],\n        ['bottom-left', { bottom: 0, left: 0 }],\n        ['bottom-right', { bottom: 0, right: 0 }],\n      ] as const\n    ).map(([name, position]) => (\n      <div key={name} style={{ position: 'absolute', ...position }}>\n        <Tooltip {...args} content=\"This is a tooltip\">\n          <Button variant=\"secondary\">{name}</Button>\n        </Tooltip>\n      </div>\n    ))}\n  </div>\n);"
+        },
+        {
+          "name": "Placements",
+          "description": "Code only: every `placement` and `align`. Hover or focus a button to see its tooltip.",
+          "code": "const Placements = (args) => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: 'repeat(3, auto)',\n      // Room between triggers for their tooltips (layout only, so plain px).\n      gap: '112px 200px',\n      justifyContent: 'center',\n    }}\n  >\n    {placements.flatMap((placement) =>\n      aligns.map((align) => (\n        <Tooltip key={`${placement}-${align}`} {...args} placement={placement} align={align} content={`${placement} ${align}`}>\n          <Button variant=\"secondary\">\n            {placement} / {align}\n          </Button>\n        </Tooltip>\n      )),\n    )}\n  </div>\n);"
+        }
+      ]
     }
   ],
   "iconNames": [

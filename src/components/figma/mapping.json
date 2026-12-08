@@ -97,7 +97,10 @@
       },
       "codeOnly": {
         "label": "The accessible name screen readers announce, since the button has no visible text. Not visible, so not in Figma.",
-        "type": "The HTML button type (button, submit or reset). Not a design property."
+        "type": "The HTML button type (button, submit or reset). Not a design property.",
+        "customSize": "The button's width and height in px when size is custom. In Figma you resize the custom variant's instance instead (like Icon's customSize).",
+        "iconSize": "The icon's size when size is custom: Figma's nested Icon size on the custom variants. Not in the Figma export, which reads exposed instances from the default variant (size = small), where the icon has no properties.",
+        "iconCustomSize": "The icon's size in px when size and iconSize are both custom. In Figma you resize the nested Icon instead (like Icon's customSize)."
       }
     },
     "Label": {
@@ -225,6 +228,22 @@
       },
       "codeOnly": {
         "type": "The HTML input type, like email. Not a design property."
+      }
+    },
+    "Toast": {
+      "properties": {
+        "description": {
+          "code": "description",
+          "note": "Figma's boolean shows the description; in code, passing description text shows it."
+        },
+        "descriptionText": {
+          "code": "description",
+          "note": "The description text."
+        }
+      },
+      "codeOnly": {
+        "onClose": "Called when the close button is pressed. Behaviour, not a design property.",
+        "closeLabel": "The close button's name for screen readers (defaults to “Close”). Not visible, so not in Figma."
       }
     },
     "Toggle": {

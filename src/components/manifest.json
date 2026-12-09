@@ -814,7 +814,7 @@
       "examples": [
         {
           "name": "Default",
-          "description": "Figma Separator: a border/default line, border/width/sm (1px) thick, across the container.",
+          "description": "Figma Separator: a border/subtle line, border/width/sm (1px) thick, across the container.",
           "code": "const Default = () => <Separator />;"
         },
         {

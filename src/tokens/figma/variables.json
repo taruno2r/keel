@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-04T06:38:32.704Z"
+    "exportedAt": "2026-12-09T09:10:37.568Z"
   },
   "collections": [
     {
@@ -1529,10 +1529,22 @@
           "type": "COLOR",
           "values": {
             "Default": {
-              "alias": "keel-color/slate/300"
+              "alias": "keel-color/slate/400"
             },
             "Indigo": {
-              "alias": "keel-color/slate/300"
+              "alias": "keel-color/slate/400"
+            }
+          }
+        },
+        {
+          "name": "keel-color/border/subtle",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "keel-color/slate/200"
+            },
+            "Indigo": {
+              "alias": "keel-color/slate/200"
             }
           }
         },

@@ -1,0 +1,50 @@
+# Runs every check on each pull request to master (and on pushes to master), so a change that breaks
+# types, lint, a story test or Figma parity can't be merged. This job is a required status check on master.
+name: Checks
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+
+      - name: Type check
+        run: npx tsc -b
+      - name: Lint
+        run: npm run lint
+
+      # Figma parity: generated code must match the committed Figma snapshots.
+      - name: Tokens match Figma
+        run: npm run tokens:check
+      - name: Icons match Figma
+        run: npm run icons:check
+      - name: Component manifest is up to date
+        run: npm run manifest:check
+      - name: Components match Figma
+        run: npm run components:check
+
+      # Every story as a test (render, play tests and axe) in headless Chromium.
+      - name: Install Chromium for the story tests
+        run: npx playwright install --with-deps chromium
+      - name: Story tests
+        run: npm run test-storybook

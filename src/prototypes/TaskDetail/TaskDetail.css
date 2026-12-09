@@ -1,0 +1,247 @@
+/* Task detail prototype: page layout only, all from Keel tokens. Components keep their own styles. */
+.proto-task {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: var(--keel-spacing-12x) var(--keel-spacing-4x);
+  /* The page is surface/card and the task surface/page, the other way round from Sign up: Avatar and the
+     default Badge are filled with surface/card, so on a surface/card card they'd have no visible shape. */
+  background: var(--keel-color-surface-card);
+  color: var(--keel-color-text-primary);
+}
+
+/* The task: header across the top, then the main column and the details beside it. */
+.proto-task__card {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 256px;
+  grid-template-areas:
+    'header header'
+    'main aside';
+  gap: var(--keel-spacing-8x);
+  width: 100%;
+  /* Keel has no layout width tokens, so the page width is a plain value. */
+  max-width: 960px;
+  padding: var(--keel-spacing-8x);
+  border-radius: var(--keel-border-radius-xlg);
+  background: var(--keel-color-surface-page);
+}
+/* On narrow screens the details move under the main column. */
+@media (max-width: 760px) {
+  .proto-task__card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'header' 'aside' 'main';
+    padding: var(--keel-spacing-6x);
+  }
+}
+
+.proto-task__header {
+  grid-area: header;
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-3x);
+}
+.proto-task__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--keel-spacing-4x);
+}
+.proto-task__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--keel-spacing-2x);
+}
+.proto-task__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--keel-spacing-2x);
+  margin: 0;
+}
+
+.proto-task__main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-8x);
+  min-width: 0;
+}
+.proto-task__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-4x);
+}
+.proto-task__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--keel-spacing-4x);
+}
+/* Subtasks sit under "All subtasks", indented by spacing/8x like the Checkbox "Select all" story. */
+.proto-task__subtasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-4x);
+  padding-left: var(--keel-spacing-8x);
+}
+
+.proto-task__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-6x);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.proto-task__comment {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--keel-spacing-3x);
+}
+.proto-task__event {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--keel-spacing-3x);
+}
+.proto-task__comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-3x);
+}
+
+.proto-task__aside {
+  grid-area: aside;
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-6x);
+}
+.proto-task__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-5x);
+  margin: 0;
+}
+.proto-task__details dd {
+  margin: var(--keel-spacing-2x) 0 0;
+}
+.proto-task__person,
+.proto-task__people {
+  display: flex;
+  align-items: center;
+  gap: var(--keel-spacing-2x);
+}
+.proto-task__setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--keel-spacing-4x);
+}
+/* A focus ring for the reviewer avatars, the same as Keel's controls. */
+.proto-task__focusable {
+  display: inline-flex;
+  border-radius: var(--keel-border-radius-max);
+}
+.proto-task__focusable:focus-visible {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}
+
+.proto-task__deleted {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--keel-spacing-4x);
+  max-width: 480px;
+}
+
+/* Toasts: bottom right, 320px wide (Figma's width), spacing/4x apart, new ones below. */
+.proto-task__toasts {
+  position: fixed;
+  right: var(--keel-spacing-4x);
+  bottom: var(--keel-spacing-4x);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-4x);
+  width: 320px;
+  max-width: calc(100vw - 2 * var(--keel-spacing-4x));
+}
+
+/* ---------- Text, in Keel text styles ---------- */
+
+/* Title/H5 */
+.proto-task__title {
+  margin: 0;
+  font-family: var(--keel-font-family-title);
+  font-weight: var(--keel-font-weight-inter-bold);
+  font-size: var(--keel-typography-font-size-24);
+  line-height: var(--keel-typography-line-height-28);
+  color: var(--keel-color-text-primary);
+}
+
+/* Body/Medium Bold */
+.proto-task__heading-2 {
+  margin: 0;
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-bold);
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+  color: var(--keel-color-text-primary);
+}
+
+/* Body/Medium */
+.proto-task__body {
+  margin: 0;
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+  color: var(--keel-color-text-primary);
+}
+
+/* Body/Small */
+.proto-task__small,
+.proto-task__muted,
+.proto-task__person {
+  margin: 0;
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-14);
+  line-height: var(--keel-typography-line-height-18);
+  color: var(--keel-color-text-primary);
+}
+.proto-task__muted {
+  color: var(--keel-color-text-secondary);
+}
+
+/* Body/Small Bold */
+.proto-task__author {
+  margin: 0 0 var(--keel-spacing-1x);
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-bold);
+  font-size: var(--keel-typography-font-size-14);
+  line-height: var(--keel-typography-line-height-18);
+  color: var(--keel-color-text-primary);
+}
+
+/* Body/XSmall, after a name or event */
+.proto-task__when {
+  margin-left: var(--keel-spacing-1x);
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-12);
+  line-height: var(--keel-typography-line-height-16);
+  color: var(--keel-color-text-secondary);
+}
+
+/* Body/XSmall Bold, the detail names */
+.proto-task__details dt {
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-bold);
+  font-size: var(--keel-typography-font-size-12);
+  line-height: var(--keel-typography-line-height-16);
+  color: var(--keel-color-text-secondary);
+}

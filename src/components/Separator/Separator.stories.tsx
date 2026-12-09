@@ -31,18 +31,18 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Figma Separator: a border/default line, border/width/sm (1px) thick, across the container. */
+/** Figma Separator: a border/subtle line, border/width/sm (1px) thick, across the container. */
 export const Default: Story = {
   play: async ({ canvas, canvasElement }) => {
     const separator = canvas.getByRole('separator')
     const probe = document.createElement('span')
-    probe.style.color = 'var(--keel-color-border-default)'
+    probe.style.color = 'var(--keel-color-border-subtle)'
     canvasElement.appendChild(probe)
-    const borderDefault = getComputedStyle(probe).color
+    const borderSubtle = getComputedStyle(probe).color
     probe.remove()
     await expect(separator.getBoundingClientRect().height).toBe(1)
     await expect(separator.getBoundingClientRect().width).toBe((canvasElement.firstElementChild as HTMLElement).getBoundingClientRect().width)
-    await expect(getComputedStyle(separator).borderTopColor).toBe(borderDefault)
+    await expect(getComputedStyle(separator).borderTopColor).toBe(borderSubtle)
   },
 }
 

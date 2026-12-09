@@ -1697,12 +1697,12 @@ export const tokens: Token[] = [
     "type": "COLOR",
     "values": {
       "default": {
-        "alias": "--keel-color-slate-300",
-        "figmaAlias": "keel-color/slate/300"
+        "alias": "--keel-color-slate-400",
+        "figmaAlias": "keel-color/slate/400"
       },
       "indigo": {
-        "alias": "--keel-color-slate-300",
-        "figmaAlias": "keel-color/slate/300"
+        "alias": "--keel-color-slate-400",
+        "figmaAlias": "keel-color/slate/400"
       }
     }
   },
@@ -1719,6 +1719,22 @@ export const tokens: Token[] = [
       "indigo": {
         "alias": "--keel-color-indigo-600",
         "figmaAlias": "keel-color/indigo/600"
+      }
+    }
+  },
+  {
+    "collection": "Accent",
+    "figmaName": "keel-color/border/subtle",
+    "cssVar": "--keel-color-border-subtle",
+    "type": "COLOR",
+    "values": {
+      "default": {
+        "alias": "--keel-color-slate-200",
+        "figmaAlias": "keel-color/slate/200"
+      },
+      "indigo": {
+        "alias": "--keel-color-slate-200",
+        "figmaAlias": "keel-color/slate/200"
       }
     }
   },

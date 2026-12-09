@@ -8,7 +8,7 @@ Reds get fixed now. Yellows get scheduled. Greens get left alone (and celebrated
 
 No station scored red. The first two yellows below are the closest to red and the highest leverage, so treat them as fix-now.
 
-### 1. Run the checks in CI and protect `master`
+### 1. Run the checks in CI and protect `master` (done 2026-12-09: #51, #52)
 - **Station:** 5, Testing & validation (also 3, 4, 6, 7) · **Evidence:** [verified] `.github/workflows/` has only `storybook-pages.yml` (build and deploy after merge); `gh api …/branches/master/protection` returns "Branch not protected".
 - **Why it's first:** Keel's strengths (parity checks, generated manifest, axe, behaviour tests) only hold while someone remembers to run them. One workflow makes them permanent and turns Stations 4 and 6 from a habit into a guarantee.
 - **First move:**
@@ -18,7 +18,7 @@ No station scored red. The first two yellows below are the closest to red and th
 - **Done when:** a PR that breaks a check can't be merged.
 - **Effort:** S
 
-### 2. Give form controls a 3:1 border
+### 2. Give form controls a 3:1 border (done 2026-12-09: #53, `border/default` → `slate/400`, 3.46:1)
 - **Station:** 3, Accessibility · **Evidence:** [verified] `border/default` (`slate/300`, #b9c0d4) is 1.82:1 on `surface/page` (#ffffff) in both themes. It is the only boundary of Checkbox, RadioButton, TextField, TextArea and Toggle (off), which fails WCAG 1.4.11.
 - **Why it's first:** a single token fixes six components, in Figma and in code.
 - **First move:** in Figma, point the control borders at a token of at least 3:1, either a new `border/control` or a darker `border/default`. `slate/400` (#7d89b0) is 3.46:1 on white. Keep the lighter value for Separator and Toast if they should stay subtle. Then run `/sync-tokens` and re-check.

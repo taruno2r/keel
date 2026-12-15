@@ -31,8 +31,10 @@
 }
 
 /* size. Vertical padding is spacing/1x for every size; the height comes from
-   Figma's min height (32 / 40 / 48). */
+   Figma's min height (32 / 40 / 48), and short labels widen to Figma's min width
+   (44 / 55 / 67). Neither is bound to a variable in Figma, so they're plain px. */
 .keel-button--small {
+  min-width: 44px;
   min-height: 32px;
   padding: var(--keel-spacing-1x) var(--keel-spacing-4x);
   /* Text style "Typography/Body/XSmall". */
@@ -40,6 +42,7 @@
   line-height: var(--keel-typography-line-height-16);
 }
 .keel-button--medium {
+  min-width: 55px;
   min-height: 40px;
   padding: var(--keel-spacing-1x) var(--keel-spacing-5x);
   /* Text style "Typography/Body/Medium". */
@@ -47,6 +50,7 @@
   line-height: var(--keel-typography-line-height-20);
 }
 .keel-button--large {
+  min-width: 67px;
   min-height: 48px;
   padding: var(--keel-spacing-1x) var(--keel-spacing-6x);
   /* Text style "Typography/Body/Large". */

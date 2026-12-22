@@ -46,7 +46,8 @@
         }
       },
       "codeOnly": {
-        "type": "The HTML button type (button, submit or reset). Not a design property."
+        "type": "The HTML button type (button, submit or reset). Not a design property.",
+        "width": "The button's width in px or %. In Figma you resize the instance instead; without it the button fits its label, as in Figma."
       }
     },
     "Checkbox": {

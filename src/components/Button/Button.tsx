@@ -1,10 +1,18 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import type { IconName } from '../../icons/generated/icons'
-import { Icon, type IconSize } from '../Icon'
+import { Icon, ICON_SIZES, type IconSize } from '../Icon'
+import { Spinner } from '../Spinner'
 import './Button.css'
 
 /** Figma: the icon slots use the Icon component one size below the button. */
-const ICON_SIZE: Record<NonNullable<ButtonProps['size']>, IconSize> = { small: 'xsmall', medium: 'small', large: 'medium' }
+const ICON_SIZE: Record<NonNullable<ButtonProps['size']>, Exclude<IconSize, 'custom'>> = { small: 'xsmall', medium: 'small', large: 'medium' }
+
+/** Figma: the loading Spinner takes the same colour as the icons on each variant (secondary and ghost keep its
+ * default, icon/default). */
+const SPINNER_COLOR: Partial<Record<NonNullable<ButtonProps['variant']>, string>> = {
+  primary: 'var(--keel-color-icon-on-accent)',
+  danger: 'var(--keel-color-icon-on-feedback)',
+}
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
@@ -30,6 +38,20 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * `--keel-interactive-disabled` opacity, with no hover, press or focus. A disabled button can't be focused or clicked, so say nearby why the action is unavailable.
    */
   disabled?: boolean
+  /**
+   * Same as Figma `loading`: a Spinner after the label (and after `iconRight`), at the icon size and colour,
+   * while the action is being processed. Figma draws loading only with `disabled` = `true`, so a loading button
+   * is also disabled: the disabled look, and it can't be focused or clicked. The label stays, so keep it the
+   * same while loading. The button is marked `aria-busy`; the spinner itself isn't announced.
+   */
+  loading?: boolean
+  /**
+   * Code only (in Figma you resize the instance). The button's width: a number of pixels (`240`), or a string in
+   * px or % (`'240px'`, `'100%'` to fill its container). Leave it out to fit the label, as in Figma. It never goes
+   * below the size's minimum width (44 / 55 / 67px) or past its container, and a label that doesn't fit ends in
+   * "…". The content stays centred.
+   */
+  width?: number | `${number}px` | `${number}%`
   /** Figma `label`. A concise, action-oriented label. */
   children: ReactNode
 }
@@ -46,17 +68,29 @@ export function Button({
   size = 'small',
   iconLeft,
   iconRight,
+  disabled = false,
+  loading = false,
+  width,
   type = 'button',
   className,
+  style,
   children,
   ...rest
 }: ButtonProps) {
   const classes = ['keel-button', `keel-button--${variant}`, `keel-button--${size}`, className].filter(Boolean).join(' ')
   return (
-    <button type={type} className={classes} {...rest}>
+    <button
+      type={type}
+      className={classes}
+      style={width === undefined ? style : { width, ...style }}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...rest}
+    >
       {iconLeft && <Icon name={iconLeft} size={ICON_SIZE[size]} className="keel-button__icon" />}
       <span className="keel-button__label">{children}</span>
       {iconRight && <Icon name={iconRight} size={ICON_SIZE[size]} className="keel-button__icon" />}
+      {loading && <Spinner size={ICON_SIZES[ICON_SIZE[size]]} color={SPINNER_COLOR[variant]} label="" />}
     </button>
   )
 }

@@ -147,7 +147,21 @@
           "name": "disabled",
           "type": "boolean",
           "required": false,
+          "default": "false",
           "description": "Same as Figma `disabled` (its own property, separate from `State`): shown at\n`--keel-interactive-disabled` opacity, with no hover, press or focus. A disabled button can't be focused or clicked, so say nearby why the action is unavailable."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Same as Figma `loading`: a Spinner after the label (and after `iconRight`), at the icon size and colour,\nwhile the action is being processed. Figma draws loading only with `disabled` = `true`, so a loading button\nis also disabled: the disabled look, and it can't be focused or clicked. The label stays, so keep it the\nsame while loading. The button is marked `aria-busy`; the spinner itself isn't announced."
+        },
+        {
+          "name": "width",
+          "type": "number | `${number}px` | `${number}%`",
+          "required": false,
+          "description": "Code only (in Figma you resize the instance). The button's width: a number of pixels (`240`), or a string in\npx or % (`'240px'`, `'100%'` to fill its container). Leave it out to fit the label, as in Figma. It never goes\nbelow the size's minimum width (44 / 55 / 67px) or past its container, and a label that doesn't fit ends in\n\"…\". The content stays centred."
         },
         {
           "name": "children",
@@ -166,24 +180,24 @@
       "examples": [
         {
           "name": "Primary",
-          "code": "const Primary = () => <Button variant=\"primary\" size=\"small\" disabled={false} onClick={() => {}}>Label</Button>;"
+          "code": "const Primary = () => <Button\n    variant=\"primary\"\n    size=\"small\"\n    disabled={false}\n    loading={false}\n    onClick={() => {}}>Label</Button>;"
         },
         {
           "name": "Secondary",
-          "code": "const Secondary = () => <Button variant=\"secondary\" size=\"small\" disabled={false} onClick={() => {}}>Label</Button>;"
+          "code": "const Secondary = () => <Button\n    variant=\"secondary\"\n    size=\"small\"\n    disabled={false}\n    loading={false}\n    onClick={() => {}}>Label</Button>;"
         },
         {
           "name": "Ghost",
-          "code": "const Ghost = () => <Button variant=\"ghost\" size=\"small\" disabled={false} onClick={() => {}}>Label</Button>;"
+          "code": "const Ghost = () => <Button\n    variant=\"ghost\"\n    size=\"small\"\n    disabled={false}\n    loading={false}\n    onClick={() => {}}>Label</Button>;"
         },
         {
           "name": "Danger",
-          "code": "const Danger = () => <Button variant=\"danger\" size=\"small\" disabled={false} onClick={() => {}}>Delete</Button>;"
+          "code": "const Danger = () => <Button\n    variant=\"danger\"\n    size=\"small\"\n    disabled={false}\n    loading={false}\n    onClick={() => {}}>Delete</Button>;"
         },
         {
           "name": "With Icons",
           "description": "Figma iconLeft and iconRight on, with the default iconLeftName and iconRightName. Pick other icons in the\ncontrols.",
-          "code": "const WithIcons = () => <Button\n    variant=\"primary\"\n    size=\"small\"\n    disabled={false}\n    onClick={() => {}}\n    iconLeft=\"search\"\n    iconRight=\"chevron-down\">Label</Button>;"
+          "code": "const WithIcons = () => <Button\n    variant=\"primary\"\n    size=\"small\"\n    disabled={false}\n    loading={false}\n    onClick={() => {}}\n    iconLeft=\"search\"\n    iconRight=\"chevron-down\">Label</Button>;"
         },
         {
           "name": "Icons All Variants",
@@ -193,7 +207,32 @@
         {
           "name": "Disabled",
           "description": "Figma disabled = true: every variant at the interactive/disabled opacity, with no hover or press.",
-          "code": "const Disabled = () => <div style={{ display: 'flex', gap: 'var(--keel-spacing-4x)' }}>\n    <Button size=\"small\" disabled onClick={() => {}} variant=\"primary\">Label</Button>\n    <Button size=\"small\" disabled onClick={() => {}} variant=\"secondary\">Label</Button>\n    <Button size=\"small\" disabled onClick={() => {}} variant=\"ghost\">Label</Button>\n    <Button size=\"small\" disabled onClick={() => {}} variant=\"danger\">Label</Button>\n</div>;"
+          "code": "const Disabled = () => <div style={{ display: 'flex', gap: 'var(--keel-spacing-4x)' }}>\n    <Button size=\"small\" disabled loading={false} onClick={() => {}} variant=\"primary\">Label</Button>\n    <Button size=\"small\" disabled loading={false} onClick={() => {}} variant=\"secondary\">Label</Button>\n    <Button size=\"small\" disabled loading={false} onClick={() => {}} variant=\"ghost\">Label</Button>\n    <Button size=\"small\" disabled loading={false} onClick={() => {}} variant=\"danger\">Label</Button>\n</div>;"
+        },
+        {
+          "name": "Loading",
+          "description": "Figma loading = true (drawn with disabled = true): every variant at the interactive/disabled opacity, with a\nSpinner after the label in the icon colour. The button is disabled and marked busy.",
+          "code": "const Loading = () => <div style={{ display: 'flex', gap: 'var(--keel-spacing-4x)' }}>\n    <Button size=\"small\" disabled={false} loading onClick={() => {}} variant=\"primary\">Save</Button>\n    <Button size=\"small\" disabled={false} loading onClick={() => {}} variant=\"secondary\">Save</Button>\n    <Button size=\"small\" disabled={false} loading onClick={() => {}} variant=\"ghost\">Save</Button>\n    <Button size=\"small\" disabled={false} loading onClick={() => {}} variant=\"danger\">Save</Button>\n</div>;"
+        },
+        {
+          "name": "Loading sizes",
+          "description": "Figma loading = true at each size: the Spinner is the icon size (12, 16 and 20px).",
+          "code": "const LoadingSizes = () => <div\n    style={{ display: 'flex', alignItems: 'center', gap: 'var(--keel-spacing-4x)' }}>\n    <Button variant=\"primary\" disabled={false} loading onClick={() => {}} size=\"small\">Save</Button>\n    <Button variant=\"primary\" disabled={false} loading onClick={() => {}} size=\"medium\">Save</Button>\n    <Button variant=\"primary\" disabled={false} loading onClick={() => {}} size=\"large\">Save</Button>\n</div>;"
+        },
+        {
+          "name": "Fixed width",
+          "description": "Code only: a fixed width in pixels (in Figma, resize the instance). The content stays centred.",
+          "code": "const FixedWidth = () => <Button\n    variant=\"primary\"\n    size=\"small\"\n    disabled={false}\n    loading={false}\n    onClick={() => {}}\n    width={240}>Continue</Button>;"
+        },
+        {
+          "name": "Full width",
+          "description": "Code only: `width=\"100%\"` fills the container, here 328px wide, like a form's submit button.",
+          "code": "const FullWidth = () => <Button\n    variant=\"primary\"\n    size=\"medium\"\n    disabled={false}\n    loading={false}\n    onClick={() => {}}\n    width=\"100%\">Create account</Button>;"
+        },
+        {
+          "name": "Width limits",
+          "description": "Code only: a width below the size's minimum (here 20px on small) is drawn at the minimum, 44px, and a long\nlabel in a narrow button ends in \"…\".",
+          "code": "const WidthLimits = () => <div\n    style={{ display: 'flex', alignItems: 'center', gap: 'var(--keel-spacing-4x)' }}>\n    <Button\n        variant=\"primary\"\n        size=\"small\"\n        disabled={false}\n        loading={false}\n        onClick={() => {}}\n        width={20}>OK\n              </Button>\n    <Button\n        variant=\"primary\"\n        size=\"small\"\n        disabled={false}\n        loading={false}\n        onClick={() => {}}\n        width={120}>Save all changes to this project\n              </Button>\n</div>;"
         }
       ]
     },

@@ -1,0 +1,93 @@
+/*
+ * Alert: Figma Keel, component set "Alert" (Alert page, node 10872:1195).
+ * Figma draws it 320px wide; here it fills its container.
+ */
+.keel-alert {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--keel-spacing-4x);
+  width: 100%;
+  padding: var(--keel-spacing-4x);
+  /* Figma's stroke is INSIDE (it doesn't add to the size), so it's an inset shadow, as on Toast, not a border:
+     the alert is 52px tall with one line, like Figma. */
+  /* --alert-stroke: a local variable (not a Keel token) each variant sets to its border colour. */
+  --alert-stroke: var(--keel-color-border-default);
+  box-shadow: inset 0 0 0 var(--keel-border-width-sm) var(--alert-stroke);
+  border-radius: var(--keel-border-radius-lg);
+  background: var(--keel-color-surface-card);
+}
+
+/* Icon: a 20px (medium) Icon, coloured per variant in Alert.tsx. Decorative: the text carries the message. */
+.keel-alert__icon {
+  flex: none;
+}
+
+/* Text Elements: fills the space after the icon, gap spacing/0. */
+.keel-alert__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--keel-spacing-0);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.keel-alert__title,
+.keel-alert__description {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Title: text style "Typography/Body/Medium", one line ending in "…" (Figma truncation, max lines 1). */
+.keel-alert__title {
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+  white-space: nowrap;
+  color: var(--keel-color-text-primary);
+}
+
+/* Description: text style "Typography/Body/XSmall", up to two lines ending in "…" (Figma max lines 2).
+   Figma's layer shows a fixed 16px height only while hidden; shown, it hugs its text. */
+.keel-alert__description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-12);
+  line-height: var(--keel-typography-line-height-16);
+  color: var(--keel-color-text-secondary);
+}
+
+/* variant: background, border and text colours. Default keeps the rules above. */
+.keel-alert--success {
+  --alert-stroke: var(--keel-color-border-success);
+  background: var(--keel-color-surface-success-subtle);
+}
+.keel-alert--success .keel-alert__title,
+.keel-alert--success .keel-alert__description {
+  color: var(--keel-color-text-success);
+}
+
+.keel-alert--warning {
+  --alert-stroke: var(--keel-color-border-warning);
+  background: var(--keel-color-surface-warning-subtle);
+}
+.keel-alert--warning .keel-alert__title,
+.keel-alert--warning .keel-alert__description {
+  color: var(--keel-color-text-warning);
+}
+
+.keel-alert--danger {
+  --alert-stroke: var(--keel-color-border-danger);
+  background: var(--keel-color-surface-danger-subtle);
+}
+.keel-alert--danger .keel-alert__title,
+.keel-alert--danger .keel-alert__description {
+  color: var(--keel-color-text-danger);
+}

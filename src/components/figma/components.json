@@ -1,9 +1,50 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-22T06:56:45.610Z"
+    "exportedAt": "2026-12-22T08:34:06.763Z"
   },
   "components": [
+    {
+      "name": "Alert",
+      "page": "Alert",
+      "nodeId": "10872:1195",
+      "key": "6281c326ecd29ffb19a8a27654ca99112e41248d",
+      "properties": [
+        {
+          "name": "description",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "descriptionText",
+          "type": "TEXT",
+          "default": "Alert description"
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default": "Alert title"
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "default"
+        }
+      ],
+      "description": "Use an alert to show an important message on the page that stays until the situation changes, like a form that couldn’t be submitted or an account that needs attention. Use Success, Warning or Danger to show the kind of message, and Default for neutral information. Keep the title short and put any detail in the description. People can’t dismiss an alert; for a brief confirmation of something people just did, use a toast instead.",
+      "variants": [
+        "variant=danger",
+        "variant=default",
+        "variant=success",
+        "variant=warning"
+      ]
+    },
     {
       "name": "Avatar",
       "page": "Avatar",

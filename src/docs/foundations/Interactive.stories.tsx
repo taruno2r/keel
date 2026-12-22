@@ -69,7 +69,13 @@ export const Interactive: Story = {
       >
         <MeasureTable
           items={tokensFor(coverage.interactive.disabled)}
-          visual={(v) => <div style={{ ...sample, opacity: `var(${v})` }}>Label</div>}
+          // A real disabled button, so it carries the WCAG exemption for inactive controls (axe skips it) like the
+          // components that use these tokens.
+          visual={(v) => (
+            <button type="button" disabled style={{ ...sample, border: 'none', font: 'inherit', fontSize: sample.fontSize, opacity: `var(${v})` }}>
+              Label
+            </button>
+          )}
         />
       </Section>
       <Section

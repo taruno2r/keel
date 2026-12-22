@@ -16,6 +16,7 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "agent-files": "node scripts/build-agent-files.mjs",
     "test-storybook": "vitest --project=storybook --run",
     "manifest": "node scripts/build-manifest.mjs",
     "manifest:check": "node scripts/build-manifest.mjs --check",

@@ -14,6 +14,7 @@ A themeable web design system (React + TypeScript), documented in Storybook.
 | `npm run components:check` | Fail if the coded components differ from the Figma components |
 | `npm run storybook` | Start Storybook at http://localhost:6006 |
 | `npm run build-storybook` | Build static Storybook to `storybook-static/` |
+| `npm run agent-files` | Add `llms.txt`, the manifest, `AGENTS.md` and the Figma mapping to `storybook-static/` (run after `build-storybook`) |
 | `npm run test-storybook` | Run every story as a test (render + a11y) in headless Chromium |
 | `npm run dev` | Local Vite playground |
 | `npm run lint` | Lint with oxlint |

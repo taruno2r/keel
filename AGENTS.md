@@ -15,7 +15,9 @@ them, with their properties, and `src/components/figma/mapping.json` says how th
 files isn't built yet: don't invent it, say it's missing.
 
 While Storybook is running (`npm run storybook`), the same information is available from its MCP server at
-`http://localhost:6006/mcp`, set up in `.mcp.json`.
+`http://localhost:6006/mcp`, set up in `.mcp.json`. Without the repo or a running Storybook, start at
+`https://taruno2r.github.io/keel/llms.txt`: the published site carries the manifest, these instructions and the Figma
+mapping.
 
 Use only these components and their props. Style layouts with Keel tokens (`--keel-*` CSS variables), and
 don't restyle components: if one can't do what you need, say so instead of working around it.

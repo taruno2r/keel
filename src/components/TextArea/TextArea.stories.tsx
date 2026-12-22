@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { fn } from 'storybook/test'
+import { expect, fn, userEvent } from 'storybook/test'
 import { TextArea } from './TextArea'
 
 const meta = {
@@ -52,7 +52,23 @@ const longText =
   'confirm whether the second item is still on its way? Thanks for your help.'
 
 /** Figma State = default, error = false, disabled = false, with Populated = false. */
-export const Default: Story = {}
+export const Default: Story = {
+  play: async ({ canvas, canvasElement, args }) => {
+    const field = canvas.getByRole('textbox', { name: 'Label' })
+    // Clicking the label focuses the field.
+    await userEvent.click(canvas.getByText('Label'))
+    await expect(field).toHaveFocus()
+    await userEvent.type(field, 'Arrived late.')
+    await expect(field).toHaveValue('Arrived late.')
+    await expect(args.onChange).toHaveBeenCalledTimes(13)
+    // So does a click on the box around it, outside the control itself.
+    field.blur()
+    await userEvent.click(canvasElement.querySelector('.keel-text-area__input')!)
+    await expect(field).toHaveFocus()
+    await expect(field).not.toHaveAttribute('aria-invalid')
+    await expect(field).not.toHaveAttribute('aria-describedby')
+  },
+}
 
 /** Figma Populated = true: the text area has a value. Long text wraps and scrolls inside the box. */
 export const Populated: Story = {
@@ -62,11 +78,19 @@ export const Populated: Story = {
 /** Figma description = true: helper text under the text area. */
 export const WithDescription: Story = {
   args: { label: 'Feedback', description: 'Tell us what worked and what didn’t.' },
+  play: async ({ canvas, args }) => {
+    await expect(canvas.getByRole('textbox')).toHaveAccessibleDescription(args.description!)
+  },
 }
 
 /** Figma Label required = true: the required symbol, and the text area is marked as required. */
 export const Required: Story = {
   args: { label: 'Reason for return', required: true },
+  play: async ({ canvas, args }) => {
+    // The * is hidden from screen readers: the name is the label alone, and the field itself is required.
+    const field = canvas.getByRole('textbox', { name: args.label })
+    await expect(field).toBeRequired()
+  },
 }
 
 /** Figma error = true, with its errorText. The description stays, under the error message. Hover, press or
@@ -79,6 +103,12 @@ export const ErrorState: Story = {
     description: 'Tell us what happened so we can fix it.',
     error: 'Add a few more details, at least 20 characters.',
   },
+  play: async ({ canvas, args }) => {
+    const field = canvas.getByRole('textbox', { name: args.label })
+    await expect(field).toHaveAttribute('aria-invalid', 'true')
+    // The error is read first, then the description, the same order as on screen.
+    await expect(field).toHaveAccessibleDescription(`${args.error} ${args.description}`)
+  },
 }
 
 /** Figma error = true with Populated = false: a required text area left empty. */
@@ -89,14 +119,34 @@ export const ErrorEmpty: Story = {
     required: true,
     error: 'Enter a reason for the return.',
   },
+  play: async ({ canvas, args }) => {
+    const field = canvas.getByRole('textbox', { name: args.label })
+    await expect(field).toBeRequired()
+    await expect(field).toHaveAttribute('aria-invalid', 'true')
+    await expect(field).toHaveAccessibleDescription(args.error!)
+  },
 }
 
 /** Figma disabled = true: only the box is dimmed, the label keeps full opacity. */
 export const Disabled: Story = {
   args: { disabled: true },
+  play: async ({ canvas, canvasElement, args }) => {
+    const field = canvas.getByRole('textbox')
+    await expect(field).toBeDisabled()
+    await userEvent.click(canvasElement.querySelector('.keel-text-area__input')!)
+    await expect(field).not.toHaveFocus()
+    await userEvent.type(field, 'x')
+    await expect(field).toHaveValue('')
+    await expect(args.onChange).not.toHaveBeenCalled()
+  },
 }
 
 /** Figma showLabel = false: no visible label. Screen readers still announce “Comment”. */
 export const HiddenLabel: Story = {
   args: { label: 'Comment', showLabel: false },
+  play: async ({ canvas, args }) => {
+    // No visible label, but the field still has its accessible name.
+    await expect(canvas.queryByText(args.label)).toBeNull()
+    await expect(canvas.getByRole('textbox', { name: args.label })).toBeInTheDocument()
+  },
 }

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent } from 'storybook/test'
 import { Label } from './Label'
 
 const meta = {
@@ -28,9 +29,38 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('Label').tagName).toBe('LABEL')
+  },
+}
 
 /** Figma required = true: the required symbol (*) in text/warning. */
 export const Required: Story = {
   args: { required: true },
+  play: async ({ canvasElement }) => {
+    // The * is visual only; screen readers hear the label text alone.
+    const symbol = canvasElement.querySelector('.keel-label__required')!
+    await expect(symbol).toHaveTextContent('*')
+    await expect(symbol).toHaveAttribute('aria-hidden', 'true')
+  },
+}
+
+/** Code only: `htmlFor` points the label at its field, so clicking the label focuses the field and the field is
+ * named by it. Kept out of the manifest: the plain <input> is only here to test the link, and agents should pair a
+label with a Keel field (TextField and TextArea already include one). */
+export const WithField: Story = {
+  tags: ['!manifest'],
+  args: { label: 'Email address', htmlFor: 'label-story-email' },
+  render: (args) => (
+    <div style={{ display: 'grid', gap: 'var(--keel-spacing-1x)' }}>
+      <Label {...args} />
+      <input id="label-story-email" type="email" />
+    </div>
+  ),
+  play: async ({ canvas, args }) => {
+    const field = canvas.getByRole('textbox', { name: args.label })
+    await userEvent.click(canvas.getByText(args.label))
+    await expect(field).toHaveFocus()
+  },
 }

@@ -1,6 +1,18 @@
 {
   "$comment": "How Figma component properties (components.json) map to code props (../manifest.json), for the components built in code. A Figma property with no entry maps to the code prop of the same name. `code: null` marks a Figma-only property. `codeOnly` lists code props with no Figma property. Every entry needs a note saying why. Checked by `npm run components:check`.",
   "components": {
+    "Alert": {
+      "properties": {
+        "description": {
+          "code": "description",
+          "note": "Figma's boolean shows the description; in code, passing description text shows it."
+        },
+        "descriptionText": {
+          "code": "description",
+          "note": "The description text."
+        }
+      }
+    },
     "Avatar": {
       "properties": {
         "image": {

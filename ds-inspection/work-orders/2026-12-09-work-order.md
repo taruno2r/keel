@@ -43,7 +43,7 @@ No station scored red. The first two yellows below are the closest to red and th
 - **First move:** one issue per gap from Stations 1 and 3, labelled `from-prototype` or `from-inspection`. · **Done when:** each work-order item links to an issue. · **Effort:** S
 - **Suggested timing:** this week.
 
-### 6. Make axe fail the build, and test the fields
+### 6. Make axe fail the build, and test the fields (done 2026-12-22: #56)
 - **Station:** 3, Accessibility; 5, Testing · **Evidence:** [verified] `a11y.test: 'todo'` in `.storybook/preview.tsx`. The one violation is colour contrast on Foundations / Interactive. TextField, TextArea and Label have no play tests.
 - **First move:**
   - Fix or exclude the Foundations / Interactive contrast issue, then set `a11y.test: 'error'`.
@@ -61,7 +61,7 @@ No station scored red. The first two yellows below are the closest to red and th
 - **First move:** a weekly scheduled run of the sync skills that opens a PR when Figma changed. · **Done when:** a Figma edit becomes a PR within a week without you starting it. · **Effort:** M
 - **Suggested timing:** this quarter.
 
-### 9. Make agent access work without a local server
+### 9. Make agent access work without a local server (done 2026-12-22: #56, live once the Pages deploy runs)
 - **Station:** 10, Agent access; 9, Machine-readable docs · **Evidence:** [verified] the `keel-storybook` MCP failed (ECONNREFUSED) until `npm run storybook` ran. The GitHub Pages site has no manifest, `llms.txt` or MCP.
 - **First move:** copy `manifest.json` into `storybook-static/` and add an `llms.txt` that links it, `AGENTS.md` and the Storybook pages, in the Pages workflow. · **Done when:** an agent can learn Keel from `taruno2r.github.io/keel` alone. · **Effort:** S
 - **Suggested timing:** before showing it to others.

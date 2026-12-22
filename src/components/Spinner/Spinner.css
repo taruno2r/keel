@@ -1,0 +1,45 @@
+/*
+ * Spinner: Figma Keel, component "Spinner" (Spinner page, node 10871:351).
+ * One "Loader (Stroke)" vector: a 3/4 ring with round ends, filled with icon/default. Figma draws it still; code
+ * spins it.
+ */
+.keel-spinner {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+  color: var(--keel-color-icon-default);
+}
+
+/* The Figma annotation asks for a linear animation. One turn a second: Keel's motion durations stop at 300ms,
+   far too fast for a full turn, so this is a plain value until there's a token for it. */
+.keel-spinner__ring {
+  display: block;
+  animation: keel-spinner-turn 1s linear infinite;
+}
+
+@keyframes keel-spinner-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Reduced motion: keep turning, but slowly. A still spinner would look frozen, like the page had stopped. */
+@media (prefers-reduced-motion: reduce) {
+  .keel-spinner__ring {
+    animation-duration: 3s;
+  }
+}
+
+/* Code only: the label is for screen readers, so it's visually hidden. */
+.keel-spinner__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

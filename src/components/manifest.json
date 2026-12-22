@@ -830,6 +830,65 @@
       ]
     },
     {
+      "name": "Spinner",
+      "import": "import { Spinner } from 'keel';",
+      "description": "Use a spinner to show that something is loading or being processed when you can't tell how long it will\ntake, like fetching results or saving a form. When the wait has a known length, show progress instead. Put a\nshort message next to it when the reason for waiting isn't obvious, and keep it in place only while the work\nis going on.",
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "default": "48",
+          "description": "Code only (Figma resizes the instance instead). Width and height in pixels; the spinner is always square and\nthe ring's thickness scales with it (1/8 of the size). Defaults to 48, Figma's size. Anything below 12 is\ndrawn at 12, the smallest Icon size."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "Code only (in Figma you override the fill on the instance), like Icon's `color`. Any CSS colour, including a\ntoken, like `var(--keel-color-icon-on-accent)` for a spinner on an accent surface inside another component.\nDefaults to `--keel-color-icon-default`, the colour Figma's spinner is bound to."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "'Loading'",
+          "description": "Code only: what screen readers announce while the spinner shows, as a polite status. Defaults to “Loading”;\nname the work when it helps, like “Saving changes”. Pass an empty string when visible text next to the\nspinner already says it, so it isn't announced twice (the spinner is then hidden from screen readers)."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma Spinner: 48×48px, icon/default, turning once a second (linear, per the Figma annotation).",
+          "code": "const Default = () => <Spinner size={48} label=\"Loading\" />;"
+        },
+        {
+          "name": "Custom size",
+          "description": "Code only: any size in px (in Figma, resize the instance). Width and height stay equal.",
+          "code": "const CustomSize = () => <Spinner size={24} label=\"Loading\" />;"
+        },
+        {
+          "name": "Minimum size",
+          "description": "Code only: sizes below 12px are drawn at 12px, the smallest Icon size.",
+          "code": "const MinimumSize = () => <Spinner size={4} label=\"Loading\" />;"
+        },
+        {
+          "name": "With message",
+          "description": "Code only: a spinner with a visible message. `label=\"\"` hides the spinner from screen readers, so the message\nisn't announced twice; the message itself is the status.",
+          "code": "const WithMessage = () => <div\n    role=\"status\"\n    style={{ display: 'flex', alignItems: 'center', gap: 'var(--keel-spacing-2x)' }}>\n    <Spinner size={20} label=\"\" />\n    <span>Saving changes…</span>\n</div>;"
+        },
+        {
+          "name": "Custom color",
+          "description": "Code only: `color` for a spinner inside another component, here icon/on-accent on an accent surface.",
+          "code": "const CustomColor = () => <Spinner size={20} label=\"Loading\" color=\"var(--keel-color-icon-on-accent)\" />;"
+        },
+        {
+          "name": "Sizes",
+          "description": "Code only: the same spinner at several sizes, from the 12px minimum to Figma's 48px.",
+          "code": "const Sizes = (args) => (\n  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--keel-spacing-6x)' }}>\n    {[12, 16, 20, 24, 32, 48].map((size) => (\n      <Spinner key={size} {...args} size={size} />\n    ))}\n  </div>\n);"
+        }
+      ]
+    },
+    {
       "name": "Tabs",
       "import": "import { Tabs } from 'keel';",
       "description": "Use tabs to move between panels of related content in the same place, like a project’s overview, files\nand settings, so only one panel shows at a time. Use 2 to 5 tabs with short labels. Don’t use tabs to\nmove through steps in order or to go to another page. Show the selected tab’s panel right below the\ntabs, and give the tabs an `aria-label` that says what they’re for.",

@@ -149,6 +149,14 @@
         "onChange": "Called with the picked radio button's value. Behaviour, not a design property."
       }
     },
+    "Spinner": {
+      "properties": {},
+      "codeOnly": {
+        "size": "Width and height in px (always square, at least 12px like Icon). In Figma you resize the instance instead; its aspect ratio is locked.",
+        "color": "Any colour or token, for a spinner inside another component. In Figma you override the fill on the instance (like Icon's color).",
+        "label": "What screen readers announce as the spinner's status; an empty string hides it from them. Not visible, so not in Figma."
+      }
+    },
     "Tabs": {
       "properties": {
         "Tab Items": {

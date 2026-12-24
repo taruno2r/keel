@@ -5,6 +5,7 @@
 //   - a coded component missing from the snapshot, or a snapshot component that isn't in code
 //   - a Figma property with no code prop, or a code prop with no Figma property
 //   - variant options or defaults that differ, like a Figma size code doesn't support
+//   - a slot's limits (how many items it takes) that mapping.json doesn't record as code's limits
 //   - mapping entries that no longer match anything
 //
 //   npm run components:check
@@ -33,6 +34,9 @@ const literals = (type) => {
 };
 const unquote = (value) => (typeof value === 'string' ? value.replace(/^'(.*)'$/, '$1') : value);
 const isBooleanVariant = (options) => [...options].sort().join() === 'false,true';
+// A slot's limits in words: "2 to 5", "up to 5", "at least 1" or "any number of".
+const limitsText = ({ min, max } = {}) =>
+  min != null && max != null ? `${min} to ${max}` : max != null ? `up to ${max}` : min != null ? `at least ${min}` : 'any number of';
 
 function compare(f, c, map = { properties: {}, codeOnly: {} }) {
   const say = (message) => errors.push(`${f.name}: ${message}`);
@@ -43,6 +47,14 @@ function compare(f, c, map = { properties: {}, codeOnly: {} }) {
   for (const p of f.properties) {
     const m = map.properties?.[p.name];
     if (m && !m.note) say(`mapping for Figma property "${p.name}" needs a note saying why.`);
+    // A slot's limits can't be read from the code manifest, so mapping.json records the limits code
+    // applies (or documents), as `limits: { min, max }`, and they must equal Figma's.
+    if (p.type === 'SLOT') {
+      const figmaLimits = limitsText({ min: p.min, max: p.max });
+      const codeLimits = limitsText(m?.limits);
+      if (figmaLimits !== codeLimits)
+        say(`slot "${p.name}" takes ${figmaLimits} items in Figma but ${codeLimits} in mapping.json (limits). Update the code's limits, then mapping.json.`);
+    }
     if (m && m.code === null) continue;
     const target = m ? m.code : p.name;
     const cp = codeProps.get(target);
@@ -104,6 +116,7 @@ for (const [name, map] of Object.entries(mapping.components)) {
   for (const [prop, m] of Object.entries(map.properties ?? {})) {
     if (m.code === null) allowed.push(`${name}: Figma "${prop}" has no code prop (${m.note})`);
     else if (m.code !== prop) allowed.push(`${name}: Figma "${prop}" is code "${m.code}"`);
+    if (m.limits) allowed.push(`${name}: slot "${prop}" takes ${limitsText(m.limits)} items`);
   }
   for (const prop of Object.keys(map.codeOnly ?? {})) allowed.push(`${name}: code "${prop}" has no Figma property`);
 }

@@ -5,7 +5,12 @@ export function fingerprint(snapshot) {
   const lines = [];
   for (const c of snapshot.components) {
     lines.push(`${c.name}|${c.description ?? ''}|${(c.variants ?? []).join(';')}`);
-    for (const p of c.properties) lines.push(`${c.name}.${p.name}|${p.type}|${JSON.stringify(p.default)}|${(p.options ?? []).join(';')}`);
+    for (const p of c.properties)
+      lines.push(
+        `${c.name}.${p.name}|${p.type}|${JSON.stringify(p.default)}|${(p.options ?? []).join(';')}` +
+          // A slot's limits (min..max items), so a changed limit changes the fingerprint.
+          (p.type === 'SLOT' ? `|${p.min ?? ''}..${p.max ?? ''}` : ''),
+      );
   }
   lines.sort();
   const s = lines.join('\n');

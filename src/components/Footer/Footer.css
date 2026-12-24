@@ -1,0 +1,42 @@
+/*
+ * Footer: Figma Keel, component "Footer" (Footer page, node 10467:1830).
+ * A Separator on top, then the copyright at the start and the links at the end.
+ * Figma's component is a fixed 480px wide; in code the footer fills its container.
+ */
+.keel-footer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Layout: padding spacing/4x, the copyright and links pushed to either end (Figma space between). It wraps
+   (Figma wrap): when both don't fit on one row, the links move to their own row under the copyright, with
+   spacing/4x between the rows. Figma's gap between them is ignored by space between (and unbound), so code
+   keeps at least spacing/4x between them. */
+.keel-footer__layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--keel-spacing-4x);
+  padding: var(--keel-spacing-4x);
+}
+
+/* Copyright: text style "Typography/Body/Medium", text/secondary. */
+.keel-footer__copyright {
+  margin: 0;
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+  color: var(--keel-color-text-secondary);
+}
+
+/* Links: the Link components, gap spacing/4x. Code only (Figma's Links frame doesn't wrap): when they don't
+   fit on their own row, like five links on a 320px screen, they wrap onto more rows, spacing/2x apart. */
+.keel-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--keel-spacing-2x) var(--keel-spacing-4x);
+}

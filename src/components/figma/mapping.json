@@ -84,6 +84,20 @@
         "customGap": "The spacing token when gap is custom. In Figma you set the custom variant's gap to a spacing variable instead (like Icon's customSize)."
       }
     },
+    "Footer": {
+      "properties": {
+        "Links": {
+          "code": "children",
+          "limits": {
+            "max": 5
+          },
+          "note": "Figma's slot holds up to 5 Link instances; in code they're the footer's children. Code shows the first five, and warns in development when there are more."
+        }
+      },
+      "codeOnly": {
+        "linksLabel": "The links' name for screen readers (their nav landmark), defaulting to “Footer”. Not visible, so not in Figma."
+      }
+    },
     "Icon": {
       "properties": {
         "name": {
@@ -273,7 +287,11 @@
       "properties": {
         "Tab Items": {
           "code": "items",
-          "note": "Figma's slot holds 2 to 5 private .Tab instances; in code each one is an item. .Tab's label is the item's label, and its selected is Tabs' value (the selected item's value). .Tab's State (hover, active, focused) is browser states."
+          "note": "Figma's slot holds 2 to 5 private .Tab instances; in code each one is an item. .Tab's label is the item's label, and its selected is Tabs' value (the selected item's value). .Tab's State (hover, active, focused) is browser states. Code documents the 2 to 5 limit on items but doesn't enforce it.",
+          "limits": {
+            "min": 2,
+            "max": 5
+          }
         }
       },
       "codeOnly": {

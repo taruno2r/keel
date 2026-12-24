@@ -60,12 +60,12 @@
   border-radius: var(--keel-border-radius-max);
 }
 
-/* Text Elements: fills the space between the icon and the close button, gap spacing/0. */
+/* Text Elements: fills the space between the icon and the close button, gap spacing/1x. */
 .keel-toast__text {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
-  gap: var(--keel-spacing-0);
+  gap: var(--keel-spacing-1x);
   min-width: 0;
   overflow-wrap: break-word;
 }
@@ -87,8 +87,8 @@
   color: var(--keel-color-text-primary);
 }
 
-/* Description: text style "Typography/Body/XSmall", up to two lines ending in "…" (Figma max lines 2).
-   Figma's layer shows a fixed 16px height only while hidden; shown, it hugs its text. */
+/* Description: text style "Typography/Body/Small", up to two lines ending in "…" (Figma max lines 2).
+   Figma's layer shows a fixed 18px height only while hidden; shown, it hugs its text. */
 .keel-toast__description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -96,8 +96,8 @@
   line-clamp: 2;
   font-family: var(--keel-font-family-body);
   font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-12);
-  line-height: var(--keel-typography-line-height-16);
+  font-size: var(--keel-typography-font-size-14);
+  line-height: var(--keel-typography-line-height-18);
   color: var(--keel-color-text-secondary);
 }
 

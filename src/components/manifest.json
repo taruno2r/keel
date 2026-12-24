@@ -49,7 +49,7 @@
         },
         {
           "name": "With description",
-          "description": "Figma description = true: detail under the title, in Typography/Body/XSmall.",
+          "description": "Figma description = true: detail under the title, in Typography/Body/Small.",
           "code": "const WithDescription = () => <Alert\n    title=\"We couldn’t save your changes\"\n    variant=\"danger\"\n    description=\"Check your connection, then try again.\" />;"
         },
         {

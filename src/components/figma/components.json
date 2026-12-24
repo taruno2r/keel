@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-24T13:42:48.901Z"
+    "exportedAt": "2026-12-24T14:13:15.158Z"
   },
   "components": [
     {
@@ -365,6 +365,24 @@
         "gap=default, error=false",
         "gap=default, error=true"
       ]
+    },
+    {
+      "name": "Footer",
+      "page": "Footer",
+      "nodeId": "10467:1830",
+      "key": "fbb6eb32fe58710a9384f15724951eaa493d1d11",
+      "properties": [
+        {
+          "name": "Links",
+          "type": "SLOT"
+        },
+        {
+          "name": "copyrightText",
+          "type": "TEXT",
+          "default": "©2026 Keel"
+        }
+      ],
+      "description": "Use the footer at the bottom of every page, for the copyright and up to five links to pages people look for at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. For the main way around the product, use the navigation instead."
     },
     {
       "name": "Icon",

@@ -473,6 +473,54 @@
       ]
     },
     {
+      "name": "Footer",
+      "import": "import { Footer } from 'keel';",
+      "description": "Use the footer at the bottom of every page, for the copyright and up to five links to pages people look\nfor at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. For the main way\naround the product, use the navigation instead.",
+      "props": [
+        {
+          "name": "copyrightText",
+          "type": "string",
+          "required": true,
+          "description": "Same as Figma `copyrightText`: the copyright line at the start, like “©2026 Keel”."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Figma `Links` (a slot for Link): the `Link` components at the end, in order. Up to five; any after the\nfifth aren’t shown, and a warning says so in development."
+        },
+        {
+          "name": "linksLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Footer'",
+          "description": "The links’ name for screen readers (they’re a navigation landmark). Defaults to “Footer”. Not visible, so\nnot in Figma."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma Footer with its defaults: the copyright and three Links in the Links slot.",
+          "code": "const Default = () => <Footer copyrightText=\"©2026 Keel\" linksLabel=\"Footer\">(<>\n      <Link href=\"#privacy\">Privacy</Link>\n      <Link href=\"#terms\">Terms</Link>\n      <Link href=\"#contact\">Contact</Link>\n    </>)</Footer>;"
+        },
+        {
+          "name": "Five links",
+          "description": "Figma Links slot with five Links, the most a footer shows.",
+          "code": "const FiveLinks = () => <Footer copyrightText=\"©2026 Keel\" linksLabel=\"Footer\">(<>\n      <Link href=\"#about\">About</Link>\n      <Link href=\"#privacy\">Privacy</Link>\n      <Link href=\"#terms\">Terms</Link>\n      <Link href=\"#help\">Help</Link>\n      <Link href=\"#contact\">Contact</Link>\n    </>)</Footer>;"
+        },
+        {
+          "name": "Copyright only",
+          "description": "Figma Links slot empty: the copyright only.",
+          "code": "const CopyrightOnly = () => <Footer copyrightText=\"©2026 Keel\" linksLabel=\"Footer\">{undefined}</Footer>;"
+        },
+        {
+          "name": "Narrow",
+          "description": "Code only: on a narrow screen (here a 320px phone viewport) the links move to their own row under the\ncopyright, and wrap.",
+          "code": "const Narrow = () => <Footer copyrightText=\"©2026 Keel\" linksLabel=\"Footer\">(<>\n      <Link href=\"#about\">About</Link>\n      <Link href=\"#privacy\">Privacy</Link>\n      <Link href=\"#terms\">Terms</Link>\n      <Link href=\"#help\">Help</Link>\n      <Link href=\"#contact\">Contact</Link>\n    </>)</Footer>;"
+        }
+      ]
+    },
+    {
       "name": "Icon",
       "import": "import { Icon } from 'keel';",
       "description": "Use an icon to support a label or action with a familiar symbol, like a chevron on a\ndropdown or a check in a confirmation. Choose the symbol with `name`, from Foundations /\nIcons in Storybook. The size is small (16px) by default; use xsmall (12px), medium (20px) or large\n(24px), or custom for any size from 12px up. When an icon is the only content of a control,\ngive the control an accessible name.",

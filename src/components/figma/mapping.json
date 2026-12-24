@@ -84,6 +84,17 @@
         "customGap": "The spacing token when gap is custom. In Figma you set the custom variant's gap to a spacing variable instead (like Icon's customSize)."
       }
     },
+    "Footer": {
+      "properties": {
+        "Links": {
+          "code": "children",
+          "note": "Figma's slot holds the Link instances; in code they're the footer's children. Code shows up to five."
+        }
+      },
+      "codeOnly": {
+        "linksLabel": "The links' name for screen readers (their nav landmark), defaulting to “Footer”. Not visible, so not in Figma."
+      }
+    },
     "Icon": {
       "properties": {
         "name": {

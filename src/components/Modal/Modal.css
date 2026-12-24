@@ -1,0 +1,98 @@
+/*
+ * Modal: Figma Keel, component "Modal" (Modal page, node 10902:1312), on component "Overlay" (node 10902:1334).
+ * A native <dialog> opened with showModal(); Figma's Overlay is its ::backdrop.
+ */
+.keel-modal {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-4x);
+  /* Figma's Modal is 400px wide (max width 400). Code only: on screens narrower than that it shrinks to leave
+     spacing/4x on each side. */
+  width: min(400px, 100% - 2 * var(--keel-spacing-4x));
+  /* The browser's own dialog max width would leave a different gap; the width above already fits. */
+  max-width: none;
+  /* Code only: a modal taller than the screen keeps the same gap above and below, and scrolls inside. */
+  max-height: calc(100% - 2 * var(--keel-spacing-4x));
+  overflow: auto;
+  margin: auto;
+  padding: var(--keel-spacing-4x);
+  border: none;
+  border-radius: var(--keel-border-radius-lg);
+  background: var(--keel-color-surface-card);
+  color: var(--keel-color-text-primary);
+}
+
+/* The browser keeps a closed dialog with display: none; the flex layout above mustn't show it. */
+.keel-modal:not([open]) {
+  display: none;
+}
+
+/* Overlay: fills the screen behind the modal in overlay/background (20% of slate/800, or indigo/800 in the
+   Indigo theme). Figma draws it as its own 360px component; here it's always the whole screen. */
+.keel-modal::backdrop {
+  background: var(--keel-color-overlay-background);
+}
+
+/* Code only: the page behind an open modal doesn't scroll. */
+:root:has(.keel-modal[open]) {
+  overflow: hidden;
+}
+
+/* Content + Close Button: the text, then the close button at the top, gap spacing/4x. */
+.keel-modal__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--keel-spacing-4x);
+}
+
+/* Text Elements: fills the space beside the close button, gap spacing/1x. */
+.keel-modal__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--keel-spacing-1x);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.keel-modal__title,
+.keel-modal__description {
+  margin: 0;
+}
+
+/* Title: text style "Typography/Title/H6", up to two lines ending in "…" (Figma truncation, max lines 2). */
+.keel-modal__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--keel-font-family-title);
+  font-weight: var(--keel-font-weight-inter-bold);
+  font-size: var(--keel-typography-font-size-20);
+  line-height: var(--keel-typography-line-height-24);
+  color: var(--keel-color-text-primary);
+}
+
+/* Description: text style "Typography/Body/Medium", any length (Figma has no truncation). */
+.keel-modal__description {
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+  color: var(--keel-color-text-secondary);
+}
+
+/* Close: a ghost IconButton at size custom (20px) with a small (16px) x icon, as in Figma. */
+.keel-modal__close {
+  flex: none;
+}
+
+/* Action: the buttons at the end, centred on each other, gap spacing/2x. Both small, secondary (ghost) first. */
+.keel-modal__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--keel-spacing-2x);
+}

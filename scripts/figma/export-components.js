@@ -45,7 +45,8 @@ for (const page of figma.root.children) {
     // Exposed nested instances: their properties show in the parent's panel in Figma, so they're the
     // parent's properties too (Checkbox exposes its .CheckboxInput, so selected, error and the rest are
     // set on Checkbox). Read from the default variant; `nested` names the instance they come from. A name
-    // the parent already uses is prefixed with the instance name, like "Label.required". Only the
+    // the parent already uses, or one that two exposed instances share, is prefixed with the instance name,
+    // like "Label.required". Only the
     // component's own instances count: not ones inside another instance or a slot (CheckboxGroup's slot
     // holds Checkboxes, whose exposed boxes belong to Checkbox).
     const first = node.type === 'COMPONENT_SET' ? node.defaultVariant || node.children[0] : node;
@@ -54,13 +55,24 @@ for (const page of figma.root.children) {
       for (let p = n.parent; p && p !== first; p = p.parent) if (p.type === 'INSTANCE' || p.type === 'SLOT') return false;
       return true;
     };
-    for (const inst of first.findAll((n) => n.type === 'INSTANCE' && n.isExposedInstance && direct(n))) {
+    const exposed = first.findAll((n) => n.type === 'INSTANCE' && n.isExposedInstance && direct(n));
+    // Several exposed instances with the same properties (Modal's Primary Action and Secondary Action
+    // Buttons) would export the same names twice, so then every nested name gets its instance's name, like
+    // "Primary Action.label".
+    const seen = new Set();
+    let clash = false;
+    for (const inst of exposed)
+      for (const key of Object.keys(inst.componentProperties)) {
+        if (seen.has(clean(key))) clash = true;
+        seen.add(clean(key));
+      }
+    for (const inst of exposed) {
       const main = await inst.getMainComponentAsync();
       const owner = main && main.parent && main.parent.type === 'COMPONENT_SET' ? main.parent : main;
       const defs = owner ? owner.componentPropertyDefinitions : {};
       for (const [key, value] of Object.entries(inst.componentProperties)) {
         const name = clean(key);
-        const prop = { name: own.has(name) ? `${inst.name}.${name}` : name, type: value.type, nested: inst.name };
+        const prop = { name: clash || own.has(name) ? `${inst.name}.${name}` : name, type: value.type, nested: inst.name };
         if (value.type === 'VARIANT') prop.options = defs[key] ? defs[key].variantOptions : [];
         if (value.type === 'INSTANCE_SWAP') {
           const swapped = await figma.getNodeByIdAsync(value.value);

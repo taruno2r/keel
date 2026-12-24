@@ -12,12 +12,16 @@ export function resolve(token: Token, mode: string): string {
   const entry = token.values[mode] ?? Object.values(token.values)[0]
   if ('value' in entry) return entry.value
   const target = byVar.get(entry.alias)
-  return target ? resolve(target, mode) : entry.alias
+  const value = target ? resolve(target, mode) : entry.alias
+  // A colour alias with its own opacity (the overlay): add it as hex alpha, like Figma shows it.
+  if (entry.opacity == null || !/^#[0-9a-f]{6}$/i.test(value)) return value
+  return value + Math.round((entry.opacity / 100) * 255).toString(16).padStart(2, '0')
 }
 
 export function aliasOf(token: Token, mode: string): string | undefined {
   const entry = token.values[mode] ?? Object.values(token.values)[0]
-  return 'alias' in entry ? entry.figmaAlias : undefined
+  if (!('alias' in entry)) return undefined
+  return entry.opacity != null ? `${entry.figmaAlias} at ${entry.opacity}%` : entry.figmaAlias
 }
 
 export const td: CSSProperties = {

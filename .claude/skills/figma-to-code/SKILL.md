@@ -248,3 +248,8 @@ Wait for the user. When they ask to ship:
   live on its exposed `.CheckboxInput`, so the export first missed them and the mapping marked them code-only.
   The export now includes an exposed nested instance's properties (marked `nested`), so they're checked like
   the component's own.
+- **Variable opacity (Modal, 2026-12):** `overlay/background` is an alias with its own opacity (20% of slate/800).
+  Figma stores that as `{ color: <alias>, opacity }`, which the token export used to drop, so the overlay would
+  have been solid. The export now keeps it and CSS uses `color-mix(…)`. Check a new colour variable's value shape.
+- **Modals in docs (Modal, 2026-12):** an open modal covers the whole docs page, so its stories render in their
+  own frames (`docs.story.inline: false`).

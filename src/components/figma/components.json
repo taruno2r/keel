@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-22T08:34:06.763Z"
+    "exportedAt": "2026-12-24T13:42:48.901Z"
   },
   "components": [
     {
@@ -563,6 +563,205 @@
         "State=focused",
         "State=hover"
       ]
+    },
+    {
+      "name": "Modal",
+      "page": "Modal",
+      "nodeId": "10902:1312",
+      "key": "c2f92fa4e3b0123a64b1962b8f798f18aed92a4b",
+      "properties": [
+        {
+          "name": "Primary Action.State",
+          "type": "VARIANT",
+          "nested": "Primary Action",
+          "options": [
+            "default",
+            "hover",
+            "active",
+            "focused"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "Primary Action.disabled",
+          "type": "VARIANT",
+          "nested": "Primary Action",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "Primary Action.iconLeft",
+          "type": "BOOLEAN",
+          "nested": "Primary Action",
+          "default": false
+        },
+        {
+          "name": "Primary Action.iconLeftName",
+          "type": "INSTANCE_SWAP",
+          "nested": "Primary Action",
+          "default": "Icon/search"
+        },
+        {
+          "name": "Primary Action.iconRight",
+          "type": "BOOLEAN",
+          "nested": "Primary Action",
+          "default": false
+        },
+        {
+          "name": "Primary Action.iconRightName",
+          "type": "INSTANCE_SWAP",
+          "nested": "Primary Action",
+          "default": "Icon/chevron-down"
+        },
+        {
+          "name": "Primary Action.label",
+          "type": "TEXT",
+          "nested": "Primary Action",
+          "default": "Label"
+        },
+        {
+          "name": "Primary Action.loading",
+          "type": "VARIANT",
+          "nested": "Primary Action",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "Primary Action.size",
+          "type": "VARIANT",
+          "nested": "Primary Action",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "Primary Action.variant",
+          "type": "VARIANT",
+          "nested": "Primary Action",
+          "options": [
+            "primary",
+            "secondary",
+            "ghost",
+            "danger"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "Secondary Action.State",
+          "type": "VARIANT",
+          "nested": "Secondary Action",
+          "options": [
+            "default",
+            "hover",
+            "active",
+            "focused"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "Secondary Action.disabled",
+          "type": "VARIANT",
+          "nested": "Secondary Action",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "Secondary Action.iconLeft",
+          "type": "BOOLEAN",
+          "nested": "Secondary Action",
+          "default": false
+        },
+        {
+          "name": "Secondary Action.iconLeftName",
+          "type": "INSTANCE_SWAP",
+          "nested": "Secondary Action",
+          "default": "Icon/search"
+        },
+        {
+          "name": "Secondary Action.iconRight",
+          "type": "BOOLEAN",
+          "nested": "Secondary Action",
+          "default": false
+        },
+        {
+          "name": "Secondary Action.iconRightName",
+          "type": "INSTANCE_SWAP",
+          "nested": "Secondary Action",
+          "default": "Icon/chevron-down"
+        },
+        {
+          "name": "Secondary Action.label",
+          "type": "TEXT",
+          "nested": "Secondary Action",
+          "default": "Label"
+        },
+        {
+          "name": "Secondary Action.loading",
+          "type": "VARIANT",
+          "nested": "Secondary Action",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "Secondary Action.size",
+          "type": "VARIANT",
+          "nested": "Secondary Action",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "Secondary Action.variant",
+          "type": "VARIANT",
+          "nested": "Secondary Action",
+          "options": [
+            "primary",
+            "secondary",
+            "ghost",
+            "danger"
+          ],
+          "default": "ghost"
+        },
+        {
+          "name": "ShowCloseButton",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "default": "Modal description"
+        },
+        {
+          "name": "showSecondaryAction",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default": "Modal title"
+        }
+      ],
+      "description": "Use a modal to ask people to confirm or decide something before they carry on, like discarding unsaved changes or deleting a project. A modal blocks the page until people choose, so keep it for decisions that can’t wait; for a message that needs no answer, use an alert or a toast instead. Write the title as a short question or statement, label the primary action with what will happen (“Delete project”) and the secondary action with how to back out (“Cancel”). Hide the close button only when people must choose one of the actions."
     },
     {
       "name": "RadioButton",

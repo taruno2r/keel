@@ -135,6 +135,105 @@
         "href": "Where the link goes. Not a design property; always required, because something without a destination is a button."
       }
     },
+    "Modal": {
+      "properties": {
+        "Primary Action.State": {
+          "code": null,
+          "note": "Exposed nested Button property. Hover, active and focus are browser states on the Buttons."
+        },
+        "Primary Action.disabled": {
+          "code": null,
+          "note": "Exposed nested Button property. Figma draws the actions enabled; a modal's actions are always available, so code has no disabled action."
+        },
+        "Primary Action.iconLeft": {
+          "code": null,
+          "note": "Exposed nested Button property. Figma draws the actions without icons, so code has none."
+        },
+        "Primary Action.iconLeftName": {
+          "code": null,
+          "note": "Exposed nested Button property. Figma draws the actions without icons, so code has none."
+        },
+        "Primary Action.iconRight": {
+          "code": null,
+          "note": "Exposed nested Button property. Figma draws the actions without icons, so code has none."
+        },
+        "Primary Action.iconRightName": {
+          "code": null,
+          "note": "Exposed nested Button property. Figma draws the actions without icons, so code has none."
+        },
+        "Primary Action.label": {
+          "code": "primaryAction",
+          "note": "The label on the exposed Primary Action Button is the primary action's label."
+        },
+        "Primary Action.loading": {
+          "code": null,
+          "note": "Exposed nested Button property. Figma draws the actions without loading, so code has none."
+        },
+        "Primary Action.size": {
+          "code": null,
+          "note": "Exposed nested Button property. Code fixes both actions at Button size small, as Figma draws them."
+        },
+        "Primary Action.variant": {
+          "code": null,
+          "note": "Exposed nested Button property. Code fixes the Primary Action as a primary Button and the Secondary Action as a ghost Button, as Figma draws them."
+        },
+        "Secondary Action.State": {
+          "code": null,
+          "note": "Exposed nested Button property. Hover, active and focus are browser states on the Buttons."
+        },
+        "Secondary Action.disabled": {
+          "code": null,
+          "note": "Exposed nested Button property. Figma draws the actions enabled; a modal's actions are always available, so code has no disabled action."
+        },
+        "Secondary Action.iconLeft": {
+          "code": null,
+          "note": "Exposed nested Button property. Figma draws the actions without icons, so code has none."
+        },
+        "Secondary Action.iconLeftName": {
+          "code": null,
+          "note": "Exposed nested Button property. Figma draws the actions without icons, so code has none."
+        },
+        "Secondary Action.iconRight": {
+          "code": null,
+          "note": "Exposed nested Button property. Figma draws the actions without icons, so code has none."
+        },
+        "Secondary Action.iconRightName": {
+          "code": null,
+          "note": "Exposed nested Button property. Figma draws the actions without icons, so code has none."
+        },
+        "Secondary Action.label": {
+          "code": "secondaryAction",
+          "note": "The label on the exposed Secondary Action Button is the secondary action's label."
+        },
+        "Secondary Action.loading": {
+          "code": null,
+          "note": "Exposed nested Button property. Figma draws the actions without loading, so code has none."
+        },
+        "Secondary Action.size": {
+          "code": null,
+          "note": "Exposed nested Button property. Code fixes both actions at Button size small, as Figma draws them."
+        },
+        "Secondary Action.variant": {
+          "code": null,
+          "note": "Exposed nested Button property. Code fixes the Primary Action as a primary Button and the Secondary Action as a ghost Button, as Figma draws them."
+        },
+        "ShowCloseButton": {
+          "code": "showCloseButton",
+          "note": "Same property; code props start lowercase."
+        },
+        "showSecondaryAction": {
+          "code": "secondaryAction",
+          "note": "Figma's boolean shows the secondary button; in code, passing a secondaryAction label shows it."
+        }
+      },
+      "codeOnly": {
+        "open": "Whether the modal is showing; Figma draws it open. It sits on Figma's Overlay component, which code draws as the dialog's backdrop (Overlay isn't its own coded component).",
+        "onPrimaryAction": "Called when the primary button is pressed. Behaviour, not a design property.",
+        "onSecondaryAction": "Called when the secondary button is pressed. Behaviour, not a design property.",
+        "onClose": "Called when the close button or Escape is pressed (Escape only while the close button is shown). Clicking the overlay never closes the modal. Behaviour, not a design property.",
+        "closeLabel": "The close button's name for screen readers (defaults to “Close”). Not visible, so not in Figma."
+      }
+    },
     "RadioButton": {
       "properties": {
         "State": {

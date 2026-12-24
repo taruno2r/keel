@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-09T09:10:37.568Z"
+    "exportedAt": "2026-12-24T13:31:00.252Z"
   },
   "collections": [
     {
@@ -1809,6 +1809,20 @@
             },
             "Indigo": {
               "alias": "keel-color/slate/500"
+            }
+          }
+        },
+        {
+          "name": "keel-color/overlay/background",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "keel-color/slate/800",
+              "opacity": 20
+            },
+            "Indigo": {
+              "alias": "keel-color/indigo/800",
+              "opacity": 20
             }
           }
         }

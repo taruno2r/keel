@@ -487,7 +487,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": false,
-          "description": "Figma `Links` (a slot for Link): the `Link` components at the end, in order. Up to five; any after the\nfifth aren’t shown, and a warning says so in development."
+          "description": "Figma `Links` (a slot for Link): the `Link` components at the end, in order. Up to five, like Figma’s\nslot; any after the fifth aren’t shown, and a warning says so in development. Leave it out for the\ncopyright only."
         },
         {
           "name": "linksLabel",

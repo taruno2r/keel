@@ -36,6 +36,11 @@ for (const page of figma.root.children) {
     for (const [key, def] of Object.entries(node.componentPropertyDefinitions)) {
       const prop = { name: clean(key), type: def.type };
       if (def.type === 'VARIANT') prop.options = def.variantOptions;
+      // A slot's limits: how many items it takes (Footer's Links: 1 to 5). Left out when it has none.
+      if (def.type === 'SLOT' && def.slotSettings) {
+        if (def.slotSettings.minChildren != null) prop.min = def.slotSettings.minChildren;
+        if (def.slotSettings.maxChildren != null) prop.max = def.slotSettings.maxChildren;
+      }
       if (def.type === 'INSTANCE_SWAP') {
         const main = await figma.getNodeByIdAsync(def.defaultValue);
         prop.default = main ? main.name : def.defaultValue;
@@ -97,7 +102,8 @@ const snapshot = { source: { fileKey: figma.fileKey, exportedAt: new Date().toIS
 const lines = [];
 for (const c of components) {
   lines.push(`${c.name}|${c.description ?? ''}|${(c.variants ?? []).join(';')}`);
-  for (const p of c.properties) lines.push(`${c.name}.${p.name}|${p.type}|${JSON.stringify(p.default)}|${(p.options ?? []).join(';')}`);
+  for (const p of c.properties)
+    lines.push(`${c.name}.${p.name}|${p.type}|${JSON.stringify(p.default)}|${(p.options ?? []).join(';')}` + (p.type === 'SLOT' ? `|${p.min ?? ''}..${p.max ?? ''}` : ''));
 }
 lines.sort();
 const s = lines.join('\n');

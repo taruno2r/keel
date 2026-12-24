@@ -2,7 +2,7 @@ import { Children, Fragment, isValidElement, type HTMLAttributes, type ReactElem
 import { Separator } from '../Separator'
 import './Footer.css'
 
-/** The most links a footer shows. */
+/** The most links a footer shows: Figma's Links slot holds up to five. */
 const MAX_LINKS = 5
 
 /** The links as a flat list, looking inside fragments, so `<>…</>` around the Links counts each one. */
@@ -19,8 +19,9 @@ export interface FooterProps extends HTMLAttributes<HTMLElement> {
   /** Same as Figma `copyrightText`: the copyright line at the start, like “©2026 Keel”. */
   copyrightText: string
   /**
-   * Figma `Links` (a slot for Link): the `Link` components at the end, in order. Up to five; any after the
-   * fifth aren’t shown, and a warning says so in development.
+   * Figma `Links` (a slot for Link): the `Link` components at the end, in order. Up to five, like Figma’s
+   * slot; any after the fifth aren’t shown, and a warning says so in development. Leave it out for the
+   * copyright only.
    */
   children?: ReactNode
   /**

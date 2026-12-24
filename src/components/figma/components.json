@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-24T14:13:15.158Z"
+    "exportedAt": "2026-12-24T14:24:47.819Z"
   },
   "components": [
     {
@@ -374,7 +374,8 @@
       "properties": [
         {
           "name": "Links",
-          "type": "SLOT"
+          "type": "SLOT",
+          "max": 5
         },
         {
           "name": "copyrightText",
@@ -898,7 +899,9 @@
       "properties": [
         {
           "name": "Tab Items",
-          "type": "SLOT"
+          "type": "SLOT",
+          "min": 2,
+          "max": 5
         }
       ],
       "description": "Use tabs to move between panels of related content in the same place, like a project’s overview, files and settings, so only one panel shows at a time. Use 2 to 5 tabs with short labels. Don’t use tabs to move through steps in order or to go to another page. Show the selected tab’s panel right below the tabs."

@@ -61,6 +61,11 @@ and `npm run components:check` compares it with the code manifest
 9. **Report.** What changed in Figma, every difference from the code and what was done about it, the
    property mismatches flagged in step 6, and anything left for the user to decide.
 
+A slot's limits (how many items it takes, Figma's min and max) are exported as `min` and `max` and are part of
+the fingerprint. The code manifest can't show them, so `mapping.json` records the limits code applies (or
+documents) as `limits: { min, max }` on the slot's entry, and `components:check` fails when they differ from
+Figma's. When Figma changes a slot's limits, update the code's limits first, then `limits`.
+
 Properties of an exposed nested instance (like Checkbox's `.CheckboxInput`) are exported as the parent's,
 marked `nested`, because designers set them on the parent.
 

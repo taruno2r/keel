@@ -718,6 +718,102 @@
       ]
     },
     {
+      "name": "Modal",
+      "import": "import { Modal } from 'keel';",
+      "description": "Use a modal to ask people to confirm or decide something before they carry on, like discarding unsaved\nchanges or deleting a project. A modal blocks the page until people choose, so keep it for decisions that\ncan’t wait; for a message that needs no answer, use an alert or a toast instead. Write the `title` as a\nshort question or statement, label the `primaryAction` with what will happen (“Delete project”) and the\n`secondaryAction` with how to back out (“Cancel”). Hide the close button only when people must choose one\nof the actions.",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "description": "Code only: whether the modal is showing. Figma draws it open. Control it from your state."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Same as Figma `title`: what the modal is about. Up to two lines; longer text ends in “…”."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "description": "Same as Figma `description`: what happens next, or what people need to decide."
+        },
+        {
+          "name": "primaryAction",
+          "type": "string",
+          "required": true,
+          "description": "Figma `Primary Action.label` (the label on the exposed Primary Action Button): the primary button's label,\nthe main action (“Delete project”). The button is always primary and small, as in Figma."
+        },
+        {
+          "name": "onPrimaryAction",
+          "type": "() => void",
+          "required": true,
+          "description": "Code only: called when the primary button is pressed."
+        },
+        {
+          "name": "secondaryAction",
+          "type": "string",
+          "required": false,
+          "description": "Figma `showSecondaryAction` (show or hide) and `Secondary Action.label` (the label on the exposed Secondary\nAction Button) in one prop: a small ghost button before the primary one, usually the way to back out\n(“Cancel”). Leave it out for no secondary button."
+        },
+        {
+          "name": "onSecondaryAction",
+          "type": "() => void",
+          "required": false,
+          "description": "Code only: called when the secondary button is pressed."
+        },
+        {
+          "name": "showCloseButton",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Figma `ShowCloseButton`: the close button in the top corner. When it's shown, Escape does the\nsame as pressing it; when it's hidden, people must choose one of the actions, and Escape does nothing."
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": false,
+          "description": "Code only: called when the close button or Escape is pressed. Set `open` to `false` in it."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Close'",
+          "description": "The close button's name for screen readers. Defaults to “Close”. Not visible, so not in Figma."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma Modal with its defaults: title, description, close button and both actions. Clicking the overlay\ndoesn't close it; the buttons, the close button and Escape do.",
+          "code": "function Default(args: ModalProps) {\n    const [, updateArgs] = useArgs<ModalProps>()\n    const close = () => updateArgs({ open: false })\n\n    return (\n        <>\n            <Button variant=\"secondary\" onClick={() => updateArgs({ open: true })}>Open modal\n                      </Button>\n            <Modal\n                open\n                title=\"Discard changes?\"\n                description=\"Your edits to this project haven’t been saved and will be lost.\"\n                primaryAction=\"Discard\"\n                secondaryAction=\"Cancel\"\n                showCloseButton\n                closeLabel=\"Close\"\n                onPrimaryAction={() => {\n                  args.onPrimaryAction()\n                  close()\n                }}\n                onSecondaryAction={() => {\n                  args.onSecondaryAction?.()\n                  close()\n                }}\n                onClose={() => {\n                  args.onClose?.()\n                  close()\n                }} />\n        </>\n    );\n}"
+        },
+        {
+          "name": "Without Close Button",
+          "description": "Figma showCloseButton = false: people must choose one of the actions. Escape and clicking the overlay do\nnothing.",
+          "code": "function WithoutCloseButton(args: ModalProps) {\n    const [, updateArgs] = useArgs<ModalProps>()\n    const close = () => updateArgs({ open: false })\n\n    return (\n        <>\n            <Button variant=\"secondary\" onClick={() => updateArgs({ open: true })}>Open modal\n                      </Button>\n            <Modal\n                open\n                title=\"Accept the updated terms?\"\n                description=\"You need to accept the new terms of service to keep using your account.\"\n                primaryAction=\"Accept\"\n                secondaryAction=\"Sign out\"\n                showCloseButton={false}\n                closeLabel=\"Close\"\n                onPrimaryAction={() => {\n                  args.onPrimaryAction()\n                  close()\n                }}\n                onSecondaryAction={() => {\n                  args.onSecondaryAction?.()\n                  close()\n                }}\n                onClose={() => {\n                  args.onClose?.()\n                  close()\n                }} />\n        </>\n    );\n}"
+        },
+        {
+          "name": "Without Secondary Action",
+          "description": "Figma showSecondaryAction = false: one action only.",
+          "code": "function WithoutSecondaryAction(args: ModalProps) {\n    const [, updateArgs] = useArgs<ModalProps>()\n    const close = () => updateArgs({ open: false })\n\n    return (\n        <>\n            <Button variant=\"secondary\" onClick={() => updateArgs({ open: true })}>Open modal\n                      </Button>\n            <Modal\n                open\n                title=\"Project shared\"\n                description=\"Taylor Owens can now view and edit this project.\"\n                primaryAction=\"Done\"\n                secondaryAction={undefined}\n                showCloseButton\n                closeLabel=\"Close\"\n                onPrimaryAction={() => {\n                  args.onPrimaryAction()\n                  close()\n                }}\n                onSecondaryAction={() => {\n                  args.onSecondaryAction?.()\n                  close()\n                }}\n                onClose={() => {\n                  args.onClose?.()\n                  close()\n                }} />\n        </>\n    );\n}"
+        },
+        {
+          "name": "Long Text",
+          "description": "Code only: a title longer than two lines ends in “…”; the description wraps.",
+          "code": "function LongText(args: ModalProps) {\n    const [, updateArgs] = useArgs<ModalProps>()\n    const close = () => updateArgs({ open: false })\n\n    return (\n        <>\n            <Button variant=\"secondary\" onClick={() => updateArgs({ open: true })}>Open modal\n                      </Button>\n            <Modal\n                open\n                title=\"Delete the project “Quarterly planning for the north region” and everything in it, for everyone?\"\n                description={'All files, comments and history in this project will be deleted for everyone who has access to it. ' +\n                'People you shared it with will lose access straight away, and this can’t be undone.'}\n                primaryAction=\"Delete project\"\n                secondaryAction=\"Cancel\"\n                showCloseButton\n                closeLabel=\"Close\"\n                onPrimaryAction={() => {\n                  args.onPrimaryAction()\n                  close()\n                }}\n                onSecondaryAction={() => {\n                  args.onSecondaryAction?.()\n                  close()\n                }}\n                onClose={() => {\n                  args.onClose?.()\n                  close()\n                }} />\n        </>\n    );\n}"
+        },
+        {
+          "name": "Narrow Screen",
+          "description": "Code only: on a screen narrower than 400px the modal leaves 16px on each side.",
+          "code": "function NarrowScreen(args: ModalProps) {\n    const [, updateArgs] = useArgs<ModalProps>()\n    const close = () => updateArgs({ open: false })\n\n    return (\n        <>\n            <Button variant=\"secondary\" onClick={() => updateArgs({ open: true })}>Open modal\n                      </Button>\n            <Modal\n                open\n                title=\"Discard changes?\"\n                description=\"Your edits to this project haven’t been saved and will be lost.\"\n                primaryAction=\"Discard\"\n                secondaryAction=\"Cancel\"\n                showCloseButton\n                closeLabel=\"Close\"\n                onPrimaryAction={() => {\n                  args.onPrimaryAction()\n                  close()\n                }}\n                onSecondaryAction={() => {\n                  args.onSecondaryAction?.()\n                  close()\n                }}\n                onClose={() => {\n                  args.onClose?.()\n                  close()\n                }} />\n        </>\n    );\n}"
+        }
+      ]
+    },
+    {
       "name": "RadioButton",
       "import": "import { RadioButton } from 'keel';",
       "description": "Use radio buttons to let people choose exactly one option from a short list, like a delivery speed.\nPut them in a `RadioButtonGroup`, so only one can be selected at a time. When people can choose any\nnumber of options, use checkboxes instead. Write the `label` as the option itself, like “Standard\ndelivery”. When a required question is left unanswered, set `error` on the group, and clear it once\nan option is picked.",

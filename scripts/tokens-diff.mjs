@@ -15,7 +15,7 @@ const flatten = (snap) => {
   const m = new Map();
   for (const c of snap.collections)
     for (const v of c.variables)
-      m.set(`${c.name} / ${v.name}`, `${v.type} ` + c.modes.map((mode) => { const e = v.values[mode]; return `${mode}=${e.alias ? '→' + e.alias : e.value}`; }).join(', '));
+      m.set(`${c.name} / ${v.name}`, `${v.type} ` + c.modes.map((mode) => { const e = v.values[mode]; return `${mode}=${e.alias ? '→' + e.alias + (e.opacity != null ? ` at ${e.opacity}%` : '') : e.value}`; }).join(', '));
   return m;
 };
 

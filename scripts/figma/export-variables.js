@@ -13,6 +13,12 @@ const hex = (c) => {
 };
 const problems = [];
 const conv = async (val, where) => {
+  // A colour alias with its own opacity (percent) comes as { color: <alias>, opacity }, like the overlay at
+  // 20% of slate/800. Keep the opacity next to the alias.
+  if (val && val.color && val.color.type === 'VARIABLE_ALIAS' && typeof val.opacity === 'number') {
+    const e = await conv(val.color, where);
+    return val.opacity === 100 || !e.alias ? e : { ...e, opacity: val.opacity };
+  }
   if (val && val.type === 'VARIABLE_ALIAS') {
     if (nameById[val.id]) return { alias: nameById[val.id] };
     const ext = await figma.variables.getVariableByIdAsync(val.id);
@@ -42,7 +48,7 @@ for (const c of collections) {
 const lines = [];
 for (const c of snapshot.collections)
   for (const v of c.variables)
-    lines.push(`${c.name}|${v.name}|${v.type}|` + c.modes.map((m) => { const e = v.values[m]; return m + '=' + (e.alias ? '@' + e.alias : e.value); }).join(';'));
+    lines.push(`${c.name}|${v.name}|${v.type}|` + c.modes.map((m) => { const e = v.values[m]; return m + '=' + (e.alias ? '@' + e.alias + (e.opacity != null ? '~' + e.opacity : '') : e.value); }).join(';'));
 lines.sort();
 const s = lines.join('\n');
 let h = 2166136261;

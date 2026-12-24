@@ -7,7 +7,7 @@ export function fingerprint(snapshot) {
     for (const v of c.variables)
       lines.push(
         `${c.name}|${v.name}|${v.type}|` +
-          c.modes.map((m) => { const e = v.values[m]; return m + '=' + (e.alias ? '@' + e.alias : e.value); }).join(';'),
+          c.modes.map((m) => { const e = v.values[m]; return m + '=' + (e.alias ? '@' + e.alias + (e.opacity != null ? '~' + e.opacity : '') : e.value); }).join(';'),
       );
   lines.sort();
   const s = lines.join('\n');

@@ -81,7 +81,7 @@ export const Danger: Story = {
   },
 }
 
-/** Figma description = true: detail under the title, in Typography/Body/XSmall. */
+/** Figma description = true: detail under the title, in Typography/Body/Small. */
 export const WithDescription: Story = {
   name: 'With description',
   args: {
@@ -122,6 +122,7 @@ export const LongText: Story = {
     const title = canvasElement.querySelector('.keel-alert__title')!
     const description = canvasElement.querySelector('.keel-alert__description')!
     await expect(title.scrollWidth).toBeGreaterThan(title.clientWidth)
-    await expect(description.getBoundingClientRect().height).toBe(32)
+    // Two lines of Typography/Body/Small (18px line height).
+    await expect(description.getBoundingClientRect().height).toBe(36)
   },
 }

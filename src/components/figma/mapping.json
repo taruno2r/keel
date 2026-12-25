@@ -62,6 +62,64 @@
         "width": "The button's width in px or %. In Figma you resize the instance instead; without it the button fits its label, as in Figma."
       }
     },
+    "Card": {
+      "properties": {
+        "description": {
+          "code": "description",
+          "note": "The description text. Passing it shows it (Figma showDescription)."
+        },
+        "showDescription": {
+          "code": "description",
+          "note": "Figma shows or hides the description; in code, passing description text shows it."
+        },
+        "showImage": {
+          "code": "image",
+          "note": "Figma shows or hides the Image layer (its fill is the picture); in code, passing the image URL shows it."
+        },
+        "showBadge": {
+          "code": "badge",
+          "note": "Figma shows or hides the Badge; in code, passing badge text shows it."
+        },
+        "label": {
+          "code": "badge",
+          "note": "Exposed nested Badge label: the badge text."
+        },
+        "variant": {
+          "code": "badgeVariant",
+          "note": "Exposed nested Badge variant, named badgeVariant so it doesn’t read as the card’s own variant."
+        },
+        "showActions": {
+          "code": "actions",
+          "note": "Figma shows or hides the Actions slot; in code, passing actions shows them. Not shown on a clickable card (set annotation)."
+        },
+        "Actions": {
+          "code": "actions",
+          "note": "Figma’s slot holds Button, IconButton or Link instances; in code they’re the actions prop."
+        },
+        "customContent": {
+          "code": "children",
+          "note": "Figma shows or hides the Children slot; in code, passing children shows them."
+        },
+        "Children": {
+          "code": "children",
+          "note": "Figma’s slot holds any custom content; in code it’s the card’s children."
+        },
+        "State": {
+          "code": null,
+          "note": "Hover, active and focused are browser states (:hover, :active, :focus-visible), only on a clickable card (with href or onClick), as the set annotation says. Active is the hover fill plus the interactive/active/scale-3 press."
+        }
+      },
+      "codeOnly": {
+        "imageAlt": "The image’s text for screen readers; empty by default (decorative). Not visible, so not in Figma.",
+        "href": "Makes the whole card a link (an <a>) with Figma’s hover, active and focused states, as the set annotation says. Behaviour, not a design property.",
+        "target": "With href: where the link opens. Browser behaviour only.",
+        "rel": "With href: the link’s relationship, like noopener. Browser behaviour only.",
+        "onClick": "Makes the whole card a button with Figma’s hover, active and focused states, as the set annotation says. Behaviour, not a design property.",
+        "padding": "The spacing token for the padding on all sides (default 4x). In Figma the designer sets the padding to a spacing variable instead, as the annotation says.",
+        "radius": "The radius token for the corners, border and focus ring (default xlg). In Figma the designer sets the radius to a radius variable instead, as the annotation says.",
+        "headingLevel": "The title’s heading level for screen readers (default 3; plain text in a button card). Not visible, so not in Figma."
+      }
+    },
     "Checkbox": {
       "properties": {
         "State": {

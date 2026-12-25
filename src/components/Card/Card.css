@@ -1,0 +1,164 @@
+/*
+ * Card: Figma Keel, component set "Card" (Card page, node 10905:1771).
+ * Uses accent / spacing / radius / typography tokens only, so it follows data-theme.
+ */
+.keel-card {
+  /* Padding and radius come from the `padding` and `radius` props (Figma annotations: any spacing or radius
+     variable, the same on all sides), defaulting to spacing/4x and border/radius/xlg as Figma draws them. */
+  --keel-card-padding: var(--keel-spacing-4x);
+  --keel-card-radius: var(--keel-border-radius-xlg);
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  /* A fixed Figma width (320 / 640) becomes the container's width. */
+  width: 100%;
+  margin: 0;
+  padding: var(--keel-card-padding);
+  /* Figma gap spacing/4x between the image and the content. It stays fixed when padding changes (decided). */
+  gap: var(--keel-spacing-4x);
+  border: none;
+  border-radius: var(--keel-card-radius);
+  /* Code only: clips the image to the corners when padding is small. */
+  overflow: hidden;
+  background: var(--keel-color-surface-page);
+  color: var(--keel-color-text-primary);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+
+.keel-card--vertical {
+  flex-direction: column;
+}
+.keel-card--horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+/* showBorder: Figma's "Border" layer is an INSIDE stroke of border/width/sm in border/subtle at the card's
+   radius, so it's an inset shadow (doesn't change the size) that follows `radius` by itself. */
+.keel-card--border {
+  box-shadow: inset 0 0 0 var(--keel-border-width-sm) var(--keel-color-border-subtle);
+}
+
+/* Image: Figma draws it 2:1 in both orientations (288×144, 296×148) with square corners, cropped to fill
+   (image fill FILL). Horizontal: the image and the content each take half the width (both FILL). */
+.keel-card__image {
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  /* Code only: the empty image area while the photo loads or when it fails (decided: keep the area). Figma
+     has no token for it; surface/card is the neutral fill Keel uses behind content (the default Badge). */
+  background: var(--keel-color-surface-card);
+}
+.keel-card--horizontal .keel-card__image,
+.keel-card--horizontal .keel-card__content {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.keel-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Content: Figma gap spacing/3x between the badge, text, custom content and actions. */
+.keel-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--keel-spacing-3x);
+  min-width: 0;
+}
+/* Text Elements: gap spacing/1x between title and description. */
+.keel-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-1x);
+  align-self: stretch;
+}
+
+/* Title: text style "Typography/Title/H6", up to two lines ending in "…" (Figma truncation, max lines 2). */
+.keel-card__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--keel-font-family-title);
+  font-weight: var(--keel-font-weight-inter-bold);
+  font-size: var(--keel-typography-font-size-20);
+  line-height: var(--keel-typography-line-height-24);
+  color: var(--keel-color-text-primary);
+}
+
+/* Description: text style "Typography/Body/Medium", any length (Figma has no truncation). */
+.keel-card__description {
+  display: block;
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+  color: var(--keel-color-text-secondary);
+}
+
+/* Children slot: fills the width. Figma reads it as a fixed width while it's hidden (customContent = false)
+   and makes it Fill once shown. Gap spacing/1x. */
+.keel-card__custom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-1x);
+  align-self: stretch;
+}
+
+/* Actions slot: fills the width (Figma Fill), the actions side by side from the start, gap spacing/2x. A Button
+   with width="100%" stretches across the card. */
+.keel-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--keel-spacing-2x);
+}
+
+/* State (hover, active, focused) applies only to a clickable card, with href or onClick (set annotation). */
+.keel-card--interactive {
+  cursor: pointer;
+  /* Hover and press animate over motion/duration-1. No easing token yet, so the CSS default (ease). */
+  transition:
+    background-color var(--keel-motion-duration-1),
+    transform var(--keel-motion-duration-1);
+}
+
+/* State = hover / active: Figma's fill surface/page-hover (active uses the hover fill too). */
+.keel-card--interactive:hover,
+.keel-card--interactive:active {
+  background: var(--keel-color-surface-page-hover);
+}
+
+/* State = active: pressing scales the card to interactive/active/scale-3 (Figma annotation). Code only (Figma
+   can't bind a variable to scale), and turned off for reduced motion. */
+.keel-card--interactive:active {
+  transform: scale(var(--keel-interactive-active-scale-3));
+}
+@media (prefers-reduced-motion: reduce) {
+  .keel-card--interactive:active {
+    transform: none;
+  }
+}
+
+/* State = focused: Figma "Focus Ring" is interactive/focus-ring/offset (2px) outside the card, a stroke of
+   interactive/focus-ring/width in border/focus, with corners focus-ring/radius/xlg (radius/xlg + offset).
+   The outline follows the card's radius plus the offset, so it adapts to any `radius` by itself. */
+.keel-card--interactive:focus {
+  outline: none;
+}
+.keel-card--interactive:focus-visible {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}

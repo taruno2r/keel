@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-24T14:24:47.819Z"
+    "exportedAt": "2026-12-25T06:03:05.378Z"
   },
   "components": [
     {
@@ -261,6 +261,112 @@
         "variant=secondary, size=small, disabled=false, loading=false, State=hover",
         "variant=secondary, size=small, disabled=true, loading=false, State=default",
         "variant=secondary, size=small, disabled=true, loading=true, State=default"
+      ]
+    },
+    {
+      "name": "Card",
+      "page": "Card",
+      "nodeId": "10905:1771",
+      "key": "1616f022eee9a550ee494946757038d6f10ca076",
+      "properties": [
+        {
+          "name": "Actions",
+          "type": "SLOT"
+        },
+        {
+          "name": "Children",
+          "type": "SLOT"
+        },
+        {
+          "name": "State",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "hover",
+            "active",
+            "focused"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "customContent",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "default": "Card Description"
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "nested": "Badge",
+          "default": "Badge"
+        },
+        {
+          "name": "orientation",
+          "type": "VARIANT",
+          "options": [
+            "vertical",
+            "horizontal"
+          ],
+          "default": "vertical"
+        },
+        {
+          "name": "showActions",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "showBadge",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "showBorder",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "showDescription",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "showImage",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default": "Card Title"
+        },
+        {
+          "name": "variant",
+          "type": "VARIANT",
+          "nested": "Badge",
+          "options": [
+            "default",
+            "accent",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "default"
+        }
+      ],
+      "description": "Use a card to group a short summary of one thing, like an article, a product or a project, with its image, title, description and actions. Lay out several cards in a grid or list to let people compare and pick. Make the whole card clickable when it leads to one place; when it needs separate actions, keep the card static and put Buttons or Links in the Actions slot instead. Keep the title short, and describe the image for screen readers when it says something the text doesn’t.",
+      "variants": [
+        "orientation=horizontal, State=active",
+        "orientation=horizontal, State=default",
+        "orientation=horizontal, State=focused",
+        "orientation=horizontal, State=hover",
+        "orientation=vertical, State=active",
+        "orientation=vertical, State=default",
+        "orientation=vertical, State=focused",
+        "orientation=vertical, State=hover"
       ]
     },
     {

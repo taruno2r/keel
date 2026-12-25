@@ -300,6 +300,199 @@
       ]
     },
     {
+      "name": "Card",
+      "import": "import { Card } from 'keel';",
+      "description": "Use a card to group a short summary of one thing, like an article, a product or a project, with its image,\ntitle, description and actions. Lay out several cards in a grid or list to let people compare and pick. Make\nthe whole card clickable with `href` or `onClick` when it leads to one place; when it needs separate actions,\nkeep the card static and put Buttons or Links in `actions` instead. Keep the `title` short and give the image\nan `imageAlt` when it says something the text doesn’t.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Same as Figma `title`: the card's heading. Up to two lines, then it ends in “…”."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Figma `description` and `showDescription`: the text under the title. Passing it shows it; leave it out\nfor a title-only card. Any length."
+        },
+        {
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'",
+          "required": false,
+          "default": "'vertical'",
+          "description": "Same as Figma `orientation`: `vertical` puts the image above the text, `horizontal` beside it."
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "required": false,
+          "description": "Figma `showImage` (the Image layer's fill): the image’s URL. Passing it shows the image, at 2:1 and\ncropped to fill; leave it out for a text-only card. If it fails to load, the image area stays, empty."
+        },
+        {
+          "name": "imageAlt",
+          "type": "string",
+          "required": false,
+          "default": "''",
+          "description": "The image’s text for screen readers. Leave it empty (the default) when the image is decorative and the\ntitle says it all. Not visible, so not in Figma."
+        },
+        {
+          "name": "badge",
+          "type": "string",
+          "required": false,
+          "description": "Figma `showBadge` and the exposed Badge’s `label`: the badge above the title. Passing it shows it."
+        },
+        {
+          "name": "badgeVariant",
+          "type": "BadgeProps['variant']",
+          "required": false,
+          "default": "'default'",
+          "description": "Figma’s exposed Badge `variant`. Defaults to `default`, as Figma draws it."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Figma `showActions` and the `Actions` slot (for Button, IconButton or Link): the actions at the bottom.\nFigma draws a `size=\"medium\"` Button; pass the size, since Button defaults to `small`. The slot fills the\ncard’s width, so a Button with `width=\"100%\"` stretches across it. Not shown on a clickable card (with `href` or `onClick`): something clickable can’t sit inside another, so\na warning says so in development."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Figma `customContent` and the `Children` slot: anything else the card holds, between the text and the\nactions. Passing it shows it. Inside a card with `onClick` (a `<button>`), keep it to text-level elements."
+        },
+        {
+          "name": "showBorder",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Same as Figma `showBorder`: the subtle border around the card. Defaults to `true`."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Makes the whole card a link to this address, with hover, press and focus (Figma `State`). Code only: Figma\ndraws the states and an annotation says when they apply."
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "description": "With `href`: where to open the link, like `_blank`."
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "With `href`: the link’s relationship, like `noopener`."
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLElement>",
+          "required": false,
+          "description": "Makes the whole card a button, with hover, press and focus (Figma `State`). Code only, like `href`;\nignored when `href` is set."
+        },
+        {
+          "name": "padding",
+          "type": "'0' | '1x' | '2x' | '3x' | '4x' | '5x' | '6x' | '8x' | '10x' | '12x' | '16x'",
+          "required": false,
+          "default": "'4x'",
+          "description": "The spacing token for the padding on all four sides, like `2x` for `--keel-spacing-2x`. Defaults to `4x`.\nCode only: in Figma the designer sets the padding to a spacing variable, as its annotation says."
+        },
+        {
+          "name": "radius",
+          "type": "'none' | 'sm' | 'md' | 'lg' | 'xlg' | 'max'",
+          "required": false,
+          "default": "'xlg'",
+          "description": "The radius token for the corners, like `lg` for `--keel-border-radius-lg`. The border and focus ring\nfollow it. Defaults to `xlg`. Code only: in Figma the designer sets the radius to a radius variable, as its\nannotation says."
+        },
+        {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "required": false,
+          "default": "3",
+          "description": "The title’s heading level, for screen readers moving between headings. Defaults to `3`. In a card with\n`onClick` the title is plain text, since a button can’t hold a heading. Not visible, so not in Figma."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma orientation = vertical, State = default, with its defaults: image, badge, title, description and a Button.",
+          "code": "const Default = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+        },
+        {
+          "name": "Horizontal",
+          "description": "Figma orientation = horizontal: the image beside the text, each taking half the width (Figma draws it 640px wide).",
+          "code": "const Horizontal = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"horizontal\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+        },
+        {
+          "name": "Without Image",
+          "description": "Figma showImage = false: a text-only card.",
+          "code": "const WithoutImage = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={undefined}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+        },
+        {
+          "name": "Title Only",
+          "description": "Figma showBadge = false, showDescription = false, showActions = false: the title only.",
+          "code": "const TitleOnly = () => <Card\n    title=\"Card Title\"\n    description={undefined}\n    orientation=\"vertical\"\n    image={undefined}\n    imageAlt=\"\"\n    badge={undefined}\n    badgeVariant=\"default\"\n    actions={undefined}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+        },
+        {
+          "name": "Badge Variant",
+          "description": "Figma's exposed Badge with variant = success.",
+          "code": "const BadgeVariant = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Active\"\n    badgeVariant=\"success\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+        },
+        {
+          "name": "Actions",
+          "description": "Figma Actions slot with a Button and a Link side by side.",
+          "code": "const Actions = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={(<>\n      <Button size=\"medium\">Open</Button>\n      <Link href=\"#details\">Details</Link>\n    </>)}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+        },
+        {
+          "name": "Full Width Action",
+          "description": "Figma Actions slot (Fill width) with its Button set to Fill: a Button with `width=\"100%\"` spans the card.",
+          "code": "const FullWidthAction = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge={undefined}\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\" width=\"100%\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+        },
+        {
+          "name": "Custom Content",
+          "description": "Figma customContent = true: anything in the Children slot, between the text and the actions.",
+          "code": "const CustomContent = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3}>(<p style={{ margin: 0, color: 'var(--keel-color-text-secondary)', fontSize: 'var(--keel-typography-font-size-14)' }}>Updated 3 days ago by Taylor Owens\n            </p>)</Card>;"
+        },
+        {
+          "name": "Without Border",
+          "description": "Figma showBorder = false.",
+          "code": "const WithoutBorder = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder={false}\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+        },
+        {
+          "name": "Clickable",
+          "description": "Figma State = hover, active and focused: a card with `href` is one link. Hover it, press it (it scales to\ninteractive/active/scale-3) and Tab to it for the focus ring. Actions aren’t shown on a clickable card.",
+          "code": "const Clickable = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"New\"\n    badgeVariant=\"accent\"\n    actions={undefined}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3}\n    href=\"#article\" />;"
+        },
+        {
+          "name": "Clickable Button",
+          "description": "Figma State = hover, active and focused, as a button: a card with `onClick`. Its title is plain text, not a heading.",
+          "code": "const ClickableButton = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={undefined}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3}\n    onClick={() => {}} />;"
+        },
+        {
+          "name": "Custom Padding And Radius",
+          "description": "Code only (Figma annotations): `padding` and `radius` take any spacing or radius token. Here 2x and lg.",
+          "code": "const CustomPaddingAndRadius = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={undefined}\n    showBorder\n    padding=\"2x\"\n    radius=\"lg\"\n    headingLevel={3}\n    href=\"#article\" />;"
+        },
+        {
+          "name": "Long Text",
+          "description": "Code only: a long title stops after two lines with “…”, as Figma truncates it; the description wraps.",
+          "code": "const LongText = () => <Card\n    title=\"A much longer card title that keeps going well past the two lines a card title is allowed\"\n    description=\"The description has no limit, so it wraps onto as many lines as it needs, and the card grows to fit it.\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+        },
+        {
+          "name": "Image Fails To Load",
+          "description": "Code only: an image that fails to load leaves the empty image area.",
+          "code": "const ImageFailsToLoad = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image=\"https://invalid.example/missing.png\"\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+        },
+        {
+          "name": "All Variants",
+          "description": "Every Figma variant: vertical and horizontal, static and clickable.",
+          "code": "const AllVariants = () => <div style={{ display: 'grid', gap: 'var(--keel-spacing-6x)' }}>\n    <div style={{ maxWidth: 320 }}><Card\n            title=\"Card Title\"\n            description=\"Card Description\"\n            orientation=\"vertical\"\n            image={sampleImage}\n            imageAlt=\"\"\n            badge=\"Badge\"\n            badgeVariant=\"default\"\n            actions={<Button size=\"medium\">Label</Button>}\n            showBorder\n            padding=\"4x\"\n            radius=\"xlg\"\n            headingLevel={3} /></div>\n    <div style={{ maxWidth: 320 }}><Card\n            title=\"Card Title\"\n            description=\"Card Description\"\n            orientation=\"vertical\"\n            image={sampleImage}\n            imageAlt=\"\"\n            badge=\"Badge\"\n            badgeVariant=\"default\"\n            showBorder\n            padding=\"4x\"\n            radius=\"xlg\"\n            headingLevel={3}\n            href=\"#article\"\n            actions={undefined} /></div>\n    <Card\n        title=\"Card Title\"\n        description=\"Card Description\"\n        image={sampleImage}\n        imageAlt=\"\"\n        badge=\"Badge\"\n        badgeVariant=\"default\"\n        actions={<Button size=\"medium\">Label</Button>}\n        showBorder\n        padding=\"4x\"\n        radius=\"xlg\"\n        headingLevel={3}\n        orientation=\"horizontal\" />\n    <Card\n        title=\"Card Title\"\n        description=\"Card Description\"\n        image={sampleImage}\n        imageAlt=\"\"\n        badge=\"Badge\"\n        badgeVariant=\"default\"\n        showBorder\n        padding=\"4x\"\n        radius=\"xlg\"\n        headingLevel={3}\n        orientation=\"horizontal\"\n        href=\"#article\"\n        actions={undefined} />\n</div>;"
+        }
+      ]
+    },
+    {
       "name": "Checkbox",
       "import": "import { Checkbox } from 'keel';",
       "description": "Use a checkbox to let people turn a single option on or off, like agreeing to the terms or choosing\nwhich emails to get. Each checkbox works on its own, so people can select any number of them; when\nonly one option can be chosen, don’t use checkboxes. Write the `label` as the option itself, like\n“Email me about new features”. Use `indeterminate` on a “select all” checkbox when only some of the\noptions under it are selected, and `error` when a required checkbox is left unchecked.",

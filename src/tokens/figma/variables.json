@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-24T13:31:00.252Z"
+    "exportedAt": "2026-12-25T07:54:42.626Z"
   },
   "collections": [
     {
@@ -1385,10 +1385,10 @@
           "type": "COLOR",
           "values": {
             "Default": {
-              "alias": "keel-color/slate/100"
+              "alias": "keel-color/slate/50"
             },
             "Indigo": {
-              "alias": "keel-color/indigo/100"
+              "alias": "keel-color/indigo/50"
             }
           }
         },
@@ -2032,20 +2032,20 @@
           }
         },
         {
-          "name": "keel-interactive/active/scale-1",
-          "type": "FLOAT",
-          "values": {
-            "Mode 1": {
-              "value": 0.9300000071525574
-            }
-          }
-        },
-        {
           "name": "keel-interactive/focus-ring/offset",
           "type": "FLOAT",
           "values": {
             "Mode 1": {
               "alias": "keel-scale/2"
+            }
+          }
+        },
+        {
+          "name": "keel-interactive/active/scale-1",
+          "type": "FLOAT",
+          "values": {
+            "Mode 1": {
+              "value": 0.9300000071525574
             }
           }
         },

@@ -2067,12 +2067,12 @@ export const tokens: Token[] = [
     "type": "COLOR",
     "values": {
       "default": {
-        "alias": "--keel-color-slate-100",
-        "figmaAlias": "keel-color/slate/100"
+        "alias": "--keel-color-slate-50",
+        "figmaAlias": "keel-color/slate/50"
       },
       "indigo": {
-        "alias": "--keel-color-indigo-100",
-        "figmaAlias": "keel-color/indigo/100"
+        "alias": "--keel-color-indigo-50",
+        "figmaAlias": "keel-color/indigo/50"
       }
     }
   },

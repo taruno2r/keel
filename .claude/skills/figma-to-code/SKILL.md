@@ -143,7 +143,9 @@ and made-up names ("Taylor Owens").
 
 ## 5. Stories
 
-- `title: 'Components/Name'`, `tags: ['autodocs']`, `parameters.layout: 'padded'`, `fn()` for event handlers,
+- `title: 'Components/<Group>/Name'`, where the group is what it's for: Actions, Forms, Navigation, Feedback,
+  Overlays, Content or Building blocks (add a new group to `storySort` in `.storybook/preview.tsx` and to
+  `GROUP_ORDER` in `scripts/build-agent-files.mjs`), `tags: ['autodocs']`, `parameters.layout: 'padded'`, `fn()` for event handlers,
   `argTypes` controls for every prop.
 - `parameters.docs.description.component` is the **same usage paragraph** as the component JSDoc.
 - One story per Figma variant or property (Default, Populated, With description, Required, Error, Error empty,
@@ -191,7 +193,7 @@ Add `npm run tokens:check` if tokens changed.
 
 ## 9. Verify in Storybook
 
-1. Open `http://localhost:6006/iframe.html?id=components-<name>--<story>&viewMode=story` in the browser pane. If
+1. Open `http://localhost:6006/iframe.html?id=components-<group>-<name>--<story>&viewMode=story` in the browser pane. If
    a new story file isn't found, restart Storybook (its index can go stale).
 2. Measure with `javascript_tool` and compare with the Figma read-out: size, padding, gap, border, colours, radius,
    icon position, text size and line height, classes, and the ARIA attributes.

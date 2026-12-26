@@ -3,7 +3,7 @@ import { Avatar } from './Avatar'
 import samplePhoto from './sample-photo.svg'
 
 const meta = {
-  title: 'Components/Avatar',
+  title: 'Components/Content/Avatar',
   component: Avatar,
   tags: ['autodocs'],
   parameters: {

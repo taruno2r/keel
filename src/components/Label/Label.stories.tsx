@@ -3,7 +3,7 @@ import { expect, userEvent } from 'storybook/test'
 import { Label } from './Label'
 
 const meta = {
-  title: 'Components/Label',
+  title: 'Components/Forms/Label',
   component: Label,
   tags: ['autodocs'],
   parameters: {

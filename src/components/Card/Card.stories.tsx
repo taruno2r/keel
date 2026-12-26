@@ -16,7 +16,7 @@ const spacing = ['0', '1x', '2x', '3x', '4x', '5x', '6x', '8x', '10x', '12x', '1
 const radii = ['none', 'sm', 'md', 'lg', 'xlg', 'max']
 
 const meta = {
-  title: 'Components/Card',
+  title: 'Components/Content/Card',
   component: Card,
   tags: ['autodocs'],
   parameters: {

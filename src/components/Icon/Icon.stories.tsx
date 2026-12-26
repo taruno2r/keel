@@ -4,7 +4,7 @@ import { Icon } from './Icon'
 import { ICON_MIN_SIZE } from './sizes'
 
 const meta = {
-  title: 'Components/Icon',
+  title: 'Components/Building blocks/Icon',
   component: Icon,
   tags: ['autodocs'],
   parameters: {

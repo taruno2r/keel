@@ -3,7 +3,7 @@ import { expect, fn, userEvent } from 'storybook/test'
 import { TextArea } from './TextArea'
 
 const meta = {
-  title: 'Components/TextArea',
+  title: 'Components/Forms/TextArea',
   component: TextArea,
   tags: ['autodocs'],
   parameters: {

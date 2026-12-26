@@ -3,7 +3,7 @@ import { expect } from 'storybook/test'
 import { Separator } from './Separator'
 
 const meta = {
-  title: 'Components/Separator',
+  title: 'Components/Content/Separator',
   component: Separator,
   tags: ['autodocs'],
   parameters: {

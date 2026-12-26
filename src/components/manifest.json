@@ -1097,6 +1097,81 @@
       ]
     },
     {
+      "name": "Pagination",
+      "import": "import { Pagination } from 'keel';",
+      "description": "Use pagination to move through a short list or table that's split into pages, like a table of 40 rows shown\n10 at a time. It takes 2 to 5 pages; for a longer list, show more on each page or let people filter it. To\nmove through the steps of a form, use buttons instead, and to go back up a hierarchy, use breadcrumbs. Put it\nright below what it pages through.",
+      "props": [
+        {
+          "name": "pageCount",
+          "type": "number",
+          "required": true,
+          "description": "Figma `Pages` (a slot for 2 to 5 `.PageItem`): how many pages there are, numbered from 1 (Figma's\n`pageNumber` on each `.PageItem`). Pagination is for short lists: 2 to 5 pages, with no “…”."
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "description": "Code only: the current page, from 1 (Figma's `currentPage` on one `.PageItem`). Use with `onChange`; use\n`defaultPage` instead to let the pagination manage itself."
+        },
+        {
+          "name": "defaultPage",
+          "type": "number",
+          "required": false,
+          "default": "1",
+          "description": "Code only: the page that's current at first. Defaults to 1."
+        },
+        {
+          "name": "onChange",
+          "type": "(page: number) => void",
+          "required": false,
+          "description": "Code only: called with the page to show, from a page number, Prev or Next. The current page isn't a button, so it never calls this."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "default": "'Pagination'",
+          "description": "Code only: the navigation's accessible name. Defaults to “Pagination”; name what it pages through if there's more than one."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma prevDisabled = true, nextDisabled = false: page 1 of 3 is current (surface/accent), so Prev is disabled.\nThe current page isn't a button. Hover or press another page for Figma's hover and active looks.",
+          "code": "const Default = () => <Pagination pageCount={3} onChange={() => {}} />;"
+        },
+        {
+          "name": "Middle page",
+          "description": "Figma prevDisabled = false, nextDisabled = false: a page in the middle is current, so both arrows work.",
+          "code": "const MiddlePage = () => <Pagination pageCount={3} onChange={() => {}} defaultPage={2} />;"
+        },
+        {
+          "name": "Last page",
+          "description": "Figma prevDisabled = false, nextDisabled = true: the last page is current, so Next is disabled.",
+          "code": "const LastPage = () => <Pagination pageCount={3} onChange={() => {}} defaultPage={3} />;"
+        },
+        {
+          "name": "Two pages",
+          "description": "The fewest pages Figma's slot takes.",
+          "code": "const TwoPages = () => <Pagination pageCount={2} onChange={() => {}} />;"
+        },
+        {
+          "name": "Five pages",
+          "description": "The most pages Figma's slot takes.",
+          "code": "const FivePages = () => <Pagination pageCount={5} onChange={() => {}} defaultPage={3} />;"
+        },
+        {
+          "name": "Changing page",
+          "description": "Code only: clicking a page, Next or Prev changes the current page, and `onChange` gets the new page. When Next\nreaches the last page it's disabled, so focus moves to the current page instead of being lost; the current page\nhas no focus look and isn't in the Tab order.",
+          "code": "const ChangingPage = () => <Pagination pageCount={3} onChange={() => {}} />;"
+        },
+        {
+          "name": "Controlled",
+          "code": "const Controlled = () => <ControlledPagination pageCount={3} onChange={() => {}} />;"
+        }
+      ]
+    },
+    {
       "name": "RadioButton",
       "import": "import { RadioButton } from 'keel';",
       "description": "Use radio buttons to let people choose exactly one option from a short list, like a delivery speed.\nPut them in a `RadioButtonGroup`, so only one can be selected at a time. When people can choose any\nnumber of options, use checkboxes instead. Write the `label` as the option itself, like “Standard\ndelivery”. When a required question is left unanswered, set `error` on the group, and clear it once\nan option is picked.",

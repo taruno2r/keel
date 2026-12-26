@@ -321,6 +321,32 @@
         "closeLabel": "The close button's name for screen readers (defaults to “Close”). Not visible, so not in Figma."
       }
     },
+    "Pagination": {
+      "properties": {
+        "Pages": {
+          "code": "pageCount",
+          "note": "Figma's slot holds 2 to 5 private .PageItem instances; in code pageCount says how many, and they're numbered 1 to pageCount (.PageItem's pageNumber). .PageItem's currentPage is Pagination's page (the current page's number). .PageItem's State (hover, active, focused) is browser states. Code documents the 2 to 5 limit but doesn't enforce it.",
+          "limits": {
+            "min": 2,
+            "max": 5
+          }
+        },
+        "prevDisabled": {
+          "code": null,
+          "note": "Not a prop: Prev is disabled when page is 1, which Figma can't work out from the slot."
+        },
+        "nextDisabled": {
+          "code": null,
+          "note": "Not a prop: Next is disabled when page is pageCount, which Figma can't work out from the slot."
+        }
+      },
+      "codeOnly": {
+        "page": "The current page; in Figma you set currentPage on one .PageItem instead.",
+        "defaultPage": "The page that's current at first, for pagination that manages itself (React's uncontrolled form of page).",
+        "onChange": "Called with the page to show. Behaviour, not a design property.",
+        "aria-label": "The navigation's accessible name, defaulting to “Pagination”. Not visible."
+      }
+    },
     "RadioButton": {
       "properties": {
         "State": {

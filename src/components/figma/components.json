@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-26T08:49:36.773Z"
+    "exportedAt": "2026-12-26T09:12:02.446Z"
   },
   "components": [
     {
@@ -902,6 +902,44 @@
         }
       ],
       "description": "Use a modal to ask people to confirm or decide something before they carry on, like discarding unsaved changes or deleting a project. A modal blocks the page until people choose, so keep it for decisions that can’t wait; for a message that needs no answer, use an alert or a toast instead. Write the title as a short question or statement, label the primary action with what will happen (“Delete project”) and the secondary action with how to back out (“Cancel”). Hide the close button only when people must choose one of the actions."
+    },
+    {
+      "name": "Pagination",
+      "page": "Pagination",
+      "nodeId": "10910:2912",
+      "key": "acc64e02be8e775a3d94ba7f15442d1ea3fa5e64",
+      "properties": [
+        {
+          "name": "Pages",
+          "type": "SLOT",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "name": "nextDisabled",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "prevDisabled",
+          "type": "VARIANT",
+          "options": [
+            "true",
+            "false"
+          ],
+          "default": "true"
+        }
+      ],
+      "description": "Use pagination to move through a short list or table that’s split into pages, like a table of 40 rows shown 10 at a time. It takes 2 to 5 pages; for a longer list, show more on each page or let people filter it. Turn on prevDisabled on the first page and nextDisabled on the last. To move through the steps of a form, use buttons instead, and to go back up a hierarchy, use breadcrumbs. Put it right below what it pages through.",
+      "variants": [
+        "prevDisabled=false, nextDisabled=false",
+        "prevDisabled=false, nextDisabled=true",
+        "prevDisabled=true, nextDisabled=false"
+      ]
     },
     {
       "name": "RadioButton",

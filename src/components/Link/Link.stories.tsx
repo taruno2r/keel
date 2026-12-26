@@ -3,7 +3,7 @@ import { expect, fn, userEvent } from 'storybook/test'
 import { Link } from './Link'
 
 const meta = {
-  title: 'Components/Link',
+  title: 'Components/Navigation/Link',
   component: Link,
   tags: ['autodocs'],
   parameters: {

@@ -6,7 +6,7 @@ import { Checkbox } from '../Checkbox'
 import { CheckboxGroup } from './CheckboxGroup'
 
 const meta = {
-  title: 'Components/CheckboxGroup',
+  title: 'Components/Forms/CheckboxGroup',
   component: CheckboxGroup,
   tags: ['autodocs'],
   parameters: {

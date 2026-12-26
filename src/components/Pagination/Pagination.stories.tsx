@@ -4,7 +4,7 @@ import { expect, fn, userEvent } from 'storybook/test'
 import { Pagination } from './Pagination'
 
 const meta = {
-  title: 'Components/Pagination',
+  title: 'Components/Navigation/Pagination',
   component: Pagination,
   tags: ['autodocs'],
   parameters: {

@@ -3,7 +3,7 @@ import { expect, fn, userEvent } from 'storybook/test'
 import { TextField } from './TextField'
 
 const meta = {
-  title: 'Components/TextField',
+  title: 'Components/Forms/TextField',
   component: TextField,
   tags: ['autodocs'],
   parameters: {

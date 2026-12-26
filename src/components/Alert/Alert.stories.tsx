@@ -3,7 +3,7 @@ import { expect } from 'storybook/test'
 import { Alert, type AlertProps } from './Alert'
 
 const meta = {
-  title: 'Components/Alert',
+  title: 'Components/Feedback/Alert',
   component: Alert,
   tags: ['autodocs'],
   parameters: {

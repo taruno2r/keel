@@ -4,7 +4,7 @@ import { Label } from '../Label'
 import { Toggle } from './Toggle'
 
 const meta = {
-  title: 'Components/Toggle',
+  title: 'Components/Forms/Toggle',
   component: Toggle,
   tags: ['autodocs'],
   parameters: {

@@ -36,7 +36,7 @@ function ModalStory(args: ModalProps) {
 }
 
 const meta = {
-  title: 'Components/Modal',
+  title: 'Components/Overlays/Modal',
   component: Modal,
   tags: ['autodocs'],
   parameters: {

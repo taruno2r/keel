@@ -14,7 +14,7 @@ const options = () => (
 )
 
 const meta = {
-  title: 'Components/RadioButtonGroup',
+  title: 'Components/Forms/RadioButtonGroup',
   component: RadioButtonGroup,
   tags: ['autodocs'],
   parameters: {

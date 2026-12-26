@@ -4,7 +4,7 @@ import { iconNames } from '../../icons/generated/icons'
 import { Button } from './Button'
 
 const meta = {
-  title: 'Components/Button',
+  title: 'Components/Actions/Button',
   component: Button,
   tags: ['autodocs'],
   parameters: {

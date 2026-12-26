@@ -26,15 +26,24 @@ if (!existsSync(index)) {
 const manifest = JSON.parse(readFileSync(join(root, 'src/components/manifest.json'), 'utf8'));
 const entries = Object.values(JSON.parse(readFileSync(index, 'utf8')).entries);
 
-// Each component's Storybook docs page, from the built index, so the links are the real ones.
-const docsUrl = (name) => {
-  const entry = entries.find((e) => e.type === 'docs' && e.title === `Components/${name}`);
+// Each component's Storybook docs page, from the built index, so the links are the real ones. Components sit in a
+// group, like Components/Forms/TextField, so the group comes from the title too.
+const docsPage = (name) => {
+  const entry = entries.find((e) => e.type === 'docs' && /^Components\/(?:[^/]+\/)?[^/]+$/.test(e.title) && e.title.endsWith(`/${name}`));
   if (!entry) {
-    console.error(`✗ No Storybook docs page for ${name} (Components/${name})`);
+    console.error(`✗ No Storybook docs page for ${name} (Components/<group>/${name})`);
     process.exit(1);
   }
-  return `${site}?path=/docs/${entry.id}`;
+  const parts = entry.title.split('/');
+  return { url: `${site}?path=/docs/${entry.id}`, group: parts.length === 3 ? parts[1] : 'Other' };
 };
+
+// The groups in Storybook's sidebar order (.storybook/preview.tsx), then any others alphabetically.
+const GROUP_ORDER = ['Actions', 'Forms', 'Navigation', 'Feedback', 'Overlays', 'Content', 'Building blocks'];
+const pages = manifest.components.map((c) => ({ c, ...docsPage(c.name) }));
+const groups = [...new Set(pages.map((p) => p.group))].sort(
+  (a, b) => (GROUP_ORDER.indexOf(a) + 1 || 99) - (GROUP_ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b),
+);
 
 const firstSentence = (text) => text.replace(/\s+/g, ' ').match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
 
@@ -62,7 +71,11 @@ Rules for agents:
 
 ## Components
 
-${manifest.components.map((c) => `- [${c.name}](${docsUrl(c.name)}): ${firstSentence(c.description)}`).join('\n')}
+Grouped by what they're for, as in Storybook's sidebar.
+
+${groups
+  .map((g) => `### ${g}\n\n${pages.filter((p) => p.group === g).map((p) => `- [${p.c.name}](${p.url}): ${firstSentence(p.c.description)}`).join('\n')}`)
+  .join('\n\n')}
 
 ## Figma
 

@@ -5,7 +5,7 @@ import { Button } from '../Button'
 import { Toast, type ToastProps } from './Toast'
 
 const meta = {
-  title: 'Components/Toast',
+  title: 'Components/Feedback/Toast',
   component: Toast,
   tags: ['autodocs'],
   parameters: {

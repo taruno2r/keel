@@ -3,7 +3,7 @@ import { expect, fn, userEvent } from 'storybook/test'
 import { RadioButton } from './RadioButton'
 
 const meta = {
-  title: 'Components/RadioButton',
+  title: 'Components/Forms/RadioButton',
   component: RadioButton,
   tags: ['autodocs'],
   parameters: {

@@ -1,0 +1,88 @@
+/*
+ * Breadcrumbs: Figma Keel, component "Breadcrumbs" (Breadcrumbs page, node 10910:2595), with each item drawn
+ * from the private component set ".Breadcrumb" (node 10910:2526).
+ * The "Items" slot holds 2 to 5 items, spacing/1x apart. Each item is its label and a "/" divider, spacing/1x
+ * apart; the last item (currentPage = true) is the label alone.
+ */
+.keel-breadcrumbs__list {
+  display: flex;
+  /* Figma's outer frame wraps but its Items frame doesn't, so Figma never wraps. Code wraps onto more lines when
+     the trail doesn't fit (a decision, 2026-12-26), keeping each label next to its divider. A single label too
+     long for the line wraps inside itself; nothing is truncated. */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--keel-spacing-1x);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.keel-breadcrumbs__item {
+  display: flex;
+  align-items: center;
+  gap: var(--keel-spacing-1x);
+  min-width: 0;
+}
+
+/* Text style "Typography/Body/Small", on the label, the divider and the current page. */
+.keel-breadcrumbs__link,
+.keel-breadcrumbs__divider,
+.keel-breadcrumbs__current {
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-14);
+  line-height: var(--keel-typography-line-height-18);
+}
+
+/* currentPage = false, State = default: text/secondary, no underline. */
+.keel-breadcrumbs__link {
+  min-width: 0;
+  color: var(--keel-color-text-secondary);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  /* Hover and press animate over motion/duration-1, like Button. No easing token yet, so the CSS default. */
+  transition: transform var(--keel-motion-duration-1);
+}
+
+/* State = hover and active (drawn the same): Figma draws the underline as a bottom stroke, inside the label's
+   frame, of border/width/sm in border/default (not the text colour). A 1px background line at the bottom of the
+   label's box draws the same thing without changing its height, as a border would. */
+.keel-breadcrumbs__link:is(:hover, :active) {
+  background: linear-gradient(var(--keel-color-border-default), var(--keel-color-border-default)) left bottom / 100%
+    var(--keel-border-width-sm) no-repeat;
+}
+
+/* State = active: pressing also scales the label down to interactive/active/scale-3 (Figma annotation), like
+   Button. The divider doesn't scale. Code-only (Figma can't bind a variable to scale), and turned off for reduced
+   motion. */
+.keel-breadcrumbs__link:active {
+  transform: scale(var(--keel-interactive-active-scale-3));
+}
+@media (prefers-reduced-motion: reduce) {
+  .keel-breadcrumbs__link:active {
+    transform: none;
+  }
+}
+
+/* State = focused: Figma "Focus Ring" sits interactive/focus-ring/offset (2px) outside the label (not the
+   divider), with a stroke of interactive/focus-ring/width in border/focus and corners of
+   interactive/focus-ring/radius/sm. The radius is set only here, so the hover underline keeps square ends.
+   Only for keyboard focus (:focus-visible). */
+.keel-breadcrumbs__link:focus-visible {
+  border-radius: var(--keel-interactive-focus-ring-radius-sm);
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}
+
+/* "Divider": a "/" in text/secondary. */
+.keel-breadcrumbs__divider {
+  color: var(--keel-color-text-secondary);
+}
+
+/* currentPage = true: the label alone in text/primary. Figma draws it only with State = default: it isn't a
+   link, so it has no hover, press or focus. */
+.keel-breadcrumbs__current {
+  min-width: 0;
+  color: var(--keel-color-text-primary);
+  overflow-wrap: anywhere;
+}

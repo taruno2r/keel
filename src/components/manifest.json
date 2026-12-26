@@ -176,6 +176,48 @@
       ]
     },
     {
+      "name": "Breadcrumbs",
+      "import": "import { Breadcrumbs } from 'keel';",
+      "description": "Use breadcrumbs to show where a page sits in a hierarchy and to let people go back up it, like\nProjects / Keel / Settings. Put them at the top of the page, above its title, with 2 to 5 items from the\ntop level down to the current page, which comes last and isn’t a link. Name each item as its page’s title\nnames it. Don’t use breadcrumbs for steps in a flow or to show history; for moving between sections of the\nsame page, use tabs instead.",
+      "props": [
+        {
+          "name": "items",
+          "type": "BreadcrumbsItem[]",
+          "required": true,
+          "description": "Figma `Items` (a slot for 2 to 5 `.Breadcrumb`): the pages from the top level down to the current page.\nThe last item is the current page (Figma `currentPage` = true on the last `.Breadcrumb`)."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "default": "'Breadcrumb'",
+          "description": "Code only: the navigation's accessible name. Defaults to “Breadcrumb”."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma Breadcrumbs with three `.Breadcrumb` in its Items slot: two links (currentPage = false, text/secondary)\nand the current page (currentPage = true, text/primary). Hover or press a link for Figma's hover and active\nlooks; press Tab for the focused look.",
+          "code": "const Default = () => <Breadcrumbs\n    items={[\n      { label: 'Projects', href: '#projects' },\n      { label: 'Keel', href: '#keel' },\n      { label: 'Settings' },\n    ]} />;"
+        },
+        {
+          "name": "Two items",
+          "description": "The fewest items Figma's slot takes: one link and the current page.",
+          "code": "const TwoItems = () => <Breadcrumbs items={[{ label: 'Projects', href: '#projects' }, { label: 'Keel' }]} />;"
+        },
+        {
+          "name": "Five items",
+          "description": "The most items Figma's slot takes.",
+          "code": "const FiveItems = () => <Breadcrumbs\n    items={[\n      { label: 'Home', href: '#home' },\n      { label: 'Projects', href: '#projects' },\n      { label: 'Keel', href: '#keel' },\n      { label: 'Components', href: '#components' },\n      { label: 'Breadcrumbs' },\n    ]} />;"
+        },
+        {
+          "name": "Wrapping",
+          "description": "Code only: in a narrow container the trail wraps onto more lines, keeping each label next to its divider.\nFigma doesn't draw this.",
+          "code": "const Wrapping = () => <Breadcrumbs\n    items={[\n      { label: 'Home', href: '#home' },\n      { label: 'Projects', href: '#projects' },\n      { label: 'Keel design system', href: '#keel' },\n      { label: 'Components', href: '#components' },\n      { label: 'Breadcrumbs' },\n    ]} />;"
+        }
+      ]
+    },
+    {
       "name": "Button",
       "import": "import { Button } from 'keel';",
       "description": "Use a button to trigger an action, like submitting a form, saving changes,\nor confirming a choice. Use Primary for the main action in a page or dialog,\nand Secondary for supporting actions next to it. Use Ghost for low-emphasis\nactions, and Danger for destructive actions like deleting. To take people to\nanother page, use a link instead.",

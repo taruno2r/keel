@@ -30,6 +30,21 @@
       "properties": {},
       "codeOnly": {}
     },
+    "Breadcrumbs": {
+      "properties": {
+        "Items": {
+          "code": "items",
+          "note": "Figma's slot holds 2 to 5 private .Breadcrumb instances; in code each one is an item ({ label, href }). .Breadcrumb's label is the item's label. Its currentPage isn't a prop: the last item is always the current page (aria-current=\"page\", not a link), which Figma can't enforce. .Breadcrumb's State (hover, active, focused) is browser states. Code documents the 2 to 5 limit on items but doesn't enforce it. Each item's href (where it links to) is code-only: Figma draws the look, not the link target.",
+          "limits": {
+            "min": 2,
+            "max": 5
+          }
+        }
+      },
+      "codeOnly": {
+        "aria-label": "The navigation's accessible name, defaulting to “Breadcrumb”. Not visible."
+      }
+    },
     "Button": {
       "properties": {
         "label": {

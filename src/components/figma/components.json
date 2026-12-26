@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-25T06:03:05.378Z"
+    "exportedAt": "2026-12-26T08:49:36.773Z"
   },
   "components": [
     {
@@ -104,6 +104,21 @@
         "variant=success",
         "variant=warning"
       ]
+    },
+    {
+      "name": "Breadcrumbs",
+      "page": "Breadcrumbs",
+      "nodeId": "10910:2595",
+      "key": "35eade86c618de3be3339931f6edc08836a9edbf",
+      "properties": [
+        {
+          "name": "Items",
+          "type": "SLOT",
+          "min": 2,
+          "max": 5
+        }
+      ],
+      "description": "Use breadcrumbs to show where a page sits in a hierarchy and to let people go back up it, like Projects / Keel / Settings. Put them at the top of the page, above its title, with 2 to 5 items from the top level down to the current page, which comes last, with currentPage on, and isn’t a link. Name each item as its page’s title names it. Don’t use breadcrumbs for steps in a flow or to show history; for moving between sections of the same page, use tabs instead."
     },
     {
       "name": "Button",

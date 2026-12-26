@@ -1,0 +1,97 @@
+/*
+ * Pagination: Figma Keel, component set "Pagination" (Pagination page, node 10910:2912), with each page drawn
+ * from the private component set ".PageItem" (node 10910:2815).
+ * A ghost small Button "Prev" (chevron-left), the "Pages" slot of 2 to 5 page items spacing/2x apart, and a ghost
+ * small Button "Next" (chevron-right), spacing/1x apart. It hugs its content, as in Figma.
+ */
+.keel-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--keel-spacing-1x);
+}
+
+.keel-pagination__pages {
+  display: flex;
+  align-items: center;
+  gap: var(--keel-spacing-2x);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* .PageItem: a fixed 32px square (like a small Button's height), corners border/radius/lg, no fill. */
+.keel-pagination__page {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--keel-border-radius-lg);
+  background: transparent;
+  /* Text style "Typography/Body/Small" in text/primary, centred. */
+  color: var(--keel-color-text-primary);
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-14);
+  line-height: var(--keel-typography-line-height-18);
+  cursor: pointer;
+  /* Hover and press animate over motion/duration-1, like Button. No easing token yet, so the CSS default. */
+  transition:
+    background-color var(--keel-motion-duration-1),
+    transform var(--keel-motion-duration-1);
+}
+
+/* State = hover and active, currentPage = false: surface/page-hover (Figma draws both the same).
+   Known issue, left for later (#74): surface/page-hover is very close to the page colour, so the hover is faint. */
+button.keel-pagination__page:is(:hover, :active) {
+  background: var(--keel-color-surface-page-hover);
+}
+
+/* State = active: pressing also scales the page down to interactive/active/scale-3 (Figma annotation), like
+   Button. Code-only (Figma can't bind a variable to scale), and turned off for reduced motion. */
+button.keel-pagination__page:active {
+  transform: scale(var(--keel-interactive-active-scale-3));
+}
+@media (prefers-reduced-motion: reduce) {
+  button.keel-pagination__page:active {
+    transform: none;
+  }
+}
+
+/* currentPage = true: surface/accent with the number in text/on-accent. Figma draws it only with State = default,
+   so it isn't interactive: a <span>, not a button, with no hover, press or focus look (like the current page in
+   Breadcrumbs). It only takes focus from code, when the page it replaced had focus, so focus isn't lost; that
+   focus has no look either, because Figma draws none and there's nothing to operate. */
+.keel-pagination__page--current {
+  background: var(--keel-color-surface-accent);
+  color: var(--keel-color-text-on-accent);
+  position: relative;
+  cursor: default;
+  outline: none;
+}
+
+/* State = focused, currentPage = false: Figma "Focus Ring" sits interactive/focus-ring/offset (2px) outside, with a
+   stroke of interactive/focus-ring/width in border/focus and corners of interactive/focus-ring/radius/lg (radius/lg +
+   offset = 10px), which the outline draws by following the item's radius. Only for keyboard focus (:focus-visible). */
+button.keel-pagination__page:focus-visible {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}
+
+/* Code only: "Page" before the current page's number, for screen readers, so it's visually hidden (as Spinner's
+   label). */
+.keel-pagination__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

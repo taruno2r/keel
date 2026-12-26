@@ -240,6 +240,10 @@ Wait for the user. When they ask to ship:
   only an item of that parent. Don't build it as its own coded component or Storybook page: the parent takes the
   items as data (`items={[{ value, label }]}`), and only the parent is exported. A public component in a slot
   (Checkbox in CheckboxGroup) stays its own component, passed as children.
+- **States Figma doesn't draw (Pagination, 2026-12):** the current page is drawn only with `State` = `default`, but
+  code made it a focusable button with a focus ring "so focus shows". A part drawn only in its default state isn't
+  interactive: render it as text (`<span aria-current="page">`), as Breadcrumbs does. Never add a state Figma
+  doesn't draw; if accessibility seems to need one, ask before coding.
 - **Storybook index:** a new story file sometimes isn't picked up until Storybook restarts.
 - **Default branch:** it's `master`. `gh pr create --base main` fails.
 - **Annotations (CheckboxGroup, 2026-12):** a Dev Mode annotation on CheckboxGroup ("Gap can be customized to any

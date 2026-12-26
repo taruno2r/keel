@@ -215,7 +215,7 @@
         },
         "State": {
           "code": null,
-          "note": "Hover and focused are browser states (:hover, :focus-visible). Figma has no active state, and code adds no press scale: scaling text inside a sentence would make the line jump."
+          "note": "Hover, active and focused are browser states (:hover, :active, :focus-visible). Pressing also scales the link to interactive/active/scale-3 (Figma annotation), so the link is inline-block."
         }
       },
       "codeOnly": {

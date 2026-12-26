@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-26T09:12:02.446Z"
+    "exportedAt": "2026-12-26T09:20:31.330Z"
   },
   "components": [
     {
@@ -687,7 +687,8 @@
           "options": [
             "default",
             "hover",
-            "focused"
+            "focused",
+            "active"
           ],
           "default": "default"
         },
@@ -699,6 +700,7 @@
       ],
       "description": "Use a link to take people to another page or place, like a help article or the terms. It can sit inside a sentence, where it takes the size of the text around it. To do something, like saving or opening a dialog, use a button instead. Write the label so it says where the link goes, like “Read the privacy policy”, not “Click here”.",
       "variants": [
+        "State=active",
         "State=default",
         "State=focused",
         "State=hover"

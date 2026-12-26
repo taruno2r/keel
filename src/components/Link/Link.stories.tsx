@@ -32,7 +32,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Figma State = default: text/accent, underlined, in Body/Medium (Keel's base text). Hover it for Figma State = hover (text/accent-hover). */
+/** Figma State = default: text/accent, underlined, in Body/Medium (Keel's base text). Hover it for Figma State = hover
+ * (text/accent-hover), and press and hold for State = active (text/accent-hover, scaled to interactive/active/scale-3). */
 export const Default: Story = {
   play: async ({ canvas, canvasElement, args }) => {
     const link = canvas.getByRole('link', { name: 'Read the privacy policy' })
@@ -57,8 +58,9 @@ export const Keyboard: Story = {
   },
 }
 
-/** Code only: inside a sentence, the link takes the text's size. A long link wraps with the text, underlined on
- * each line. */
+/** Code only: inside a sentence, the link takes the text's size. A link too long for the rest of the line moves to
+ * the next line whole (it's inline-block, for the press scale), and wraps inside itself only when it's longer than a
+ * line. */
 export const InASentence: Story = {
   name: 'In a sentence',
   render: (args) => (

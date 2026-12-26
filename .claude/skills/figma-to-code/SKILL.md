@@ -103,8 +103,9 @@ Files: `src/components/Name/` with `Name.tsx`, `Name.css`, `Name.stories.tsx` an
   the transition, not when disabled, and `transform: none` under `prefers-reduced-motion: reduce`. Scale the
   control that's pressed (Checkbox's box, not its label). Pick N by size: `scale-3` (0.97) for buttons, `scale-1`
   (0.93) for 20px controls like Checkbox and RadioButton, where 0.97 wouldn't show. Figma can't bind a variable to
-  scale, so it's never in the read-out: don't wait for it there. **Exception:** text that sits inside a sentence,
-  like Link, doesn't scale: it would make the line jump.
+  scale, so it's never in the read-out: don't wait for it there. Text scales too (Link): a transform needs an
+  inline-block box, so a long link then moves to the next line whole instead of breaking mid-link. The text around
+  it doesn't move.
 - When an error state keeps its look on hover and press in Figma, exclude it with `:not(.keel-name--error)`.
 - Disabled opacity (`--keel-interactive-disabled`) goes on the layer Figma puts it on, not always the whole component.
 - Comment every place that differs from Figma or isn't in Figma, with the reason.
@@ -244,6 +245,9 @@ Wait for the user. When they ask to ship:
   code made it a focusable button with a focus ring "so focus shows". A part drawn only in its default state isn't
   interactive: render it as text (`<span aria-current="page">`), as Breadcrumbs does. Never add a state Figma
   doesn't draw; if accessibility seems to need one, ask before coding.
+- **Link press scale (2026-12):** Link was built without a press scale because "it would make the line jump". A
+  transform doesn't move the text around it; the real cost is that an inline link can't be transformed, so it must
+  be inline-block and stops breaking mid-link. The user chose the scale, because links also stand alone.
 - **Storybook index:** a new story file sometimes isn't picked up until Storybook restarts.
 - **Default branch:** it's `master`. `gh pr create --base main` fails.
 - **Annotations (CheckboxGroup, 2026-12):** a Dev Mode annotation on CheckboxGroup ("Gap can be customized to any

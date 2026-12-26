@@ -975,7 +975,7 @@
       "examples": [
         {
           "name": "Default",
-          "description": "Figma State = default: text/accent, underlined, in Body/Medium (Keel's base text). Hover it for Figma State = hover (text/accent-hover).",
+          "description": "Figma State = default: text/accent, underlined, in Body/Medium (Keel's base text). Hover it for Figma State = hover\n(text/accent-hover), and press and hold for State = active (text/accent-hover, scaled to interactive/active/scale-3).",
           "code": "const Default = () => <Link\n    href=\"#privacy\"\n    onClick={fn((event: React.MouseEvent) => event.preventDefault())}>Read the privacy policy</Link>;"
         },
         {
@@ -985,7 +985,7 @@
         },
         {
           "name": "In a sentence",
-          "description": "Code only: inside a sentence, the link takes the text's size. A long link wraps with the text, underlined on\neach line.",
+          "description": "Code only: inside a sentence, the link takes the text's size. A link too long for the rest of the line moves to\nthe next line whole (it's inline-block, for the press scale), and wraps inside itself only when it's longer than a\nline.",
           "code": "const InASentence = () => <p style={{ margin: 0, maxWidth: 328 }}>By creating an account you agree to the <Link\n        href=\"#privacy\"\n        onClick={fn((event: React.MouseEvent) => event.preventDefault())}>terms of service and the privacy policy</Link>, which\n          say how we use your data.\n        </p>;"
         },
         {

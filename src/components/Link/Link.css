@@ -7,25 +7,44 @@
      around it instead, so a link inside smaller or bolder text matches it; on its own in body text it's
      Body/Medium. Only the colour and underline are the link's own. */
   font: inherit;
+  /* An inline box can't be scaled, so the link is inline-block for the press scale below. It still sits in the
+     line like text, but a link too long for the rest of the line moves to the next line whole (and wraps inside
+     itself only when it's longer than a line), instead of breaking mid-link (a decision, 2026-12-26). */
+  display: inline-block;
   color: var(--keel-color-text-accent);
   text-decoration-line: underline;
   text-decoration-style: solid;
   border-radius: var(--keel-interactive-focus-ring-radius-sm);
   cursor: pointer;
-  /* Hover animates over motion/duration-1, like Button. No easing token yet, so the CSS default. */
-  transition: color var(--keel-motion-duration-1);
-  /* No press scale: Figma has no active state, and scaling text inside a sentence would make the line jump. */
+  /* Hover and press animate over motion/duration-1, like Button. No easing token yet, so the CSS default. */
+  transition:
+    color var(--keel-motion-duration-1),
+    transform var(--keel-motion-duration-1);
 }
 
-/* State = hover: text/accent-hover, still underlined. */
-.keel-link:hover {
+/* State = hover and active: text/accent-hover, still underlined (Figma draws both the same). :active on its own
+   too, for touch, where there's no hover. */
+.keel-link:is(:hover, :active) {
   color: var(--keel-color-text-accent-hover);
+}
+
+/* State = active: pressing also scales the link down to interactive/active/scale-3 (Figma annotation), like
+   Button. Code-only (Figma can't bind a variable to scale); the text around it doesn't move. Turned off for
+   reduced motion. */
+.keel-link:active {
+  transform: scale(var(--keel-interactive-active-scale-3));
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Only the scale goes: the colour fade doesn't move anything, so its transition stays. */
+  .keel-link:active {
+    transform: none;
+  }
 }
 
 /* State = focused: Figma "Focus Ring" sits interactive/focus-ring/offset (2px) outside the text, with a stroke
    of interactive/focus-ring/width in border/focus and corners of interactive/focus-ring/radius/sm (set as the
    link's border-radius above, which the outline follows). Only for keyboard focus (:focus-visible). A link that
-   wraps onto two lines gets a ring around each line. */
+   wraps onto two lines gets one ring around both. */
 .keel-link:focus-visible {
   outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
   outline-offset: var(--keel-interactive-focus-ring-offset);

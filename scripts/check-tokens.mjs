@@ -1,7 +1,7 @@
 // Fails (exit 1) when:
 //   1. src/tokens/generated/ is out of date with src/tokens/figma/variables.json
 //      (someone edited the snapshot or generated files without running `npm run tokens`), or
-//   2. a token in the snapshot isn't shown on any Storybook page
+//   2. a token or effect style in the snapshot isn't shown on any Storybook page
 //      (no entry in src/docs/foundations/coverage.ts matches it).
 //
 //   npm run tokens:check
@@ -43,10 +43,14 @@ try {
 // 2. Every token is shown in Storybook
 const snapshot = JSON.parse(readFileSync(join(root, 'src/tokens/figma/variables.json'), 'utf8'));
 const entries = Object.values(coverage).flatMap((page) => Object.values(page));
-const uncovered = snapshot.collections.flatMap((c) =>
-  c.variables
-    .filter((v) => !entries.some(([col, prefix]) => col === c.name && v.name.startsWith(prefix)))
-    .map((v) => `${c.name} / ${v.name}`),
+// Effect styles are checked as if they were a collection named EFFECT_STYLES (see coverage.ts).
+const EFFECT_STYLES = 'Effect styles';
+const groups = [
+  ...snapshot.collections.map((c) => [c.name, c.variables.map((v) => v.name)]),
+  [EFFECT_STYLES, (snapshot.effectStyles ?? []).map((s) => s.name)],
+];
+const uncovered = groups.flatMap(([col, names]) =>
+  names.filter((n) => !entries.some(([c, prefix]) => c === col && n.startsWith(prefix))).map((n) => `${col} / ${n}`),
 );
 if (uncovered.length) {
   failed = true;
@@ -57,7 +61,8 @@ if (uncovered.length) {
   );
 } else {
   const total = snapshot.collections.reduce((n, c) => n + c.variables.length, 0);
-  console.log(`✓ All ${total} tokens are shown in Storybook`);
+  const styles = snapshot.effectStyles?.length ?? 0;
+  console.log(`✓ All ${total} tokens${styles ? ` and ${styles} effect styles` : ''} are shown in Storybook`);
 }
 
 process.exit(failed ? 1 : 0);

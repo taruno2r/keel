@@ -28,7 +28,7 @@ scripts/figma/           Read-only script run inside Figma to export variables
 .claude/skills/          /sync-tokens, /sync-icons and /sync-components: pull from Figma and check the code
 src/
   tokens/
-    figma/variables.json Snapshot of the Figma variables (source of truth in code)
+    figma/variables.json Snapshot of the Figma variables and effect styles (source of truth in code)
     generated/           Generated CSS + tokens.ts manifest. Do not edit.
     index.css            Token entry point + base body styles
   components/            One folder per component, with its stories

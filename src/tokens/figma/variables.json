@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-27T10:34:57.326Z"
+    "exportedAt": "2026-12-27T10:53:45.000Z"
   },
   "collections": [
     {
@@ -1825,6 +1825,20 @@
               "opacity": 20
             }
           }
+        },
+        {
+          "name": "keel-color/shadow/default",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "keel-color/slate/950",
+              "opacity": 12
+            },
+            "Indigo": {
+              "alias": "keel-color/slate/950",
+              "opacity": 12
+            }
+          }
         }
       ]
     },
@@ -2163,6 +2177,136 @@
             "Mode 1": {
               "value": 300
             }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shadow",
+      "modes": [
+        "Mode 1"
+      ],
+      "variables": [
+        {
+          "name": "keel-shadow/sm/y",
+          "type": "FLOAT",
+          "values": {
+            "Mode 1": {
+              "alias": "keel-scale/1"
+            }
+          }
+        },
+        {
+          "name": "keel-shadow/sm/blur",
+          "type": "FLOAT",
+          "values": {
+            "Mode 1": {
+              "alias": "keel-scale/2"
+            }
+          }
+        },
+        {
+          "name": "keel-shadow/md/y",
+          "type": "FLOAT",
+          "values": {
+            "Mode 1": {
+              "alias": "keel-scale/4"
+            }
+          }
+        },
+        {
+          "name": "keel-shadow/md/blur",
+          "type": "FLOAT",
+          "values": {
+            "Mode 1": {
+              "alias": "keel-scale/8"
+            }
+          }
+        },
+        {
+          "name": "keel-shadow/lg/y",
+          "type": "FLOAT",
+          "values": {
+            "Mode 1": {
+              "alias": "keel-scale/12"
+            }
+          }
+        },
+        {
+          "name": "keel-shadow/lg/blur",
+          "type": "FLOAT",
+          "values": {
+            "Mode 1": {
+              "alias": "keel-scale/24"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "effectStyles": [
+    {
+      "name": "Shadow/sm",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "offset": {
+            "x": 0,
+            "y": 1
+          },
+          "radius": 2,
+          "spread": 0,
+          "color": "#0e101b1f",
+          "blendMode": "NORMAL",
+          "bound": {
+            "color": "keel-color/shadow/default",
+            "offsetY": "keel-shadow/sm/y",
+            "radius": "keel-shadow/sm/blur"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shadow/md",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "radius": 8,
+          "spread": 0,
+          "color": "#0e101b1f",
+          "blendMode": "NORMAL",
+          "bound": {
+            "color": "keel-color/shadow/default",
+            "offsetY": "keel-shadow/md/y",
+            "radius": "keel-shadow/md/blur"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shadow/lg",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "offset": {
+            "x": 0,
+            "y": 12
+          },
+          "radius": 24,
+          "spread": 0,
+          "color": "#0e101b1f",
+          "blendMode": "NORMAL",
+          "bound": {
+            "color": "keel-color/shadow/default",
+            "offsetY": "keel-shadow/lg/y",
+            "radius": "keel-shadow/lg/blur"
           }
         }
       ]

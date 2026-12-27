@@ -2,6 +2,7 @@
 // The pages read their tokens from here, and `npm run tokens:check` fails if any
 // token in the snapshot isn't matched by an entry, so new Figma variables can't
 // silently miss Storybook. When it fails: add an entry (and render it on a page).
+// Figma effect styles (shadows) are matched as if they were a collection named 'Effect styles'.
 // Keep this file free of imports: scripts/check-tokens.mjs loads it directly.
 
 export type CoverageEntry = readonly [collection: string, prefix: string]
@@ -36,5 +37,9 @@ export const coverage = {
   },
   motion: {
     duration: ['Motion', 'keel-motion/duration-'],
+  },
+  shadow: {
+    styles: ['Effect styles', 'Shadow/'],
+    parts: ['Shadow', 'keel-shadow/'],
   },
 } as const satisfies Record<string, Record<string, CoverageEntry>>

@@ -21,7 +21,7 @@ const preview: Preview = {
       // first). Anything not listed, like each component inside its group or each prototype, is alphabetical.
       storySort: {
         method: 'alphabetical',
-        order: ['Introduction', 'Foundations', ['Primitives', 'Accent', 'Typography', 'Spacing', 'Border', 'Interactive', 'Motion', 'Icons'], 'Components', ['Actions', 'Forms', 'Navigation', 'Feedback', 'Overlays', 'Content', 'Building blocks'], 'Prototypes', ['Overview', '*']],
+        order: ['Introduction', 'Foundations', ['Primitives', 'Accent', 'Typography', 'Spacing', 'Border', 'Interactive', 'Motion', 'Shadow', 'Icons'], 'Components', ['Actions', 'Forms', 'Navigation', 'Feedback', 'Overlays', 'Content', 'Building blocks'], 'Prototypes', ['Overview', '*']],
       },
     },
     a11y: {

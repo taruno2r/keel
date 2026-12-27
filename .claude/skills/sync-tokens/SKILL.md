@@ -6,8 +6,8 @@ description: Sync design tokens from the Keel Figma file into this repo and Stor
 # Sync tokens from Figma
 
 Source of truth: the Figma file whose key is in `src/tokens/figma/variables.json` → `source.fileKey`
-(Keel, `8IEdts3bNiwKEwISZ9Md9D`). The repo keeps an exact snapshot of its variables;
-everything else is generated from it.
+(Keel, `8IEdts3bNiwKEwISZ9Md9D`). The repo keeps an exact snapshot of its variables and effect styles
+(shadows); everything else is generated from it.
 
 ## Steps
 
@@ -16,7 +16,7 @@ everything else is generated from it.
 2. **Export from Figma** (read-only).
    - Load the `figma:figma-use` skill, then `create_session` with the file key.
    - Read `scripts/figma/export-variables.js` and pass its contents **verbatim** as the `code` of one `use_figma` call.
-   - It returns `{ fingerprint, problems, snapshot }`.
+   - It returns `{ fingerprint, problems, snapshot }`. The fingerprint's `count` is variables plus effect styles.
 
 3. **Compare.** Run `node scripts/fingerprint.mjs`. If `count` and `hash` equal the Figma `fingerprint`,
    the repo is already in sync: say so and stop.
@@ -25,14 +25,16 @@ everything else is generated from it.
    indentation and a trailing newline. Run `node scripts/fingerprint.mjs` again: it **must** equal the
    Figma fingerprint. If not, the copy is wrong; rewrite it. Never hand-edit values to make it match.
 
-5. **Report `problems`.** Each one is a variable aliasing something outside the file's collections
-   (usually a deleted variable). The raw value was inlined; tell the user which variable to fix in Figma.
+5. **Report `problems`.** Each one is a variable aliasing, or an effect style binding, something outside the file's
+   collections (usually a deleted variable). A variable's raw value was inlined; an effect style field falls back to
+   its raw value. Tell the user which variable or style to fix in Figma.
 
 6. **Regenerate.** `npm run tokens`. If it fails because a collection other than `Theme` has several modes,
    stop and ask the user how those modes should map to CSS (e.g. Desktop/Mobile → media queries).
-   Don't guess.
+   Don't guess. If it fails on an effect style (a blur effect, a blend mode, a binding to a missing variable),
+   stop and tell the user: each new kind of effect needs a deliberate CSS mapping in `scripts/build-tokens.mjs`.
 
-7. **Summarize.** `npm run tokens:diff` lists added, removed and changed variables and collections.
+7. **Summarize.** `npm run tokens:diff` lists added, removed and changed variables, collections and effect styles.
 
 8. **Storybook coverage.** `npm run tokens:check`.
    - Tokens matching an existing entry in `src/docs/foundations/coverage.ts` appear automatically.
@@ -40,8 +42,10 @@ everything else is generated from it.
      following that page's existing patterns (new primitive group → new section on Primitives; new
      collection → ask the user whether it gets its own page).
    - If a collection was renamed, update its name in `coverage.ts`.
+   - Effect styles are covered as the collection `'Effect styles'` (e.g. `['Effect styles', 'Shadow/']`, shown on
+     Foundations/Shadow). A new style folder needs its own entry and a place on a page.
 
-9. **Breakage.** For each removed or renamed variable, `git grep` its old CSS variable
+9. **Breakage.** For each removed or renamed variable or effect style, `git grep` its old CSS variable
    (e.g. `--keel-color-surface-card`) outside `src/tokens/generated/`. Fix the reference if the replacement is
    obvious; otherwise list it for the user.
 

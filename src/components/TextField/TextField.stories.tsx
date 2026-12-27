@@ -48,6 +48,13 @@ type Story = StoryObj<typeof meta>
 
 /** Figma State = default, error = false, disabled = false, with Populated = false. */
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement, args }) => {
     const field = canvas.getByRole('textbox', { name: 'Label' })
     // Clicking the label focuses the field.
@@ -73,6 +80,13 @@ export const Populated: Story = {
 /** Figma description = true: helper text under the field. */
 export const WithDescription: Story = {
   args: { label: 'Email address', description: 'We’ll only use this to send your receipt.' },
+  tags: ['!test'],
+}
+
+/** Test for WithDescription, hidden from the sidebar and docs: opening WithDescription leaves it untouched. */
+export const WithDescriptionTest: Story = {
+  ...WithDescription,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     await expect(canvas.getByRole('textbox')).toHaveAccessibleDescription(args.description!)
   },
@@ -81,6 +95,13 @@ export const WithDescription: Story = {
 /** Figma Label required = true: the required symbol, and the field is marked as required. */
 export const Required: Story = {
   args: { label: 'Full name', required: true },
+  tags: ['!test'],
+}
+
+/** Test for Required, hidden from the sidebar and docs: opening Required leaves it untouched. */
+export const RequiredTest: Story = {
+  ...Required,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     // The * is hidden from screen readers: the name is the label alone, and the field itself is required.
     const field = canvas.getByRole('textbox', { name: args.label })
@@ -98,6 +119,13 @@ export const ErrorState: Story = {
     description: 'We’ll only use this to send your receipt.',
     error: 'Enter an email address like name@example.com.',
   },
+  tags: ['!test'],
+}
+
+/** Test for ErrorState, hidden from the sidebar and docs: opening ErrorState leaves it untouched. */
+export const ErrorStateTest: Story = {
+  ...ErrorState,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     const field = canvas.getByRole('textbox', { name: args.label })
     await expect(field).toHaveAttribute('aria-invalid', 'true')
@@ -114,6 +142,13 @@ export const ErrorEmpty: Story = {
     required: true,
     error: 'Enter your full name.',
   },
+  tags: ['!test'],
+}
+
+/** Test for ErrorEmpty, hidden from the sidebar and docs: opening ErrorEmpty leaves it untouched. */
+export const ErrorEmptyTest: Story = {
+  ...ErrorEmpty,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     const field = canvas.getByRole('textbox', { name: args.label })
     await expect(field).toBeRequired()
@@ -125,6 +160,13 @@ export const ErrorEmpty: Story = {
 /** Figma disabled = true: only the input is dimmed, the label keeps full opacity. */
 export const Disabled: Story = {
   args: { disabled: true },
+  tags: ['!test'],
+}
+
+/** Test for Disabled, hidden from the sidebar and docs: opening Disabled leaves it untouched. */
+export const DisabledTest: Story = {
+  ...Disabled,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement, args }) => {
     const field = canvas.getByRole('textbox')
     await expect(field).toBeDisabled()
@@ -139,6 +181,13 @@ export const Disabled: Story = {
 /** Figma showLabel = false: no visible label. Screen readers still announce “Search”. */
 export const HiddenLabel: Story = {
   args: { label: 'Search', showLabel: false },
+  tags: ['!test'],
+}
+
+/** Test for HiddenLabel, hidden from the sidebar and docs: opening HiddenLabel leaves it untouched. */
+export const HiddenLabelTest: Story = {
+  ...HiddenLabel,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     // No visible label, but the field still has its accessible name.
     await expect(canvas.queryByText(args.label)).toBeNull()

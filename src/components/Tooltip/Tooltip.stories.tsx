@@ -50,6 +50,13 @@ export const Default: Story = {}
 
 /** Code only: keyboard focus shows the tooltip and Escape hides it, leaving focus on the trigger. */
 export const Keyboard: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Keyboard, hidden from the sidebar and docs: opening Keyboard leaves it untouched. */
+export const KeyboardTest: Story = {
+  ...Keyboard,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole('button')
     await userEvent.tab()

@@ -1363,6 +1363,178 @@
       ]
     },
     {
+      "name": "Select",
+      "import": "import { Select } from 'keel';",
+      "description": "Use a select to let people choose one option from a list, like a country or a time zone, when there are\ntoo many options to show at once. For two to five options, use radio buttons instead, so people can see\nthem all. Always give it a clear label. Use `description` for a hint, and `error` to explain what’s wrong\nand how to fix it.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Figma `label` on the exposed nested Label: the label text. Always required, so the Select has an accessible\nname; set `showLabel` to false to leave it off screen."
+        },
+        {
+          "name": "showLabel",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Figma `showLabel`: shows the label (the default). Set it to false to hide it; screen readers still\nannounce it (it becomes the Select's `aria-label`)."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Figma `required` on the exposed nested Label: shows the required symbol (*) and marks the Select as required."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Figma `description` and `descriptionText`: helper text under the Select. Leave it out for none."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Figma `error` = `true` and `errorText`: what's wrong and how to fix it. Setting it shows the error look\n(danger border, background and text) and the message under the Select, above any description."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Figma `disabled` = `true`: the box is shown at `--keel-interactive-disabled` opacity (the label and\ndescription are not dimmed, as in Figma) and can't be focused or opened."
+        },
+        {
+          "name": "options",
+          "type": "SelectOption[]",
+          "required": true,
+          "description": "Figma `Options` slot on `.OptionPopup`: the options, top to bottom."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Code only: the `value` of the selected option (Figma's `selected` on `.Option`, and `Populated` with\n`inputText` on Select, which show its label). Use with `onChange`; use `defaultValue` instead to let the\nSelect manage itself. Leave both out for nothing selected."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Code only: the `value` of the option selected at first."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": false,
+          "description": "Code only: called with the `value` of the option people choose."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `open`: whether the options show. Use with `onOpenChange`; leave it out to let the Select open and close itself."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Code only: whether the options show at first (React's uncontrolled form of `open`)."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false,
+          "description": "Code only: called with `true` when the options open and `false` when they close."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Code only: the form field name. The selected `value` is sent with the form under this name."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma State = default, open = false, with Populated = false: nothing chosen yet. Click it to choose a country.",
+          "code": "const Default = () => <Select\n    label=\"Country\"\n    options={[\n      { value: 'ca', label: 'Canada' },\n      { value: 'fr', label: 'France' },\n      { value: 'in', label: 'India' },\n      { value: 'jp', label: 'Japan' },\n      { value: 'nz', label: 'New Zealand' },\n    ]}\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    onOpenChange={() => {}} />;"
+        },
+        {
+          "name": "Populated",
+          "description": "Figma Populated = true: an option is chosen, and the input shows its label.",
+          "code": "const Populated = () => <Select\n    label=\"Country\"\n    options={[\n      { value: 'ca', label: 'Canada' },\n      { value: 'fr', label: 'France' },\n      { value: 'in', label: 'India' },\n      { value: 'jp', label: 'Japan' },\n      { value: 'nz', label: 'New Zealand' },\n    ]}\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    onOpenChange={() => {}}\n    defaultValue=\"fr\" />;"
+        },
+        {
+          "name": "Open",
+          "description": "Figma open = true: the options, with the chosen one (Figma .Option selected = true) checked.",
+          "code": "const Open = () => <Select\n    label=\"Country\"\n    options={[\n      { value: 'ca', label: 'Canada' },\n      { value: 'fr', label: 'France' },\n      { value: 'in', label: 'India' },\n      { value: 'jp', label: 'Japan' },\n      { value: 'nz', label: 'New Zealand' },\n    ]}\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    onOpenChange={() => {}}\n    defaultValue=\"ca\"\n    defaultOpen />;"
+        },
+        {
+          "name": "Keyboard",
+          "description": "Keyboard use, and Figma .Option State = focused (with selected = false and true): the highlighted option gets\nthe focus ring. Focus stays on the input. Tab to the Select, then use the arrow keys, Home, End, letters,\nEnter and Escape.",
+          "code": "const Keyboard = () => <Select\n    label=\"Country\"\n    options={[\n      { value: 'ca', label: 'Canada' },\n      { value: 'fr', label: 'France' },\n      { value: 'in', label: 'India' },\n      { value: 'jp', label: 'Japan' },\n      { value: 'nz', label: 'New Zealand' },\n    ]}\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    onOpenChange={() => {}}\n    defaultValue=\"fr\" />;"
+        },
+        {
+          "name": "With Description",
+          "description": "Figma description = true: helper text under the Select.",
+          "code": "const WithDescription = () => <Select\n    label=\"Time zone\"\n    options={[\n      'Pacific/Honolulu',\n      'America/Anchorage',\n      'America/Los_Angeles',\n      'America/Denver',\n      'America/Chicago',\n      'America/New_York',\n      'America/Sao_Paulo',\n      'Atlantic/Azores',\n      'Europe/London',\n      'Europe/Paris',\n      'Europe/Athens',\n      'Africa/Nairobi',\n      'Asia/Dubai',\n      'Asia/Kolkata',\n      'Asia/Bangkok',\n      'Asia/Tokyo',\n      'Australia/Sydney',\n      'Pacific/Auckland',\n    ].map((zone) => ({ value: zone, label: zone.replace(/_/g, ' ') }))}\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    onOpenChange={() => {}}\n    description=\"Used for reminders and due dates.\" />;"
+        },
+        {
+          "name": "Required",
+          "description": "Figma Label required = true: the required symbol, and the Select is marked as required.",
+          "code": "const Required = () => <Select\n    label=\"Country\"\n    options={[\n      { value: 'ca', label: 'Canada' },\n      { value: 'fr', label: 'France' },\n      { value: 'in', label: 'India' },\n      { value: 'jp', label: 'Japan' },\n      { value: 'nz', label: 'New Zealand' },\n    ]}\n    showLabel\n    required\n    disabled={false}\n    onChange={() => {}}\n    onOpenChange={() => {}} />;"
+        },
+        {
+          "name": "Error",
+          "description": "Figma error = true, with its errorText. Hover, press or focus it to see Figma's error + hover, active and focused variants.",
+          "code": "const ErrorState = () => <Select\n    label=\"Country\"\n    options={[\n      { value: 'ca', label: 'Canada' },\n      { value: 'fr', label: 'France' },\n      { value: 'in', label: 'India' },\n      { value: 'jp', label: 'Japan' },\n      { value: 'nz', label: 'New Zealand' },\n    ]}\n    showLabel\n    required\n    disabled={false}\n    onChange={() => {}}\n    onOpenChange={() => {}}\n    description=\"Where we’ll send your order.\"\n    error=\"Choose the country you live in.\" />;"
+        },
+        {
+          "name": "Error, open",
+          "description": "Figma open = true with error = true: the input keeps its error look while the options show.",
+          "code": "const ErrorOpen = () => <Select\n    label=\"Country\"\n    options={[\n      { value: 'ca', label: 'Canada' },\n      { value: 'fr', label: 'France' },\n      { value: 'in', label: 'India' },\n      { value: 'jp', label: 'Japan' },\n      { value: 'nz', label: 'New Zealand' },\n    ]}\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    onOpenChange={() => {}}\n    error=\"Choose the country you live in.\"\n    defaultOpen />;"
+        },
+        {
+          "name": "Disabled",
+          "description": "Figma disabled = true: only the input is dimmed, the label keeps full opacity. It can't be focused or opened.",
+          "code": "const Disabled = () => <Select\n    label=\"Country\"\n    options={[\n      { value: 'ca', label: 'Canada' },\n      { value: 'fr', label: 'France' },\n      { value: 'in', label: 'India' },\n      { value: 'jp', label: 'Japan' },\n      { value: 'nz', label: 'New Zealand' },\n    ]}\n    showLabel\n    required={false}\n    disabled\n    onChange={() => {}}\n    onOpenChange={() => {}}\n    defaultValue=\"in\" />;"
+        },
+        {
+          "name": "Hidden Label",
+          "description": "Figma showLabel = false: no visible label. Screen readers still announce “Country”.",
+          "code": "const HiddenLabel = () => <Select\n    label=\"Country\"\n    options={[\n      { value: 'ca', label: 'Canada' },\n      { value: 'fr', label: 'France' },\n      { value: 'in', label: 'India' },\n      { value: 'jp', label: 'Japan' },\n      { value: 'nz', label: 'New Zealand' },\n    ]}\n    showLabel={false}\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    onOpenChange={() => {}} />;"
+        },
+        {
+          "name": "Long list",
+          "description": "Code only: more options than fit. Figma's list stops at 240px; in code it scrolls, and keeps the highlighted\noption in view.",
+          "code": "const LongList = () => <Select\n    label=\"Time zone\"\n    options={[\n      'Pacific/Honolulu',\n      'America/Anchorage',\n      'America/Los_Angeles',\n      'America/Denver',\n      'America/Chicago',\n      'America/New_York',\n      'America/Sao_Paulo',\n      'Atlantic/Azores',\n      'Europe/London',\n      'Europe/Paris',\n      'Europe/Athens',\n      'Africa/Nairobi',\n      'Asia/Dubai',\n      'Asia/Kolkata',\n      'Asia/Bangkok',\n      'Asia/Tokyo',\n      'Australia/Sydney',\n      'Pacific/Auckland',\n    ].map((zone) => ({ value: zone, label: zone.replace(/_/g, ' ') }))}\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    onOpenChange={() => {}}\n    defaultValue=\"Asia/Tokyo\" />;"
+        },
+        {
+          "name": "In a form",
+          "description": "Code only: with `name`, the chosen `value` is sent with the form.",
+          "code": "const InAForm = () => <form aria-label=\"Shipping\" onSubmit={(event) => event.preventDefault()}>\n    <Select\n        label=\"Country\"\n        options={[\n          { value: 'ca', label: 'Canada' },\n          { value: 'fr', label: 'France' },\n          { value: 'in', label: 'India' },\n          { value: 'jp', label: 'Japan' },\n          { value: 'nz', label: 'New Zealand' },\n        ]}\n        showLabel\n        required={false}\n        disabled={false}\n        onChange={() => {}}\n        onOpenChange={() => {}}\n        name=\"country\"\n        defaultValue=\"nz\" />\n</form>;"
+        },
+        {
+          "name": "Required, in a form",
+          "description": "Code only: `required` with nothing chosen stops the form from being sent, like a native field, and the browser\nmoves focus to the Select.",
+          "code": "const RequiredInAForm = () => <form aria-label=\"Shipping\" onSubmit={(event) => event.preventDefault()}>\n    <Select\n        label=\"Country\"\n        options={[\n          { value: 'ca', label: 'Canada' },\n          { value: 'fr', label: 'France' },\n          { value: 'in', label: 'India' },\n          { value: 'jp', label: 'Japan' },\n          { value: 'nz', label: 'New Zealand' },\n        ]}\n        showLabel\n        required\n        disabled={false}\n        onChange={() => {}}\n        onOpenChange={() => {}}\n        name=\"country\" />\n</form>;"
+        },
+        {
+          "name": "In a clipping container",
+          "description": "Code only: inside a container that cuts off what overflows it (`overflow: hidden`), the options still show in\nfull: they open in the browser's top layer, above everything.",
+          "code": "const InAClippingContainer = () => <Select\n    label=\"Country\"\n    options={[\n      { value: 'ca', label: 'Canada' },\n      { value: 'fr', label: 'France' },\n      { value: 'in', label: 'India' },\n      { value: 'jp', label: 'Japan' },\n      { value: 'nz', label: 'New Zealand' },\n    ]}\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    onOpenChange={() => {}}\n    defaultOpen\n    defaultValue=\"ca\" />;"
+        },
+        {
+          "name": "Near the bottom of the screen",
+          "description": "Code only: near the bottom of the screen, where the options don’t fit below the input, they open above it.",
+          "code": "const NearTheBottom = () => <Select\n    label=\"Country\"\n    options={[\n      { value: 'ca', label: 'Canada' },\n      { value: 'fr', label: 'France' },\n      { value: 'in', label: 'India' },\n      { value: 'jp', label: 'Japan' },\n      { value: 'nz', label: 'New Zealand' },\n    ]}\n    showLabel\n    required={false}\n    disabled={false}\n    onChange={() => {}}\n    onOpenChange={() => {}} />;"
+        }
+      ]
+    },
+    {
       "name": "Separator",
       "import": "import { Separator } from 'keel';",
       "description": "Use a separator to divide groups of content, like the sections of a settings page or the items above\nand below a list. It stretches across its container; set the space around it with the layout’s gap.\nUse it sparingly: spacing alone often separates content well enough. For a line that’s only decoration,\npass `aria-hidden`, so screen readers don’t announce it.",

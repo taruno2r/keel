@@ -151,6 +151,11 @@ and made-up names ("Taylor Owens").
 - One story per Figma variant or property (Default, Populated, With description, Required, Error, Error empty,
   Disabled, Hidden label…), an "All variants" story where it helps, and stories for code-only behaviour
   (Image fails to load). The JSDoc above each story names the Figma variant it shows.
+- **Tests go in hidden twins, never on the story people open.** Storybook runs a story's `play` as soon as it's
+  opened, so a story with one acts on its own. Give the story `tags: ['!test']` and no `play`, and put the test
+  in `export const <Name>Test: Story = { ...<Name>, tags: ['!dev', '!autodocs', '!manifest'], play }` right
+  after it: hidden from the sidebar, docs and manifest, but run by `npm run test-storybook`. A story without a
+  test keeps its default tags (it's still rendered as a smoke test).
 - Components that fill their container get a decorator at Figma's width
   (`(Story) => <div style={{ maxWidth: 328 }}><Story /></div>`).
 
@@ -263,3 +268,17 @@ Wait for the user. When they ask to ship:
   have been solid. The export now keeps it and CSS uses `color-mix(…)`. Check a new colour variable's value shape.
 - **Modals in docs (Modal, 2026-12):** an open modal covers the whole docs page, so its stories render in their
   own frames (`docs.story.inline: false`).
+- **Floating parts (Select, 2026-12):** Select's options were first placed `position: absolute` under the input, so
+  any parent with `overflow: hidden` or scrolling cut them off. They're now a `popover="manual"` in the browser's
+  top layer, placed from code (below, or above when there's no room), and stay inside the component in the DOM.
+  A portal to `document.body` would be hidden behind, and made inert by, an open modal dialog. Use a popover for
+  anything that floats.
+- **Strokes that don't take room (Select, 2026-12):** `.OptionPopup`'s stroke sits inside the frame without moving
+  its content, but a CSS border adds to the size and pushes the content in by 1px. Draw such a stroke as an inset
+  `box-shadow`, as Card does, listed before any drop shadow. Check the read-out's frame size against padding plus
+  content.
+- **Custom form controls (Select, 2026-12):** a control that isn't a native input must still take part in forms.
+  Mirror its value in a hidden native element (`opacity: 0`, not `display: none`, so the browser checks it) that
+  carries `name` and `required`, and send focus to the real control when the browser finds it invalid.
+- **Stories acting on their own (2026-12):** every story with a `play` ran it when opened, so opening Select's
+  Default clicked it and chose Japan. Tests moved into hidden `<Name>Test` twins (see step 5).

@@ -50,6 +50,13 @@ type Story = StoryObj<typeof meta>
 
 /** Figma State = default, checked = false. Clicking the label toggles the box. */
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     const checkbox = canvas.getByRole('checkbox', { name: 'Email me about new features' })
     await expect(checkbox).not.toBeChecked()
@@ -64,6 +71,13 @@ export const Default: Story = {
 /** Figma checked = true. */
 export const Checked: Story = {
   args: { defaultChecked: true },
+  tags: ['!test'],
+}
+
+/** Test for Checked, hidden from the sidebar and docs: opening Checked leaves it untouched. */
+export const CheckedTest: Story = {
+  ...Checked,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('checkbox')).toBeChecked()
   },
@@ -72,6 +86,13 @@ export const Checked: Story = {
 /** Figma checked = true, indeterminate = true: a dash, announced as “mixed”. */
 export const Indeterminate: Story = {
   args: { label: 'Select all', defaultChecked: true, indeterminate: true },
+  tags: ['!test'],
+}
+
+/** Test for Indeterminate, hidden from the sidebar and docs: opening Indeterminate leaves it untouched. */
+export const IndeterminateTest: Story = {
+  ...Indeterminate,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('checkbox')).toBePartiallyChecked()
   },
@@ -81,6 +102,13 @@ export const Indeterminate: Story = {
 export const ErrorState: Story = {
   name: 'Error',
   args: { label: 'I agree to the terms', error: true },
+  tags: ['!test'],
+}
+
+/** Test for ErrorState, hidden from the sidebar and docs: opening ErrorState leaves it untouched. */
+export const ErrorStateTest: Story = {
+  ...ErrorState,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('checkbox')).toHaveAttribute('aria-invalid', 'true')
   },
@@ -96,6 +124,13 @@ export const ErrorChecked: Story = {
 /** Figma disabled = true: only the box is dimmed, and it can't be changed. */
 export const Disabled: Story = {
   args: { disabled: true },
+  tags: ['!test'],
+}
+
+/** Test for Disabled, hidden from the sidebar and docs: opening Disabled leaves it untouched. */
+export const DisabledTest: Story = {
+  ...Disabled,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     const checkbox = canvas.getByRole('checkbox')
     await expect(checkbox).toBeDisabled()
@@ -119,6 +154,13 @@ export const LongLabel: Story = {
 
 /** Keyboard: Tab shows the focus ring (Figma State = focused), and Space toggles the box. */
 export const Keyboard: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Keyboard, hidden from the sidebar and docs: opening Keyboard leaves it untouched. */
+export const KeyboardTest: Story = {
+  ...Keyboard,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     const checkbox = canvas.getByRole('checkbox')
     await userEvent.tab()
@@ -156,6 +198,13 @@ export const SelectAll: Story = {
       </div>
     )
   },
+  tags: ['!test'],
+}
+
+/** Test for SelectAll, hidden from the sidebar and docs: opening SelectAll leaves it untouched. */
+export const SelectAllTest: Story = {
+  ...SelectAll,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     const all = canvas.getByRole('checkbox', { name: 'All notifications' })
     await expect(all).toBePartiallyChecked()

@@ -1,0 +1,223 @@
+/*
+ * Select: Figma Keel, component set "Select" (Select page, node 10928:123), with its private ".OptionPopup"
+ * (node 10928:400) and ".Option" (node 10928:328).
+ * Label, input and helper or error text stack with spacing/1x between them, like TextField. While open, the
+ * options float spacing/1x below the input, over what follows.
+ */
+.keel-select {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--keel-spacing-1x);
+  /* Figma's component is a fixed 328px wide; in code the Select fills its container instead. */
+  width: 100%;
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+}
+
+/* Code only: holds the input, and the hidden native select that sits over it (so the browser's "choose an
+   option" message points at the input). */
+.keel-select__field {
+  position: relative;
+  width: 100%;
+}
+
+/* Code only: the native select that takes part in forms (see Select.tsx). Invisible and unclickable, but not
+   display: none, which would stop the browser checking it. */
+.keel-select__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Figma "Input": a 1px border that counts toward the size (so the Select is 46px tall), padding of
+   spacing/3x (top and bottom) and spacing/2x (sides), and the text and chevron spacing/2x apart. */
+.keel-select__input {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--keel-spacing-2x);
+  width: 100%;
+  margin: 0;
+  padding: var(--keel-spacing-3x) var(--keel-spacing-2x);
+  border: var(--keel-border-width-sm) solid var(--keel-color-border-default);
+  border-radius: var(--keel-border-radius-lg);
+  background: transparent;
+  color: var(--keel-color-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--keel-motion-duration-1),
+    transform var(--keel-motion-duration-1);
+}
+
+/* Figma "Input Text": Typography/Body/Medium in text/primary, one line, cut off with an ellipsis when too long.
+   With Populated = false it's empty, and the chevron keeps the input's height. */
+.keel-select__value {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  /* Text style "Typography/Body/Medium". */
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+}
+
+.keel-select__chevron {
+  flex: none;
+}
+
+/* Figma "Helper Text" (description) and "Error Text": Typography/Body/XSmall. */
+.keel-select__description,
+.keel-select__error {
+  margin: 0;
+  /* Text style "Typography/Body/XSmall". */
+  font-size: var(--keel-typography-font-size-12);
+  line-height: var(--keel-typography-line-height-16);
+}
+.keel-select__description {
+  color: var(--keel-color-text-secondary);
+}
+.keel-select__error {
+  color: var(--keel-color-text-danger);
+}
+
+/* State = hover and active: the input fills with surface/page-hover (Figma draws both the same). With
+   error = true, Figma keeps the error look on hover and press. While open (open = true is drawn only with
+   State = default), the input has no hover, press or focus look: only the options do. */
+.keel-select:not(.keel-select--disabled):not(.keel-select--error):not(.keel-select--open) .keel-select__input:hover,
+.keel-select:not(.keel-select--disabled):not(.keel-select--error):not(.keel-select--open) .keel-select__input:active {
+  background: var(--keel-color-surface-page-hover);
+}
+
+/* State = active: pressing also scales the input down to interactive/active/scale-3, as Button does. Code only
+   (Figma can't bind a variable to scale), off for reduced motion. */
+.keel-select:not(.keel-select--disabled):not(.keel-select--open) .keel-select__input:active {
+  transform: scale(var(--keel-interactive-active-scale-3));
+}
+@media (prefers-reduced-motion: reduce) {
+  .keel-select:not(.keel-select--disabled):not(.keel-select--open) .keel-select__input:active {
+    transform: none;
+  }
+}
+
+/* State = focused: Figma "Focus Ring" sits interactive/focus-ring/offset (2px) outside the input, with a stroke
+   of interactive/focus-ring/width in border/focus and corners of interactive/focus-ring/radius/lg
+   (radius/lg + offset = 10px), which the browser draws itself from the input's radius plus the offset.
+   With error = true, Figma draws the same ring around the danger border. Not while open (see above). */
+.keel-select:not(.keel-select--open) .keel-select__input:focus-visible {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}
+.keel-select--open .keel-select__input:focus-visible {
+  outline: none;
+}
+
+/* error = true: surface/danger-subtle fill, border/danger stroke and text/danger input text. Unlike TextField,
+   Figma draws no circle-alert icon: the chevron stays. open = true with error = true keeps this look. */
+.keel-select--error .keel-select__input {
+  border-color: var(--keel-color-border-danger);
+  background: var(--keel-color-surface-danger-subtle);
+  color: var(--keel-color-text-danger);
+}
+
+/* disabled = true (drawn only with State = default, error = false): only the input is at layer opacity
+   interactive/disabled (Figma binds the Input frame's opacity to it); the label and helper text keep full
+   opacity. No hover or press (the :not() selectors above). */
+.keel-select--disabled .keel-select__input {
+  opacity: var(--keel-interactive-disabled);
+  cursor: not-allowed;
+}
+
+/* Figma ".OptionPopup": surface/card fill, border/default stroke of border/width/sm, radius/lg corners, padding
+   spacing/1x and effect style Shadow/sm. Figma places it 4px (spacing/1x) under the input and as wide as it. Code
+   only: it's a popover in the browser's top layer, placed by Select.tsx (fixed, below the input, or above it when
+   there's no room below), so no parent clips it and nothing covers it. The browser's own popover styles (centred,
+   with a border and padding) are reset here.
+   Figma's stroke sits inside the frame without taking room (the options are spacing/1x from its edge), so it's
+   an inset shadow, as on Card, listed before the Shadow/sm drop shadow. */
+.keel-select__popup {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--keel-spacing-1x);
+  border: none;
+  border-radius: var(--keel-border-radius-lg);
+  overflow: visible;
+  background: var(--keel-color-surface-card);
+  color: inherit;
+  box-shadow:
+    inset 0 0 0 var(--keel-border-width-sm) var(--keel-color-border-default),
+    var(--keel-shadow-sm);
+}
+
+/* Figma "Options" slot: options spacing/2x apart, up to Figma's max height of 240px, then the list scrolls
+   (code only: Figma clips it). A scrolling list would clip the focus ring, which sits outside the option, so
+   the list gets room for it (ring width + offset) on every side, taken back with a negative margin: the
+   options stay where Figma puts them. */
+.keel-select__options {
+  --keel-select-ring-room: calc(var(--keel-interactive-focus-ring-width) + var(--keel-interactive-focus-ring-offset));
+  display: flex;
+  flex-direction: column;
+  gap: var(--keel-spacing-2x);
+  /* content-box, so the 240px is the options' own height, as in Figma, and the ring room comes on top. */
+  box-sizing: content-box;
+  max-height: 240px;
+  margin: calc(-1 * var(--keel-select-ring-room));
+  padding: var(--keel-select-ring-room);
+  overflow-y: auto;
+  list-style: none;
+}
+
+/* Figma ".Option": padding spacing/2x (top and bottom) and spacing/1x (sides), radius/lg corners, the label and
+   check spacing/2x apart. */
+.keel-select__option {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--keel-spacing-2x);
+  padding: var(--keel-spacing-2x) var(--keel-spacing-1x);
+  border-radius: var(--keel-border-radius-lg);
+  color: var(--keel-color-text-primary);
+  cursor: pointer;
+}
+
+/* Figma "Label" on .Option: Typography/Body/Medium in text/primary, one line, cut off with an ellipsis. */
+.keel-select__option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  /* Text style "Typography/Body/Medium". */
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+}
+
+/* selected = true: Icon/check (medium, 20px) after the label. */
+.keel-select__check {
+  flex: none;
+}
+
+/* .Option State = hover: surface/page-hover fill. Options have no active (pressed) state and no press scale: the
+   design leaves it out because they sit inside the popup. */
+.keel-select__option:hover {
+  background: var(--keel-color-surface-page-hover);
+}
+
+/* .Option State = focused: the highlighted option, the one Enter chooses (focus itself stays on the input, so
+   this is a class, not :focus-visible). Figma's "Focus Ring": interactive/focus-ring/offset outside the option,
+   interactive/focus-ring/width in border/focus. */
+.keel-select__option--focused {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}

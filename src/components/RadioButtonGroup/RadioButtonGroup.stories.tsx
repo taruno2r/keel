@@ -79,6 +79,13 @@ type Story = StoryObj<typeof meta>
 /** Figma gap = default (16px), error = false, with three unchecked RadioButton instances in its RadioButton Items
  * slot, as Figma draws it. Its test doesn't pick anything, so you can try `error` and the other controls on it. */
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement }) => {
     const group = canvas.getByRole('radiogroup', { name: 'Delivery' })
     await expect(getComputedStyle(group).rowGap).toBe('16px')
@@ -94,6 +101,13 @@ export const Default: Story = {
 export const Picking: Story = {
   name: 'Picking an option',
   args: { defaultValue: 'standard' },
+  tags: ['!test'],
+}
+
+/** Test for Picking, hidden from the sidebar and docs: opening Picking leaves it untouched. */
+export const PickingTest: Story = {
+  ...Picking,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     const standard = canvas.getByRole('radio', { name: 'Standard delivery' })
     const express = canvas.getByRole('radio', { name: 'Express delivery' })
@@ -116,6 +130,13 @@ export const Keyboard: Story = {
     </>
   ),
   args: { defaultValue: 'express' },
+  tags: ['!test'],
+}
+
+/** Test for Keyboard, hidden from the sidebar and docs: opening Keyboard leaves it untouched. */
+export const KeyboardTest: Story = {
+  ...Keyboard,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     await userEvent.tab()
     await expect(canvas.getByRole('radio', { name: 'Express delivery' })).toHaveFocus()
@@ -147,6 +168,13 @@ export const Controlled: Story = {
       </>
     )
   },
+  tags: ['!test'],
+}
+
+/** Test for Controlled, hidden from the sidebar and docs: opening Controlled leaves it untouched. */
+export const ControlledTest: Story = {
+  ...Controlled,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('radio', { name: 'Pick up in store' })).toBeChecked()
     await userEvent.click(canvas.getByText('Standard delivery'))
@@ -159,6 +187,13 @@ export const Controlled: Story = {
 export const CustomGap: Story = {
   name: 'Custom gap',
   args: { gap: 'custom', customGap: '6x' },
+  tags: ['!test'],
+}
+
+/** Test for CustomGap, hidden from the sidebar and docs: opening CustomGap leaves it untouched. */
+export const CustomGapTest: Story = {
+  ...CustomGap,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(getComputedStyle(canvas.getByRole('radiogroup')).rowGap).toBe('24px')
   },
@@ -168,6 +203,13 @@ export const CustomGap: Story = {
 export const CustomGapTight: Story = {
   name: 'Custom gap, tight',
   args: { gap: 'custom', customGap: '2x' },
+  tags: ['!test'],
+}
+
+/** Test for CustomGapTight, hidden from the sidebar and docs: opening CustomGapTight leaves it untouched. */
+export const CustomGapTightTest: Story = {
+  ...CustomGapTight,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(getComputedStyle(canvas.getByRole('radiogroup')).rowGap).toBe('8px')
   },
@@ -188,6 +230,13 @@ export const LabelledByHeading: Story = {
       </>
     ),
   ],
+  tags: ['!test'],
+}
+
+/** Test for LabelledByHeading, hidden from the sidebar and docs: opening LabelledByHeading leaves it untouched. */
+export const LabelledByHeadingTest: Story = {
+  ...LabelledByHeading,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('radiogroup', { name: 'How should we deliver your order?' })).toBeInTheDocument()
   },
@@ -204,6 +253,13 @@ const ErrorRender: Story['render'] = function Render(args) {
 export const ErrorState: Story = {
   name: 'Error',
   render: ErrorRender,
+  tags: ['!test'],
+}
+
+/** Test for ErrorState, hidden from the sidebar and docs: opening ErrorState leaves it untouched. */
+export const ErrorStateTest: Story = {
+  ...ErrorState,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('radiogroup')).toHaveAttribute('aria-invalid', 'true')
     for (const radio of canvas.getAllByRole('radio')) await expect(radio).toHaveAttribute('aria-invalid', 'true')
@@ -215,6 +271,13 @@ export const ErrorState: Story = {
 export const ErrorThenPicked: Story = {
   name: 'Error, then picked',
   render: ErrorRender,
+  tags: ['!test'],
+}
+
+/** Test for ErrorThenPicked, hidden from the sidebar and docs: opening ErrorThenPicked leaves it untouched. */
+export const ErrorThenPickedTest: Story = {
+  ...ErrorThenPicked,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement }) => {
     const colour = (token: string) => {
       const probe = document.createElement('span')

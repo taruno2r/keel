@@ -101,6 +101,13 @@ export const Loading: Story = {
       <Button {...args} variant="danger" />
     </div>
   ),
+  tags: ['!test'],
+}
+
+/** Test for Loading, hidden from the sidebar and docs: opening Loading leaves it untouched. */
+export const LoadingTest: Story = {
+  ...Loading,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement, args }) => {
     const buttons = canvas.getAllByRole('button', { name: 'Save' })
     await expect(buttons).toHaveLength(4)
@@ -139,6 +146,13 @@ export const LoadingSizes: Story = {
       <Button {...args} size="large" />
     </div>
   ),
+  tags: ['!test'],
+}
+
+/** Test for LoadingSizes, hidden from the sidebar and docs: opening LoadingSizes leaves it untouched. */
+export const LoadingSizesTest: Story = {
+  ...LoadingSizes,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvasElement }) => {
     const sizes = [...canvasElement.querySelectorAll('.keel-spinner')].map((s) => s.getBoundingClientRect().width)
     await expect(sizes).toEqual([12, 16, 20])
@@ -149,6 +163,13 @@ export const LoadingSizes: Story = {
 export const FixedWidth: Story = {
   name: 'Fixed width',
   args: { width: 240, children: 'Continue' },
+  tags: ['!test'],
+}
+
+/** Test for FixedWidth, hidden from the sidebar and docs: opening FixedWidth leaves it untouched. */
+export const FixedWidthTest: Story = {
+  ...FixedWidth,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button').getBoundingClientRect().width).toBe(240)
   },
@@ -165,6 +186,13 @@ export const FullWidth: Story = {
       </div>
     ),
   ],
+  tags: ['!test'],
+}
+
+/** Test for FullWidth, hidden from the sidebar and docs: opening FullWidth leaves it untouched. */
+export const FullWidthTest: Story = {
+  ...FullWidth,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button').getBoundingClientRect().width).toBe(328)
   },
@@ -184,6 +212,13 @@ export const WidthLimits: Story = {
       </Button>
     </div>
   ),
+  tags: ['!test'],
+}
+
+/** Test for WidthLimits, hidden from the sidebar and docs: opening WidthLimits leaves it untouched. */
+export const WidthLimitsTest: Story = {
+  ...WidthLimits,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     const [narrow, truncated] = canvas.getAllByRole('button')
     await expect(narrow.getBoundingClientRect().width).toBe(44)

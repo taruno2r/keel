@@ -72,6 +72,13 @@ type Story = StoryObj<typeof meta>
 /** Figma gap = default (16px), error = false, with three unchecked Checkbox instances in its Checkbox Items slot, as
  * Figma draws it. Its test doesn't check anything, so you can try `error` and the other controls on it. */
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement }) => {
     const group = canvasElement.querySelector('.keel-checkbox-group') as HTMLElement
     await expect(getComputedStyle(group).rowGap).toBe('16px')
@@ -83,6 +90,13 @@ export const Default: Story = {
 /** Code only: each checkbox in the group toggles on its own, so any number can be checked. */
 export const Checking: Story = {
   name: 'Checking options',
+  tags: ['!test'],
+}
+
+/** Test for Checking, hidden from the sidebar and docs: opening Checking leaves it untouched. */
+export const CheckingTest: Story = {
+  ...Checking,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByText('Comments'))
     await userEvent.click(canvas.getByText('Mentions'))
@@ -96,6 +110,13 @@ export const Checking: Story = {
 export const CustomGap: Story = {
   name: 'Custom gap',
   args: { gap: 'custom', customGap: '6x' },
+  tags: ['!test'],
+}
+
+/** Test for CustomGap, hidden from the sidebar and docs: opening CustomGap leaves it untouched. */
+export const CustomGapTest: Story = {
+  ...CustomGap,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvasElement }) => {
     const group = canvasElement.querySelector('.keel-checkbox-group') as HTMLElement
     await expect(getComputedStyle(group).rowGap).toBe('24px')
@@ -106,6 +127,13 @@ export const CustomGap: Story = {
 export const CustomGapTight: Story = {
   name: 'Custom gap, tight',
   args: { gap: 'custom', customGap: '2x' },
+  tags: ['!test'],
+}
+
+/** Test for CustomGapTight, hidden from the sidebar and docs: opening CustomGapTight leaves it untouched. */
+export const CustomGapTightTest: Story = {
+  ...CustomGapTight,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvasElement }) => {
     const group = canvasElement.querySelector('.keel-checkbox-group') as HTMLElement
     await expect(getComputedStyle(group).rowGap).toBe('8px')
@@ -127,6 +155,13 @@ export const LabelledByHeading: Story = {
       </>
     ),
   ],
+  tags: ['!test'],
+}
+
+/** Test for LabelledByHeading, hidden from the sidebar and docs: opening LabelledByHeading leaves it untouched. */
+export const LabelledByHeadingTest: Story = {
+  ...LabelledByHeading,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('group', { name: 'What should we email you about?' })).toBeInTheDocument()
   },
@@ -164,6 +199,13 @@ export const ErrorState: Story = {
   name: 'Error',
   args: errorArgs,
   render: ErrorRender,
+  tags: ['!test'],
+}
+
+/** Test for ErrorState, hidden from the sidebar and docs: opening ErrorState leaves it untouched. */
+export const ErrorStateTest: Story = {
+  ...ErrorState,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     for (const box of canvas.getAllByRole('checkbox')) await expect(box).toHaveAttribute('aria-invalid', 'true')
   },
@@ -175,6 +217,13 @@ export const ErrorThenChecked: Story = {
   name: 'Error, then checked',
   args: errorArgs,
   render: ErrorRender,
+  tags: ['!test'],
+}
+
+/** Test for ErrorThenChecked, hidden from the sidebar and docs: opening ErrorThenChecked leaves it untouched. */
+export const ErrorThenCheckedTest: Story = {
+  ...ErrorThenChecked,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement }) => {
     const probe = document.createElement('span')
     probe.style.color = 'var(--keel-color-border-danger)'

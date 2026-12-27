@@ -374,6 +374,47 @@
         "onChange": "Called with the picked radio button's value. Behaviour, not a design property."
       }
     },
+    "Select": {
+      "properties": {
+        "Populated": {
+          "code": null,
+          "note": "Figma-only: whether the input shows inputText. In code it is whether an option is selected (value or defaultValue)."
+        },
+        "inputText": {
+          "code": null,
+          "note": "Figma-only: the text in the input. In code the input shows the selected option’s label."
+        },
+        "State": {
+          "code": null,
+          "note": "Hover, active and focused are browser states (:hover, :active, :focus-visible). Code also scales the input down on press, as Button does. While open, the input has none of them: only the options do (Figma draws open = true only with State = default)."
+        },
+        "description": {
+          "code": "description",
+          "note": "Figma’s boolean shows the description; in code, passing description text shows it."
+        },
+        "descriptionText": {
+          "code": "description",
+          "note": "The description text."
+        },
+        "error": {
+          "code": "error",
+          "note": "Figma’s error = true shows the error look; in code, passing error text shows it."
+        },
+        "errorText": {
+          "code": "error",
+          "note": "The error message."
+        }
+      },
+      "codeOnly": {
+        "options": "The options. In Figma they are the private .OptionPopup, whose Options slot holds .Option instances (max height 240px; code scrolls past it), so they have no property on Select. Each item is { value, label }: .Option’s label is the item’s label, and its selected is the Select’s value. .Option State: hover is :hover; focused is the option highlighted with the keyboard (aria-activedescendant, focus stays on the input). Code only: the popup opens in the browser’s top layer, so no parent clips it, and opens above the input when there’s no room below (Figma draws it below, spacing/1x away). Options have no active (pressed) state or press scale, by design.",
+        "value": "Which option is selected; in Figma you set Populated and inputText on Select, and selected on one .Option.",
+        "defaultValue": "Which option is selected at first, for a Select that manages itself (React’s uncontrolled form of value).",
+        "onChange": "Called with the chosen option’s value. Behaviour, not a design property.",
+        "defaultOpen": "Whether the options show at first (React’s uncontrolled form of open).",
+        "onOpenChange": "Called when the options open or close. Behaviour, not a design property.",
+        "name": "The form field name, so the selected value is sent with a form (through a hidden native select, which also makes required block an empty form). Not a design property."
+      }
+    },
     "Spinner": {
       "properties": {},
       "codeOnly": {

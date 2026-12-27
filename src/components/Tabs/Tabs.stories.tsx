@@ -40,6 +40,13 @@ type Story = StoryObj<typeof meta>
  * label in text/on-accent), the others aren't (no fill, text/primary). Hover or press an unselected tab for Figma's
  * hover and active looks; a selected tab doesn't change. */
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('tablist', { name: 'Project' })).toBeInTheDocument()
     await expect(canvas.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'true')
@@ -52,6 +59,13 @@ export const Default: Story = {
 /** Clicking a tab selects it, and `onChange` gets its value. */
 export const Selecting: Story = {
   name: 'Selecting a tab',
+  tags: ['!test'],
+}
+
+/** Test for Selecting, hidden from the sidebar and docs: opening Selecting leaves it untouched. */
+export const SelectingTest: Story = {
+  ...Selecting,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     await userEvent.click(canvas.getByRole('tab', { name: 'Files' }))
     await expect(canvas.getByRole('tab', { name: 'Files' })).toHaveAttribute('aria-selected', 'true')
@@ -72,6 +86,13 @@ export const Keyboard: Story = {
       </button>
     </>
   ),
+  tags: ['!test'],
+}
+
+/** Test for Keyboard, hidden from the sidebar and docs: opening Keyboard leaves it untouched. */
+export const KeyboardTest: Story = {
+  ...Keyboard,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     await userEvent.tab()
     await expect(canvas.getByRole('tab', { name: 'Files' })).toHaveFocus()
@@ -122,6 +143,13 @@ export const WithPanels: Story = {
       </div>
     )
   },
+  tags: ['!test'],
+}
+
+/** Test for WithPanels, hidden from the sidebar and docs: opening WithPanels leaves it untouched. */
+export const WithPanelsTest: Story = {
+  ...WithPanels,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('tabpanel', { name: 'Overview' })).toHaveTextContent('summary')
     await userEvent.click(canvas.getByRole('tab', { name: 'Settings' }))

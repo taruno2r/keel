@@ -34,6 +34,13 @@ type Story = StoryObj<typeof meta>
 /** Figma prevDisabled = true, nextDisabled = false: page 1 of 3 is current (surface/accent), so Prev is disabled.
  * The current page isn't a button. Hover or press another page for Figma's hover and active looks. */
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('navigation', { name: 'Pagination' })).toBeInTheDocument()
     await expect(canvas.queryByRole('button', { name: 'Page 1' })).toBeNull()
@@ -48,6 +55,13 @@ export const Default: Story = {
 export const MiddlePage: Story = {
   name: 'Middle page',
   args: { defaultPage: 2 },
+  tags: ['!test'],
+}
+
+/** Test for MiddlePage, hidden from the sidebar and docs: opening MiddlePage leaves it untouched. */
+export const MiddlePageTest: Story = {
+  ...MiddlePage,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Prev' })).toBeEnabled()
     await expect(canvas.getByRole('button', { name: 'Next' })).toBeEnabled()
@@ -58,6 +72,13 @@ export const MiddlePage: Story = {
 export const LastPage: Story = {
   name: 'Last page',
   args: { defaultPage: 3 },
+  tags: ['!test'],
+}
+
+/** Test for LastPage, hidden from the sidebar and docs: opening LastPage leaves it untouched. */
+export const LastPageTest: Story = {
+  ...LastPage,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Next' })).toBeDisabled()
   },
@@ -74,6 +95,13 @@ export const FivePages: Story = { name: 'Five pages', args: { pageCount: 5, defa
  * has no focus look and isn't in the Tab order. */
 export const ChangingPage: Story = {
   name: 'Changing page',
+  tags: ['!test'],
+}
+
+/** Test for ChangingPage, hidden from the sidebar and docs: opening ChangingPage leaves it untouched. */
+export const ChangingPageTest: Story = {
+  ...ChangingPage,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Page 2' }))
     await expect(args.onChange).toHaveBeenCalledWith(2)

@@ -34,6 +34,13 @@ type Story = StoryObj<typeof meta>
 
 /** Figma Spinner: 48×48px, icon/default, turning once a second (linear, per the Figma annotation). */
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement }) => {
     const status = canvas.getByRole('status')
     await expect(status).toHaveTextContent('Loading')
@@ -49,6 +56,13 @@ export const Default: Story = {
 export const CustomSize: Story = {
   name: 'Custom size',
   args: { size: 24 },
+  tags: ['!test'],
+}
+
+/** Test for CustomSize, hidden from the sidebar and docs: opening CustomSize leaves it untouched. */
+export const CustomSizeTest: Story = {
+  ...CustomSize,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvasElement }) => {
     const box = canvasElement.querySelector('.keel-spinner')!.getBoundingClientRect()
     await expect([box.width, box.height]).toEqual([24, 24])
@@ -59,6 +73,13 @@ export const CustomSize: Story = {
 export const MinimumSize: Story = {
   name: 'Minimum size',
   args: { size: 4 },
+  tags: ['!test'],
+}
+
+/** Test for MinimumSize, hidden from the sidebar and docs: opening MinimumSize leaves it untouched. */
+export const MinimumSizeTest: Story = {
+  ...MinimumSize,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvasElement }) => {
     const box = canvasElement.querySelector('.keel-spinner')!.getBoundingClientRect()
     await expect([box.width, box.height]).toEqual([12, 12])
@@ -76,6 +97,13 @@ export const WithMessage: Story = {
       <span>Saving changes…</span>
     </div>
   ),
+  tags: ['!test'],
+}
+
+/** Test for WithMessage, hidden from the sidebar and docs: opening WithMessage leaves it untouched. */
+export const WithMessageTest: Story = {
+  ...WithMessage,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('status')).toHaveTextContent('Saving changes…')
     await expect(canvasElement.querySelector('.keel-spinner')).toHaveAttribute('aria-hidden', 'true')
@@ -100,6 +128,13 @@ export const CustomColor: Story = {
       </div>
     ),
   ],
+  tags: ['!test'],
+}
+
+/** Test for CustomColor, hidden from the sidebar and docs: opening CustomColor leaves it untouched. */
+export const CustomColorTest: Story = {
+  ...CustomColor,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvasElement }) => {
     const probe = document.createElement('span')
     probe.style.color = 'var(--keel-color-icon-on-accent)'

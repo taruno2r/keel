@@ -33,6 +33,13 @@ type Story = StoryObj<typeof meta>
 /** Figma checked = false, State = default. Clicking it turns it on, and again turns it off. Hover or press it for
  * Figma's hover and active looks. */
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     const toggle = canvas.getByRole('switch', { name: 'Email notifications' })
     await expect(toggle).not.toBeChecked()
@@ -47,6 +54,13 @@ export const Default: Story = {
 /** Figma checked = true: surface/accent, knob on the right in element/on-accent. */
 export const On: Story = {
   args: { defaultChecked: true },
+  tags: ['!test'],
+}
+
+/** Test for On, hidden from the sidebar and docs: opening On leaves it untouched. */
+export const OnTest: Story = {
+  ...On,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch')).toBeChecked()
   },
@@ -55,6 +69,13 @@ export const On: Story = {
 /** Figma disabled = true, checked = false: the whole toggle at the interactive/disabled opacity; it can't be changed. */
 export const Disabled: Story = {
   args: { disabled: true },
+  tags: ['!test'],
+}
+
+/** Test for Disabled, hidden from the sidebar and docs: opening Disabled leaves it untouched. */
+export const DisabledTest: Story = {
+  ...Disabled,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     const toggle = canvas.getByRole('switch')
     await expect(toggle).toBeDisabled()
@@ -72,6 +93,13 @@ export const DisabledOn: Story = {
 
 /** Keyboard: Tab shows the focus ring (Figma State = focused), and Space turns it on or off. */
 export const Keyboard: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Keyboard, hidden from the sidebar and docs: opening Keyboard leaves it untouched. */
+export const KeyboardTest: Story = {
+  ...Keyboard,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     const toggle = canvas.getByRole('switch')
     await userEvent.tab()
@@ -92,6 +120,13 @@ export const WithALabel: Story = {
       <Label htmlFor="email-notifications" label="Email notifications" />
     </div>
   ),
+  tags: ['!test'],
+}
+
+/** Test for WithALabel, hidden from the sidebar and docs: opening WithALabel leaves it untouched. */
+export const WithALabelTest: Story = {
+  ...WithALabel,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     const toggle = canvas.getByRole('switch', { name: 'Email notifications' })
     await userEvent.click(canvas.getByText('Email notifications'))

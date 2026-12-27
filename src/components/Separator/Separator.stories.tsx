@@ -33,6 +33,13 @@ type Story = StoryObj<typeof meta>
 
 /** Figma Separator: a border/subtle line, border/width/sm (1px) thick, across the container. */
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement }) => {
     const separator = canvas.getByRole('separator')
     const probe = document.createElement('span')
@@ -56,6 +63,13 @@ export const BetweenSections: Story = {
       <p style={{ margin: 0 }}>Push notifications</p>
     </div>
   ),
+  tags: ['!test'],
+}
+
+/** Test for BetweenSections, hidden from the sidebar and docs: opening BetweenSections leaves it untouched. */
+export const BetweenSectionsTest: Story = {
+  ...BetweenSections,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('separator').getBoundingClientRect().height).toBe(1)
   },
@@ -64,6 +78,13 @@ export const BetweenSections: Story = {
 /** Code only: a purely visual line, hidden from screen readers with `aria-hidden`. */
 export const Decorative: Story = {
   args: { 'aria-hidden': true },
+  tags: ['!test'],
+}
+
+/** Test for Decorative, hidden from the sidebar and docs: opening Decorative leaves it untouched. */
+export const DecorativeTest: Story = {
+  ...Decorative,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole('separator')).toBeNull()
   },

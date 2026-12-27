@@ -35,6 +35,13 @@ type Story = StoryObj<typeof meta>
 /** Figma State = default: text/accent, underlined, in Body/Medium (Keel's base text). Hover it for Figma State = hover
  * (text/accent-hover), and press and hold for State = active (text/accent-hover, scaled to interactive/active/scale-3). */
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement, args }) => {
     const link = canvas.getByRole('link', { name: 'Read the privacy policy' })
     await expect(link).toHaveAttribute('href', '#privacy')
@@ -50,6 +57,13 @@ export const Default: Story = {
 
 /** Figma State = focused: Tab to the link for the focus ring (keyboard only, not on click). */
 export const Keyboard: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Keyboard, hidden from the sidebar and docs: opening Keyboard leaves it untouched. */
+export const KeyboardTest: Story = {
+  ...Keyboard,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await userEvent.tab()
     const link = canvas.getByRole('link')
@@ -85,6 +99,13 @@ export const InSmallText: Story = {
       Need help? <Link {...args}>Contact support</Link>
     </p>
   ),
+  tags: ['!test'],
+}
+
+/** Test for InSmallText, hidden from the sidebar and docs: opening InSmallText leaves it untouched. */
+export const InSmallTextTest: Story = {
+  ...InSmallText,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement }) => {
     const link = canvas.getByRole('link')
     await expect(getComputedStyle(link).fontSize).toBe(getComputedStyle(canvasElement.querySelector('p') as Element).fontSize)

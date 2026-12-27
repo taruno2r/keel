@@ -30,6 +30,13 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByText('Label').tagName).toBe('LABEL')
   },
@@ -38,6 +45,13 @@ export const Default: Story = {
 /** Figma required = true: the required symbol (*) in text/warning. */
 export const Required: Story = {
   args: { required: true },
+  tags: ['!test'],
+}
+
+/** Test for Required, hidden from the sidebar and docs: opening Required leaves it untouched. */
+export const RequiredTest: Story = {
+  ...Required,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvasElement }) => {
     // The * is visual only; screen readers hear the label text alone.
     const symbol = canvasElement.querySelector('.keel-label__required')!
@@ -50,7 +64,6 @@ export const Required: Story = {
  * named by it. Kept out of the manifest: the plain <input> is only here to test the link, and agents should pair a
 label with a Keel field (TextField and TextArea already include one). */
 export const WithField: Story = {
-  tags: ['!manifest'],
   args: { label: 'Email address', htmlFor: 'label-story-email' },
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--keel-spacing-1x)' }}>
@@ -58,6 +71,13 @@ export const WithField: Story = {
       <input id="label-story-email" type="email" />
     </div>
   ),
+  tags: ['!manifest', '!test'],
+}
+
+/** Test for WithField, hidden from the sidebar and docs: opening WithField leaves it untouched. */
+export const WithFieldTest: Story = {
+  ...WithField,
+  tags: ['!manifest', '!dev', '!autodocs'],
   play: async ({ canvas, args }) => {
     const field = canvas.getByRole('textbox', { name: args.label })
     await userEvent.click(canvas.getByText(args.label))

@@ -48,6 +48,13 @@ type Story = StoryObj<typeof meta>
 
 /** Figma State = default, checked = false. Clicking the label picks it; clicking again leaves it picked. */
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     const radio = canvas.getByRole('radio', { name: 'Standard delivery' })
     await expect(radio).not.toBeChecked()
@@ -62,6 +69,13 @@ export const Default: Story = {
 /** Figma checked = true. */
 export const Checked: Story = {
   args: { defaultChecked: true },
+  tags: ['!test'],
+}
+
+/** Test for Checked, hidden from the sidebar and docs: opening Checked leaves it untouched. */
+export const CheckedTest: Story = {
+  ...Checked,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('radio')).toBeChecked()
   },
@@ -71,6 +85,13 @@ export const Checked: Story = {
 export const ErrorState: Story = {
   name: 'Error',
   args: { error: true },
+  tags: ['!test'],
+}
+
+/** Test for ErrorState, hidden from the sidebar and docs: opening ErrorState leaves it untouched. */
+export const ErrorStateTest: Story = {
+  ...ErrorState,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole('radio')).toHaveAttribute('aria-invalid', 'true')
     // The ring is border/danger: resolve the token on a probe element and compare.
@@ -99,6 +120,13 @@ export const ErrorChecked: Story = {
 /** Figma disabled = true: the circle at the interactive/disabled opacity; it can't be focused or picked. */
 export const Disabled: Story = {
   args: { disabled: true },
+  tags: ['!test'],
+}
+
+/** Test for Disabled, hidden from the sidebar and docs: opening Disabled leaves it untouched. */
+export const DisabledTest: Story = {
+  ...Disabled,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas, args }) => {
     const radio = canvas.getByRole('radio')
     await expect(radio).toBeDisabled()

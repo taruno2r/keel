@@ -39,6 +39,13 @@ type Story = StoryObj<typeof meta>
  * and the current page (currentPage = true, text/primary). Hover or press a link for Figma's hover and active
  * looks; press Tab for the focused look. */
 export const Default: Story = {
+  tags: ['!test'],
+}
+
+/** Test for Default, hidden from the sidebar and docs: opening Default leaves it untouched. */
+export const DefaultTest: Story = {
+  ...Default,
+  tags: ['!dev', '!autodocs', '!manifest'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument()
     await expect(canvas.getAllByRole('listitem')).toHaveLength(3)

@@ -1,5 +1,5 @@
 // Runs INSIDE Figma via the Figma MCP `use_figma` tool (Plugin API), read-only.
-// Returns { snapshot, fingerprint }: `snapshot` is written verbatim to
+// Returns { snapshot, fingerprint }: the variables and the effect styles (shadows). `snapshot` is written verbatim to
 // src/tokens/figma/variables.json; `fingerprint` must equal
 // `node scripts/fingerprint.mjs` afterwards (same algorithm as scripts/fingerprint.mjs).
 // Used by the /sync-tokens skill (.claude/skills/sync-tokens/SKILL.md).
@@ -44,11 +44,37 @@ for (const c of collections) {
   snapshot.collections.push({ name: c.name, modes, variables });
 }
 
+// Effect styles (shadows). Each effect keeps its raw values and the variables bound to its fields, so code can
+// build the shadow from tokens. Unknown effect types are exported as they are; scripts/build-tokens.mjs decides.
+snapshot.effectStyles = [];
+for (const st of await figma.getLocalEffectStylesAsync()) {
+  const effects = st.effects.map((e) => {
+    const out = { type: e.type, visible: e.visible };
+    if (e.offset) out.offset = { x: e.offset.x, y: e.offset.y };
+    if (e.radius !== undefined) out.radius = e.radius;
+    if (e.spread !== undefined) out.spread = e.spread;
+    if (e.color) out.color = hex(e.color);
+    if (e.blendMode) out.blendMode = e.blendMode;
+    const bound = {};
+    for (const [k, a] of Object.entries(e.boundVariables || {})) {
+      if (nameById[a.id]) bound[k] = nameById[a.id];
+      else problems.push(`Effect style ${st.name} binds ${k} to a variable that is not in the file's collections: ${a.id}`);
+    }
+    if (Object.keys(bound).length) out.bound = bound;
+    return out;
+  });
+  const entry = { name: st.name, effects };
+  if (st.description) entry.description = st.description;
+  snapshot.effectStyles.push(entry);
+}
+
 // Fingerprint: keep identical to scripts/fingerprint.mjs
 const lines = [];
 for (const c of snapshot.collections)
   for (const v of c.variables)
     lines.push(`${c.name}|${v.name}|${v.type}|` + c.modes.map((m) => { const e = v.values[m]; return m + '=' + (e.alias ? '@' + e.alias + (e.opacity != null ? '~' + e.opacity : '') : e.value); }).join(';'));
+for (const st of snapshot.effectStyles)
+  lines.push(`style|${st.name}|` + st.effects.map((e) => [e.type, e.visible, e.offset ? e.offset.x + ',' + e.offset.y : '', e.radius ?? '', e.spread ?? '', e.color ?? '', e.blendMode ?? '', Object.entries(e.bound || {}).sort().map(([k, v]) => k + '=@' + v).join(',')].join(':')).join(';'));
 lines.sort();
 const s = lines.join('\n');
 let h = 2166136261;

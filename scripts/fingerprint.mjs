@@ -1,6 +1,7 @@
-// Order-independent fingerprint of a variables snapshot. The same algorithm runs
-// inside Figma (scripts/figma/export-variables.js), so equal fingerprints mean the
-// snapshot in the repo exactly matches the variables in the Figma file.
+// Order-independent fingerprint of a variables snapshot (variables and effect styles). The same
+// algorithm runs inside Figma (scripts/figma/export-variables.js), so equal fingerprints mean the
+// snapshot in the repo exactly matches the variables and effect styles in the Figma file.
+// `count` is variables plus effect styles.
 export function fingerprint(snapshot) {
   const lines = [];
   for (const c of snapshot.collections)
@@ -9,6 +10,8 @@ export function fingerprint(snapshot) {
         `${c.name}|${v.name}|${v.type}|` +
           c.modes.map((m) => { const e = v.values[m]; return m + '=' + (e.alias ? '@' + e.alias + (e.opacity != null ? '~' + e.opacity : '') : e.value); }).join(';'),
       );
+  for (const st of snapshot.effectStyles ?? [])
+    lines.push(`style|${st.name}|` + st.effects.map((e) => [e.type, e.visible, e.offset ? e.offset.x + ',' + e.offset.y : '', e.radius ?? '', e.spread ?? '', e.color ?? '', e.blendMode ?? '', Object.entries(e.bound || {}).sort().map(([k, v]) => k + '=@' + v).join(',')].join(':')).join(';'));
   lines.sort();
   const s = lines.join('\n');
   let h = 2166136261;

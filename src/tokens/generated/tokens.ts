@@ -1918,6 +1918,24 @@ export const tokens: Token[] = [
   },
   {
     "collection": "Accent",
+    "figmaName": "keel-color/shadow/default",
+    "cssVar": "--keel-color-shadow-default",
+    "type": "COLOR",
+    "values": {
+      "default": {
+        "alias": "--keel-color-slate-950",
+        "figmaAlias": "keel-color/slate/950",
+        "opacity": 12
+      },
+      "indigo": {
+        "alias": "--keel-color-slate-950",
+        "figmaAlias": "keel-color/slate/950",
+        "opacity": 12
+      }
+    }
+  },
+  {
+    "collection": "Accent",
     "figmaName": "keel-color/slider/track",
     "cssVar": "--keel-color-slider-track",
     "type": "COLOR",
@@ -2696,5 +2714,103 @@ export const tokens: Token[] = [
         "value": "300ms"
       }
     }
+  },
+  {
+    "collection": "Shadow",
+    "figmaName": "keel-shadow/lg/blur",
+    "cssVar": "--keel-shadow-lg-blur",
+    "type": "FLOAT",
+    "values": {
+      "value": {
+        "alias": "--keel-scale-24",
+        "figmaAlias": "keel-scale/24"
+      }
+    }
+  },
+  {
+    "collection": "Shadow",
+    "figmaName": "keel-shadow/lg/y",
+    "cssVar": "--keel-shadow-lg-y",
+    "type": "FLOAT",
+    "values": {
+      "value": {
+        "alias": "--keel-scale-12",
+        "figmaAlias": "keel-scale/12"
+      }
+    }
+  },
+  {
+    "collection": "Shadow",
+    "figmaName": "keel-shadow/md/blur",
+    "cssVar": "--keel-shadow-md-blur",
+    "type": "FLOAT",
+    "values": {
+      "value": {
+        "alias": "--keel-scale-8",
+        "figmaAlias": "keel-scale/8"
+      }
+    }
+  },
+  {
+    "collection": "Shadow",
+    "figmaName": "keel-shadow/md/y",
+    "cssVar": "--keel-shadow-md-y",
+    "type": "FLOAT",
+    "values": {
+      "value": {
+        "alias": "--keel-scale-4",
+        "figmaAlias": "keel-scale/4"
+      }
+    }
+  },
+  {
+    "collection": "Shadow",
+    "figmaName": "keel-shadow/sm/blur",
+    "cssVar": "--keel-shadow-sm-blur",
+    "type": "FLOAT",
+    "values": {
+      "value": {
+        "alias": "--keel-scale-2",
+        "figmaAlias": "keel-scale/2"
+      }
+    }
+  },
+  {
+    "collection": "Shadow",
+    "figmaName": "keel-shadow/sm/y",
+    "cssVar": "--keel-shadow-sm-y",
+    "type": "FLOAT",
+    "values": {
+      "value": {
+        "alias": "--keel-scale-1",
+        "figmaAlias": "keel-scale/1"
+      }
+    }
+  }
+]
+
+/** Figma effect styles (shadows), each as one CSS box-shadow value. */
+export interface EffectStyle {
+  figmaName: string
+  cssVar: string
+  value: string
+  description?: string
+}
+
+export const effectStyles: EffectStyle[] = [
+  {
+    "figmaName": "Shadow/sm",
+    "cssVar": "--keel-shadow-sm",
+    "value": "0 var(--keel-shadow-sm-y) var(--keel-shadow-sm-blur) 0 var(--keel-color-shadow-default)"
+  },
+  {
+    "figmaName": "Shadow/md",
+    "cssVar": "--keel-shadow-md",
+    "value": "0 var(--keel-shadow-md-y) var(--keel-shadow-md-blur) 0 var(--keel-color-shadow-default)"
+  },
+  {
+    "figmaName": "Shadow/lg",
+    "cssVar": "--keel-shadow-lg",
+    "value": "0 var(--keel-shadow-lg-y) var(--keel-shadow-lg-blur) 0 var(--keel-color-shadow-default)"
   }
 ]

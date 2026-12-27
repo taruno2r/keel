@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-26T09:20:31.330Z"
+    "exportedAt": "2026-12-27T15:32:54.118Z"
   },
   "components": [
     {
@@ -1034,6 +1034,108 @@
         "gap=custom, error=true",
         "gap=default, error=false",
         "gap=default, error=true"
+      ]
+    },
+    {
+      "name": "Select",
+      "page": "Select",
+      "nodeId": "10928:123",
+      "key": "5d968aa81a22215c4472dc810900615c8a2e97a1",
+      "properties": [
+        {
+          "name": "Populated",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "State",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "hover",
+            "active",
+            "focused"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "description",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "descriptionText",
+          "type": "TEXT",
+          "default": "Description Text"
+        },
+        {
+          "name": "disabled",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "error",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "errorText",
+          "type": "TEXT",
+          "default": "Error Text"
+        },
+        {
+          "name": "inputText",
+          "type": "TEXT",
+          "default": "Input Text"
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "nested": "Label",
+          "default": "Label"
+        },
+        {
+          "name": "open",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "required",
+          "type": "BOOLEAN",
+          "nested": "Label",
+          "default": false
+        },
+        {
+          "name": "showLabel",
+          "type": "BOOLEAN",
+          "default": true
+        }
+      ],
+      "description": "Use a select to let people choose one option from a list, like a country or a time zone, when there are too many options to show at once. For two to five options, use radio buttons instead, so people can see them all. Always give it a clear label. Use description for a hint, and error to explain what’s wrong and how to fix it.",
+      "variants": [
+        "State=active, open=false, disabled=false, error=false",
+        "State=active, open=false, disabled=false, error=true",
+        "State=default, open=false, disabled=false, error=false",
+        "State=default, open=false, disabled=false, error=true",
+        "State=default, open=false, disabled=true, error=false",
+        "State=default, open=true, disabled=false, error=false",
+        "State=default, open=true, disabled=false, error=true",
+        "State=focused, open=false, disabled=false, error=false",
+        "State=focused, open=false, disabled=false, error=true",
+        "State=hover, open=false, disabled=false, error=false",
+        "State=hover, open=false, disabled=false, error=true"
       ]
     },
     {

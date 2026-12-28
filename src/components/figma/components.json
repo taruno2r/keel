@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-27T15:32:54.118Z"
+    "exportedAt": "2026-12-28T06:35:08.311Z"
   },
   "components": [
     {
@@ -504,7 +504,41 @@
           "default": "©2026 Keel"
         }
       ],
-      "description": "Use the footer at the bottom of every page, for the copyright and up to five links to pages people look for at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. For the main way around the product, use the navigation instead."
+      "description": "Use the footer at the bottom of every page, for the copyright and up to five links to pages people look for at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. For the main way around the product, use the header instead."
+    },
+    {
+      "name": "Header",
+      "page": "Header",
+      "nodeId": "10933:1359",
+      "key": "5e9a00763b60315c2714a08107a170e953522de8",
+      "properties": [
+        {
+          "name": "Logo",
+          "type": "SLOT"
+        },
+        {
+          "name": "Navigation Links",
+          "type": "SLOT",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "name": "Other Actions",
+          "type": "SLOT",
+          "max": 4
+        },
+        {
+          "name": "showActions",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "showLogo",
+          "type": "BOOLEAN",
+          "default": true
+        }
+      ],
+      "description": "Use the header at the top of every page, for the Logo, Navigation Links to the main pages of the site and up to 4 Other Actions, like Home, Work and Writing with a contact button. Use 1 to 4 links with labels of a word or two, and mark the page people are on with currentPage. The logo goes back to the home page. For links at the end of the page, like Privacy and Terms, use the footer instead; to move between sections of the same page, use tabs."
     },
     {
       "name": "Icon",

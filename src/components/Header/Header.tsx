@@ -1,0 +1,98 @@
+import type { HTMLAttributes, ReactNode } from 'react'
+import { Separator } from '../Separator'
+import './Header.css'
+
+/** One link in the header: Figma's private `.HeaderLink`, placed in the `Navigation Links` slot. */
+export interface HeaderLinkItem {
+  /** Figma `label` on `.HeaderLink`: the page's name, a word or two, like “Work”. */
+  label: string
+  /** Code only: where the link goes. Figma draws the look, not the link target. */
+  href: string
+  /**
+   * Figma `currentPage` on `.HeaderLink`: the page people are on. Its label is bold, and screen readers hear
+   * it as the current page (`aria-current="page"`). Set it on one link at most.
+   */
+  currentPage?: boolean
+}
+
+/**
+ * `...rest` goes to the `<header>`. `children` is left out: the content comes from `logo`, `links` and
+ * `actions`. Figma's `showLogo` and `showActions` aren't props: leave out `logo` or `actions` instead.
+ */
+export interface HeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+  /**
+   * Figma `Logo` (a slot): the logo or site name at the start, like an `<img>` or an SVG. It links to
+   * `logoHref`. Give it an accessible name, like the `<img>`'s `alt`, or set `logoLabel`. Leave it out for no
+   * logo (Figma `showLogo` off).
+   */
+  logo?: ReactNode
+  /** Code only: where the logo links to. Defaults to `/`, the home page (Figma annotation). */
+  logoHref?: string
+  /**
+   * Code only: the logo link's accessible name, like “Keel home”, for a logo that has none of its own (an SVG
+   * without a title). Not visible.
+   */
+  logoLabel?: string
+  /**
+   * Figma `Navigation Links` (a slot for 1 to 4 `.HeaderLink`): the main pages, in order. Mark the page people
+   * are on with `currentPage`. Code doesn't enforce the 1 to 4 limit.
+   */
+  links: HeaderLinkItem[]
+  /**
+   * Figma `Other Actions` (a slot for up to 4 Button and IconButton): actions at the end, like contact or
+   * share buttons. Leave it out for none (Figma `showActions` off). Code doesn't enforce the limit of 4.
+   */
+  actions?: ReactNode
+  /** Code only: the links' name for screen readers (a navigation landmark). Defaults to “Main”. Not visible. */
+  linksLabel?: string
+}
+
+/**
+ * Use the header at the top of every page, for the `logo`, `links` to the main pages of the site and up to 4
+ * `actions`, like Home, Work and Writing with a contact button. Use 1 to 4 links with labels of a word or
+ * two, and mark the page people are on with `currentPage`. The logo goes back to the home page; give it an
+ * accessible name. For links at the end of the page, like Privacy and Terms, use the footer instead; to move
+ * between sections of the same page, use tabs.
+ */
+export function Header({
+  logo,
+  logoHref = '/',
+  logoLabel,
+  links,
+  actions,
+  linksLabel = 'Main',
+  className,
+  ...rest
+}: HeaderProps) {
+  return (
+    <header className={['keel-header', className].filter(Boolean).join(' ')} {...rest}>
+      <div className="keel-header__start">
+        {logo != null && logo !== false && (
+          <a className="keel-header__logo" href={logoHref} aria-label={logoLabel}>
+            {logo}
+          </a>
+        )}
+        <nav aria-label={linksLabel} className="keel-header__nav">
+          <ul className="keel-header__links">
+            {links.map((link, index) => (
+              <li key={`${index}-${link.label}`} className="keel-header__item">
+                <a
+                  className={['keel-header__link', link.currentPage && 'keel-header__link--current']
+                    .filter(Boolean)
+                    .join(' ')}
+                  href={link.href}
+                  aria-current={link.currentPage ? 'page' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      {actions != null && actions !== false && <div className="keel-header__actions">{actions}</div>}
+      {/* Figma's Separator along the bottom edge: decoration, the header landmark already ends here. */}
+      <Separator className="keel-header__separator" aria-hidden="true" />
+    </header>
+  )
+}

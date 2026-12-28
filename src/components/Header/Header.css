@@ -1,0 +1,138 @@
+/*
+ * Header: Figma Keel, component "Header" (Header page, node 10933:1359), with each link drawn from the private
+ * component set ".HeaderLink" (node 10933:1269).
+ * Padding spacing/4x all round (56px high with Figma's content), at least 40px high. The logo and links sit at
+ * the start, spacing/6x apart, the actions at the end (Figma space between), and a Separator runs along the
+ * bottom edge.
+ * Figma's component is a fixed 480px wide (at least 320px); in code the header fills its container.
+ */
+.keel-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Figma's gap (66, unbound) is ignored by space between. Code keeps at least spacing/4x between the start
+     and the actions, as Footer does. */
+  gap: var(--keel-spacing-4x);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: var(--keel-spacing-4x);
+}
+
+/* Figma "Logo + Nav": the logo, then the links, spacing/6x apart. It takes the room the actions leave, so the
+   links can wrap inside it. */
+.keel-header__start {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--keel-spacing-6x);
+  min-width: 0;
+}
+
+/* Figma "Logo" slot: whatever's put in it, as a link to the home page (Figma annotation). Its focus ring and
+   press scale are the standard ones (Figma annotation "Follow a standard focus ring approach for logo"; the
+   press scale is code-only, as on everything pressable). */
+.keel-header__logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--keel-interactive-focus-ring-radius-sm);
+  transition: transform var(--keel-motion-duration-1);
+}
+.keel-header__logo:active {
+  transform: scale(var(--keel-interactive-active-scale-3));
+}
+.keel-header__logo:focus-visible {
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}
+
+.keel-header__nav {
+  min-width: 0;
+}
+
+/* Figma "Navigation Links" slot: the links, spacing/4x apart. Code only (Figma doesn't wrap): when they don't fit,
+   like four links on a 320px screen, they wrap onto more rows, spacing/2x apart, as Footer's links do (a
+   decision, 2026-12-28, until a mobile header is designed). */
+.keel-header__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--keel-spacing-2x) var(--keel-spacing-4x);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.keel-header__item {
+  display: flex;
+}
+
+/* .HeaderLink, currentPage = false, State = default: text style "Typography/Body/Medium" in text/primary, no
+   underline. Inline-block for the press scale. */
+.keel-header__link {
+  display: inline-block;
+  font-family: var(--keel-font-family-body);
+  font-weight: var(--keel-font-weight-inter-regular);
+  font-size: var(--keel-typography-font-size-16);
+  line-height: var(--keel-typography-line-height-20);
+  color: var(--keel-color-text-primary);
+  text-decoration: none;
+  border-radius: var(--keel-interactive-focus-ring-radius-sm);
+  /* Hover and press animate over motion/duration-1, like Button. No easing token yet, so the CSS default. */
+  transition: transform var(--keel-motion-duration-1);
+}
+
+/* currentPage = true: text style "Typography/Body/Medium Bold". Same colour; it keeps every state below. */
+.keel-header__link--current {
+  font-weight: var(--keel-font-weight-inter-bold);
+}
+
+/* State = hover and active (drawn the same): Figma draws the underline as a bottom stroke of border/width/sm in
+   text/primary, outside the label's frame. A shadow under the box draws the same line without taking room, so
+   nothing moves. The radius is squared off here so the line has square ends. */
+.keel-header__link:is(:hover, :active) {
+  border-radius: 0;
+  box-shadow: 0 var(--keel-border-width-sm) 0 0 var(--keel-color-text-primary);
+}
+
+/* State = active: pressing also scales the label down to interactive/active/scale-3 (Figma annotation), like
+   Button. Code-only (Figma can't bind a variable to scale). */
+.keel-header__link:active {
+  transform: scale(var(--keel-interactive-active-scale-3));
+}
+
+/* State = focused: Figma "Focus Ring" sits interactive/focus-ring/offset (2px) outside the label, with a stroke
+   of interactive/focus-ring/width in border/focus and corners of interactive/focus-ring/radius/sm. Only for
+   keyboard focus (:focus-visible). */
+.keel-header__link:focus-visible {
+  border-radius: var(--keel-interactive-focus-ring-radius-sm);
+  outline: var(--keel-interactive-focus-ring-width) solid var(--keel-color-border-focus);
+  outline-offset: var(--keel-interactive-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keel-header__logo:active,
+  .keel-header__link:active {
+    transform: none;
+  }
+}
+
+/* Figma "Other Actions" slot: the Buttons and IconButtons, spacing/3x apart. */
+.keel-header__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--keel-spacing-3x);
+}
+
+/* Figma's Separator is placed absolutely along the bottom edge, inside the header, so it adds no height. */
+.keel-header__separator {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}

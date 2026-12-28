@@ -13,7 +13,7 @@ const meta = {
         component:
           'Use the footer at the bottom of every page, for the `copyrightText` and up to five links to pages ' +
           'people look for at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. ' +
-          'For the main way around the product, use the navigation instead.',
+          'For the main way around the product, use the header instead.',
       },
     },
   },

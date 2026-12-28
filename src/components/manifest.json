@@ -3,7 +3,7 @@
   "components": [
     {
       "name": "Alert",
-      "import": "import { Alert } from 'keel';",
+      "import": "import { Alert } from '@taruno2r/keel';",
       "description": "Use an alert to show an important message on the page that stays until the situation changes, like a form\nthat couldn't be submitted or an account that needs attention. Use Success, Warning or Danger to show the\nkind of message, and Default for neutral information. Keep the title short and put any detail in the\ndescription. People can't dismiss an alert; for a brief confirmation of something people just did, use a\ntoast instead.",
       "props": [
         {
@@ -66,7 +66,7 @@
     },
     {
       "name": "Avatar",
-      "import": "import { Avatar } from 'keel';",
+      "import": "import { Avatar } from '@taruno2r/keel';",
       "description": "Use an avatar to show who a person is, like the author of a comment or the signed-in user. It shows\ntheir photo, or their initials when there's no photo. When the person's name isn't shown next to\nthe avatar, give it an accessible name with `alt`.",
       "props": [
         {
@@ -130,7 +130,7 @@
     },
     {
       "name": "Badge",
-      "import": "import { Badge } from 'keel';",
+      "import": "import { Badge } from '@taruno2r/keel';",
       "description": "Use a badge to label an item with a short status or category, like “New”,\n“Beta” or “Draft”. Badges are for reading only: people can’t click them.\nKeep the label to one or two words.",
       "props": [
         {
@@ -177,7 +177,7 @@
     },
     {
       "name": "Breadcrumbs",
-      "import": "import { Breadcrumbs } from 'keel';",
+      "import": "import { Breadcrumbs } from '@taruno2r/keel';",
       "description": "Use breadcrumbs to show where a page sits in a hierarchy and to let people go back up it, like\nProjects / Keel / Settings. Put them at the top of the page, above its title, with 2 to 5 items from the\ntop level down to the current page, which comes last and isn’t a link. Name each item as its page’s title\nnames it. Don’t use breadcrumbs for steps in a flow or to show history; for moving between sections of the\nsame page, use tabs instead.",
       "props": [
         {
@@ -219,7 +219,7 @@
     },
     {
       "name": "Button",
-      "import": "import { Button } from 'keel';",
+      "import": "import { Button } from '@taruno2r/keel';",
       "description": "Use a button to trigger an action, like submitting a form, saving changes,\nor confirming a choice. Use Primary for the main action in a page or dialog,\nand Secondary for supporting actions next to it. Use Ghost for low-emphasis\nactions, and Danger for destructive actions like deleting. To take people to\nanother page, use a link instead.",
       "props": [
         {
@@ -343,7 +343,7 @@
     },
     {
       "name": "Card",
-      "import": "import { Card } from 'keel';",
+      "import": "import { Card } from '@taruno2r/keel';",
       "description": "Use a card to group a short summary of one thing, like an article, a product or a project, with its image,\ntitle, description and actions. Lay out several cards in a grid or list to let people compare and pick. Make\nthe whole card clickable with `href` or `onClick` when it leads to one place; when it needs separate actions,\nkeep the card static and put Buttons or Links in `actions` instead. Keep the `title` short and give the image\nan `imageAlt` when it says something the text doesn’t.",
       "props": [
         {
@@ -536,7 +536,7 @@
     },
     {
       "name": "Checkbox",
-      "import": "import { Checkbox } from 'keel';",
+      "import": "import { Checkbox } from '@taruno2r/keel';",
       "description": "Use a checkbox to let people turn a single option on or off, like agreeing to the terms or choosing\nwhich emails to get. Each checkbox works on its own, so people can select any number of them; when\nonly one option can be chosen, don’t use checkboxes. Write the `label` as the option itself, like\n“Email me about new features”. Use `indeterminate` on a “select all” checkbox when only some of the\noptions under it are selected, and `error` when a required checkbox is left unchecked.",
       "props": [
         {
@@ -639,7 +639,7 @@
     },
     {
       "name": "CheckboxGroup",
-      "import": "import { CheckboxGroup } from 'keel';",
+      "import": "import { CheckboxGroup } from '@taruno2r/keel';",
       "description": "Use a checkbox group to stack related checkboxes that answer one question, like which notifications\nto get. People can select any number of the checkboxes in it. Figma has no heading for the group, so\nname it for screen readers: point `aria-labelledby` at the heading or question above it, or give it an\n`aria-label`. Set `error` when at least one option has to be chosen and none is, and clear it once one\nis. Keep the default `gap`; use `custom` with a `customGap` only when the layout needs\ntighter or looser spacing.",
       "props": [
         {
@@ -709,7 +709,7 @@
     },
     {
       "name": "Footer",
-      "import": "import { Footer } from 'keel';",
+      "import": "import { Footer } from '@taruno2r/keel';",
       "description": "Use the footer at the bottom of every page, for the copyright and up to five links to pages people look\nfor at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. For the main way\naround the product, use the header instead.",
       "props": [
         {
@@ -757,7 +757,7 @@
     },
     {
       "name": "Header",
-      "import": "import { Header } from 'keel';",
+      "import": "import { Header } from '@taruno2r/keel';",
       "description": "Use the header at the top of every page, for the `logo`, `links` to the main pages of the site and up to 4\n`actions`, like Home, Work and Writing with a contact button. Use 1 to 4 links with labels of a word or\ntwo, and mark the page people are on with `currentPage`. The logo goes back to the home page; give it an\naccessible name. For links at the end of the page, like Privacy and Terms, use the footer instead; to move\nbetween sections of the same page, use tabs.",
       "props": [
         {
@@ -839,7 +839,7 @@
     },
     {
       "name": "Icon",
-      "import": "import { Icon } from 'keel';",
+      "import": "import { Icon } from '@taruno2r/keel';",
       "description": "Use an icon to support a label or action with a familiar symbol, like a chevron on a\ndropdown or a check in a confirmation. Choose the symbol with `name`, from Foundations /\nIcons in Storybook. The size is small (16px) by default; use xsmall (12px), medium (20px) or large\n(24px), or custom for any size from 12px up. When an icon is the only content of a control,\ngive the control an accessible name.",
       "props": [
         {
@@ -899,7 +899,7 @@
     },
     {
       "name": "IconButton",
-      "import": "import { IconButton } from 'keel';",
+      "import": "import { IconButton } from '@taruno2r/keel';",
       "description": "Use an icon button for a common action that a familiar icon explains on its own, like copying, closing\nor opening a menu, when there isn't room for a label. Use Primary for the main action, Ghost for\nlow-emphasis actions, like the tools in a toolbar, and Danger for destructive actions, like deleting.\nAlways give it a label that says what it does, for screen readers. When the icon might not be clear,\nuse a button with a visible label instead.",
       "props": [
         {
@@ -1007,7 +1007,7 @@
     },
     {
       "name": "Label",
-      "import": "import { Label } from 'keel';",
+      "import": "import { Label } from '@taruno2r/keel';",
       "description": "Use a label to name a form field, like a text field. Keep it short and specific, and use\n`required` to mark fields people must fill in. Point it at its field with `htmlFor` so that\nclicking the label focuses the field and screen readers read it out.",
       "props": [
         {
@@ -1038,7 +1038,7 @@
     },
     {
       "name": "Link",
-      "import": "import { Link } from 'keel';",
+      "import": "import { Link } from '@taruno2r/keel';",
       "description": "Use a link to take people to another page or place, like a help article or the terms. It can sit inside\na sentence, where it takes the size of the text around it. To do something, like saving or opening a\ndialog, use a button instead. Write the link text so it says where it goes, like “Read the privacy\npolicy”, not “Click here”.",
       "props": [
         {
@@ -1084,7 +1084,7 @@
     },
     {
       "name": "Modal",
-      "import": "import { Modal } from 'keel';",
+      "import": "import { Modal } from '@taruno2r/keel';",
       "description": "Use a modal to ask people to confirm or decide something before they carry on, like discarding unsaved\nchanges or deleting a project. A modal blocks the page until people choose, so keep it for decisions that\ncan’t wait; for a message that needs no answer, use an alert or a toast instead. Write the `title` as a\nshort question or statement, label the `primaryAction` with what will happen (“Delete project”) and the\n`secondaryAction` with how to back out (“Cancel”). Hide the close button only when people must choose one\nof the actions.",
       "props": [
         {
@@ -1180,7 +1180,7 @@
     },
     {
       "name": "Pagination",
-      "import": "import { Pagination } from 'keel';",
+      "import": "import { Pagination } from '@taruno2r/keel';",
       "description": "Use pagination to move through a short list or table that's split into pages, like a table of 40 rows shown\n10 at a time. It takes 2 to 5 pages; for a longer list, show more on each page or let people filter it. To\nmove through the steps of a form, use buttons instead, and to go back up a hierarchy, use breadcrumbs. Put it\nright below what it pages through.",
       "props": [
         {
@@ -1255,7 +1255,7 @@
     },
     {
       "name": "RadioButton",
-      "import": "import { RadioButton } from 'keel';",
+      "import": "import { RadioButton } from '@taruno2r/keel';",
       "description": "Use radio buttons to let people choose exactly one option from a short list, like a delivery speed.\nPut them in a `RadioButtonGroup`, so only one can be selected at a time. When people can choose any\nnumber of options, use checkboxes instead. Write the `label` as the option itself, like “Standard\ndelivery”. When a required question is left unanswered, set `error` on the group, and clear it once\nan option is picked.",
       "props": [
         {
@@ -1342,7 +1342,7 @@
     },
     {
       "name": "RadioButtonGroup",
-      "import": "import { RadioButtonGroup } from 'keel';",
+      "import": "import { RadioButtonGroup } from '@taruno2r/keel';",
       "description": "Use a radio button group to stack the radio buttons that answer one question, like which delivery\nspeed to use. Only one of them can be selected, and the arrow keys move between them. Figma has no\nheading for the group, so name it for screen readers: point `aria-labelledby` at the question above it,\nor give it an `aria-label`. Set the selected option with `value` (or `defaultValue`). Set `error` when\nthe question is required and left unanswered, and clear it once an option is picked. Keep the default\n`gap`; use `custom` with a `customGap` only when the layout needs tighter or looser spacing.",
       "props": [
         {
@@ -1446,7 +1446,7 @@
     },
     {
       "name": "Select",
-      "import": "import { Select } from 'keel';",
+      "import": "import { Select } from '@taruno2r/keel';",
       "description": "Use a select to let people choose one option from a list, like a country or a time zone, when there are\ntoo many options to show at once. For two to five options, use radio buttons instead, so people can see\nthem all. Always give it a clear label. Use `description` for a hint, and `error` to explain what’s wrong\nand how to fix it.",
       "props": [
         {
@@ -1618,7 +1618,7 @@
     },
     {
       "name": "Separator",
-      "import": "import { Separator } from 'keel';",
+      "import": "import { Separator } from '@taruno2r/keel';",
       "description": "Use a separator to divide groups of content, like the sections of a settings page or the items above\nand below a list. It stretches across its container; set the space around it with the layout’s gap.\nUse it sparingly: spacing alone often separates content well enough. For a line that’s only decoration,\npass `aria-hidden`, so screen readers don’t announce it.",
       "props": [],
       "examples": [
@@ -1641,7 +1641,7 @@
     },
     {
       "name": "Spinner",
-      "import": "import { Spinner } from 'keel';",
+      "import": "import { Spinner } from '@taruno2r/keel';",
       "description": "Use a spinner to show that something is loading or being processed when you can't tell how long it will\ntake, like fetching results or saving a form. When the wait has a known length, show progress instead. Put a\nshort message next to it when the reason for waiting isn't obvious, and keep it in place only while the work\nis going on.",
       "props": [
         {
@@ -1700,7 +1700,7 @@
     },
     {
       "name": "Tabs",
-      "import": "import { Tabs } from 'keel';",
+      "import": "import { Tabs } from '@taruno2r/keel';",
       "description": "Use tabs to move between panels of related content in the same place, like a project’s overview, files\nand settings, so only one panel shows at a time. Use 2 to 5 tabs with short labels. Don’t use tabs to\nmove through steps in order or to go to another page. Show the selected tab’s panel right below the\ntabs, and give the tabs an `aria-label` that says what they’re for.",
       "props": [
         {
@@ -1758,7 +1758,7 @@
     },
     {
       "name": "TextArea",
-      "import": "import { TextArea } from 'keel';",
+      "import": "import { TextArea } from '@taruno2r/keel';",
       "description": "Use a text area to let people enter longer text over several lines, like a comment, a message or\na description. For a single line, like a name or an email address, use a text field. Always give it\na clear label. Use `description` for a hint, and `error` to explain what's wrong and how to fix it.",
       "props": [
         {
@@ -1846,7 +1846,7 @@
     },
     {
       "name": "TextField",
-      "import": "import { TextField } from 'keel';",
+      "import": "import { TextField } from '@taruno2r/keel';",
       "description": "Use a text field to let people enter a short piece of text on one line, like a name, an email\naddress or a search term. Always give it a clear label. Use `description` for a hint about the\nformat, and `error` to explain what's wrong and how to fix it.",
       "props": [
         {
@@ -1941,7 +1941,7 @@
     },
     {
       "name": "Toast",
-      "import": "import { Toast } from 'keel';",
+      "import": "import { Toast } from '@taruno2r/keel';",
       "description": "Use a toast to confirm the result of something people just did, like “Changes saved” or “Upload\nfailed”, without interrupting them. Use Success, Warning or Danger to show the outcome, and Default for\nneutral messages. Keep the title to a few words and put any detail in the description. Toasts\ndisappear on their own, so never use one for something people must act on or read later; use a\nmessage on the page instead.",
       "props": [
         {
@@ -2022,7 +2022,7 @@
     },
     {
       "name": "Toggle",
-      "import": "import { Toggle } from 'keel';",
+      "import": "import { Toggle } from '@taruno2r/keel';",
       "description": "Use a toggle to turn a single setting on or off when the change takes effect straight away, like\nturning on notifications. For a choice that’s only saved when a form is submitted, use a checkbox\ninstead. Always put a label next to it that names the setting, like “Email notifications”, and point\nthe label at the toggle (`<Label htmlFor>`), so clicking the label works and screen readers read it.",
       "props": [
         {
@@ -2085,7 +2085,7 @@
     },
     {
       "name": "Tooltip",
-      "import": "import { Tooltip } from 'keel';",
+      "import": "import { Tooltip } from '@taruno2r/keel';",
       "description": "Use a tooltip to explain a control in a few words when people point at it or move focus to it, like\nwhat an icon button does or why a setting matters. Keep the `content` to a short line of plain text. Don’t put\nanything people need, like an error or instructions, only in a tooltip: people on touch screens can’t\nsee it, so put it on the page instead.",
       "props": [
         {

@@ -1,8 +1,52 @@
 {
-  "name": "keel",
-  "private": true,
-  "version": "0.0.0",
+  "name": "@taruno2r/keel",
+  "version": "0.1.0",
+  "description": "Keel: a themeable React design system, with Figma as its source of truth and Storybook documenting every component.",
+  "license": "MIT",
+  "author": "Tarun Ottur",
+  "homepage": "https://taruno2r.github.io/keel/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taruno2r/keel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/taruno2r/keel/issues"
+  },
+  "keywords": [
+    "design-system",
+    "react",
+    "components",
+    "design-tokens",
+    "figma",
+    "storybook"
+  ],
   "type": "module",
+  "files": [
+    "dist-lib",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "main": "./dist-lib/index.js",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/types/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./style.css": {
+      "types": "./dist-lib/style.css.d.ts",
+      "default": "./dist-lib/style.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/check-tokens.mjs",
@@ -21,11 +65,13 @@
     "manifest": "node scripts/build-manifest.mjs",
     "manifest:check": "node scripts/build-manifest.mjs --check",
     "components:check": "node scripts/check-components.mjs",
-    "components:export": "node scripts/components-export.mjs"
+    "components:export": "node scripts/components-export.mjs",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/strip-css-from-types.mjs",
+    "prepublishOnly": "npm run build:lib"
   },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.6.0",
@@ -43,6 +89,8 @@
     "@vitest/coverage-v8": "^5.1.1",
     "oxlint": "^1.90.0",
     "playwright": "^1.65.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "remark-gfm": "^4.0.1",
     "storybook": "^10.6.8",
     "typescript": "~7.0.2",

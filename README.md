@@ -2,6 +2,42 @@
 
 A themeable web design system (React + TypeScript), documented in Storybook.
 
+## Use Keel in a project
+
+Keel is published on npm as `@taruno2r/keel`. It needs React 19.
+
+```bash
+npm install @taruno2r/keel
+```
+
+Import the styles once at the root of your app, then import components from the package:
+
+```tsx
+import '@taruno2r/keel/style.css'
+import { Button } from '@taruno2r/keel'
+
+export function Save() {
+  return <Button variant="primary">Save</Button>
+}
+```
+
+- **Styles:** `style.css` holds every token (`--keel-*` CSS variables), the page's base text style and every
+  component's styles. Style your layouts with the tokens; don't restyle the components.
+- **Font:** Keel uses [Inter](https://fonts.google.com/specimen/Inter), which the package doesn't include. Load it
+  yourself, for example from Google Fonts:
+  `<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />`.
+- **Themes:** the `default` theme applies by default. Set `data-theme="indigo"` on `<html>` (or any element) for the
+  Indigo theme.
+- **Components and props:** see [Storybook](https://taruno2r.github.io/keel/), or
+  [`llms.txt`](https://taruno2r.github.io/keel/llms.txt) for agents.
+
+## Publish a new version
+
+1. Update `version` in `package.json` and add the changes to `CHANGELOG.md`.
+2. `npm run build:lib` builds the package into `dist-lib/` (it runs again on publish). `npm pack --dry-run` lists
+   what will be published.
+3. `npm publish` (needs an npm login with access to the `@taruno2r` scope).
+
 ## Scripts
 
 | Command | What it does |
@@ -17,6 +53,7 @@ A themeable web design system (React + TypeScript), documented in Storybook.
 | `npm run agent-files` | Add `llms.txt`, the manifest, `AGENTS.md` and the Figma mapping to `storybook-static/` (run after `build-storybook`) |
 | `npm run test-storybook` | Run every story as a test (render + a11y) in headless Chromium |
 | `npm run dev` | Local Vite playground |
+| `npm run build:lib` | Build the npm package (`@taruno2r/keel`) into `dist-lib/` |
 | `npm run lint` | Lint with oxlint |
 
 ## Structure
@@ -69,3 +106,7 @@ Agents building with Keel can find every component, its props and example code i
   for Claude Code in `.mcp.json`.
 
 Only stories under **Components** are included. Foundations and prototypes opt out with `tags: ['!manifest']`.
+
+## Licence
+
+[MIT](LICENSE).

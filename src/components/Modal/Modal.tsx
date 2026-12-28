@@ -148,9 +148,10 @@ export function Modal({
   )
 }
 
-// `closedby` is a new dialog attribute that React's types don't list yet.
+// `closedby` is a new dialog attribute that React's types don't list yet. Merged into React's own interface,
+// which already extends HTMLAttributes (repeating it here breaks the package's type declarations).
 declare module 'react' {
-  interface DialogHTMLAttributes<T> extends HTMLAttributes<T> {
+  interface DialogHTMLAttributes<T> {
     closedby?: 'any' | 'closerequest' | 'none'
   }
 }

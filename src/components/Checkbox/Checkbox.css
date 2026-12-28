@@ -84,10 +84,10 @@
 
 /* State = hover and active (Figma draws both the same). Hovering anywhere on the checkbox, label
    included, counts, because a click on the label toggles it too.
-   checked = false: surface/page-hover fill, except with error = true, where Figma keeps the error look.
+   checked = false: surface/hover fill, except with error = true, where Figma keeps the error look.
    checked = true: surface/accent-hover, with or without error (a checked box has no error look). */
 .keel-checkbox:not(.keel-checkbox--disabled):not(.keel-checkbox--error):is(:hover, :active) .keel-checkbox__box {
-  background: var(--keel-color-surface-page-hover);
+  background: var(--keel-color-surface-hover);
 }
 .keel-checkbox:not(.keel-checkbox--disabled):is(:hover, :active)
   .keel-checkbox__input:is(:checked, :indeterminate)

@@ -81,12 +81,12 @@
 
 /* State = hover and active (Figma draws both the same). Hovering anywhere on the radio button, label
    included, counts, because a click on the label picks it too.
-   checked = false: surface/page-hover fill, except with error = true, where Figma keeps the error look.
+   checked = false: surface/hover fill, except with error = true, where Figma keeps the error look.
    checked = true: surface/accent-hover, with or without error (a checked radio button has no error look). */
 .keel-radio-button:not(.keel-radio-button--disabled):not(.keel-radio-button--error):is(:hover, :active)
   .keel-radio-button__input:not(:checked)
   + .keel-radio-button__circle {
-  background: var(--keel-color-surface-page-hover);
+  background: var(--keel-color-surface-hover);
 }
 .keel-radio-button:not(.keel-radio-button--disabled):is(:hover, :active)
   .keel-radio-button__input:checked

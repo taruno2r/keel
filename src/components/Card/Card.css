@@ -135,10 +135,10 @@
     transform var(--keel-motion-duration-1);
 }
 
-/* State = hover / active: Figma's fill surface/page-hover (active uses the hover fill too). */
+/* State = hover / active: Figma's fill surface/hover (active uses the hover fill too). */
 .keel-card--interactive:hover,
 .keel-card--interactive:active {
-  background: var(--keel-color-surface-page-hover);
+  background: var(--keel-color-surface-hover);
 }
 
 /* State = active: pressing scales the card to interactive/active/scale-3 (Figma annotation). Code only (Figma

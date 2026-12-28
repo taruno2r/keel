@@ -41,11 +41,11 @@
     transform var(--keel-motion-duration-1);
 }
 
-/* State = hover and active, selected = false: surface/page-hover (Figma draws both the same).
-   Known issue, left for later: surface/page-hover is the same colour as the bar (surface/accent-subtle), so
+/* State = hover and active, selected = false: surface/hover (Figma draws both the same).
+   Known issue, left for later: surface/hover is the same colour as the bar (surface/accent-subtle), so
    the hover doesn't show inside Tabs. */
 .keel-tabs__tab:not(.keel-tabs__tab--selected):is(:hover, :active) {
-  background: var(--keel-color-surface-page-hover);
+  background: var(--keel-color-surface-hover);
 }
 
 /* selected = true: surface/accent with the label in text/on-accent. Figma draws no hover or active look for a

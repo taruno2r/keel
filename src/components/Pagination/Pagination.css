@@ -45,10 +45,10 @@
     transform var(--keel-motion-duration-1);
 }
 
-/* State = hover and active, currentPage = false: surface/page-hover (Figma draws both the same).
-   Known issue, left for later (#74): surface/page-hover is very close to the page colour, so the hover is faint. */
+/* State = hover and active, currentPage = false: surface/hover (Figma draws both the same).
+   Known issue, left for later (#74): surface/hover is very close to the page colour, so the hover is faint. */
 button.keel-pagination__page:is(:hover, :active) {
-  background: var(--keel-color-surface-page-hover);
+  background: var(--keel-color-surface-hover);
 }
 
 /* State = active: pressing also scales the page down to interactive/active/scale-3 (Figma annotation), like

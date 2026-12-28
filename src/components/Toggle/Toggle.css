@@ -68,10 +68,10 @@
   transform: translateX(calc(40px - 2 * var(--keel-spacing-1x) - 12px));
 }
 
-/* State = hover and active (Figma draws both the same): checked = false is surface/page-hover, checked = true
+/* State = hover and active (Figma draws both the same): checked = false is surface/hover, checked = true
    is surface/accent-hover. */
 .keel-toggle:not(.keel-toggle--disabled):is(:hover, :active) .keel-toggle__input:not(:checked) + .keel-toggle__track {
-  background: var(--keel-color-surface-page-hover);
+  background: var(--keel-color-surface-hover);
 }
 .keel-toggle:not(.keel-toggle--disabled):is(:hover, :active) .keel-toggle__input:checked + .keel-toggle__track {
   background: var(--keel-color-surface-accent-hover);

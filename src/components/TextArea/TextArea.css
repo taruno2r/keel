@@ -75,11 +75,11 @@
   color: var(--keel-color-text-danger);
 }
 
-/* State = hover and active: the box fills with surface/page-hover (Figma draws both the same). With
+/* State = hover and active: the box fills with surface/hover (Figma draws both the same). With
    error = true, Figma keeps the error look on hover and press, so the :not() selectors leave it alone. */
 .keel-text-area:not(.keel-text-area--disabled):not(.keel-text-area--error) .keel-text-area__input:hover,
 .keel-text-area:not(.keel-text-area--disabled):not(.keel-text-area--error) .keel-text-area__input:active {
-  background: var(--keel-color-surface-page-hover);
+  background: var(--keel-color-surface-hover);
 }
 
 /* State = focused: Figma "Focus Ring", the same as TextField's: interactive/focus-ring/offset (2px) outside

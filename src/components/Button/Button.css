@@ -75,12 +75,12 @@
 }
 .keel-button--secondary:hover:not(:disabled),
 .keel-button--secondary:active:not(:disabled) {
-  background: var(--keel-color-surface-page-hover);
+  background: var(--keel-color-surface-hover);
 }
 
 .keel-button--ghost:hover:not(:disabled),
 .keel-button--ghost:active:not(:disabled) {
-  background: var(--keel-color-surface-page-hover);
+  background: var(--keel-color-surface-hover);
 }
 
 .keel-button--danger {

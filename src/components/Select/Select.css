@@ -89,12 +89,12 @@
   color: var(--keel-color-text-danger);
 }
 
-/* State = hover and active: the input fills with surface/page-hover (Figma draws both the same). With
+/* State = hover and active: the input fills with surface/hover (Figma draws both the same). With
    error = true, Figma keeps the error look on hover and press. While open (open = true is drawn only with
    State = default), the input has no hover, press or focus look: only the options do. */
 .keel-select:not(.keel-select--disabled):not(.keel-select--error):not(.keel-select--open) .keel-select__input:hover,
 .keel-select:not(.keel-select--disabled):not(.keel-select--error):not(.keel-select--open) .keel-select__input:active {
-  background: var(--keel-color-surface-page-hover);
+  background: var(--keel-color-surface-hover);
 }
 
 /* State = active: pressing also scales the input down to interactive/active/scale-3, as Button does. Code only
@@ -208,10 +208,10 @@
   flex: none;
 }
 
-/* .Option State = hover: surface/page-hover fill. Options have no active (pressed) state and no press scale: the
+/* .Option State = hover: surface/hover fill. Options have no active (pressed) state and no press scale: the
    design leaves it out because they sit inside the popup. */
 .keel-select__option:hover {
-  background: var(--keel-color-surface-page-hover);
+  background: var(--keel-color-surface-hover);
 }
 
 /* .Option State = focused: the highlighted option, the one Enter chooses (focus itself stays on the input, so

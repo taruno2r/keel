@@ -2064,6 +2064,22 @@ export const tokens: Token[] = [
   },
   {
     "collection": "Accent",
+    "figmaName": "keel-color/surface/hover",
+    "cssVar": "--keel-color-surface-hover",
+    "type": "COLOR",
+    "values": {
+      "default": {
+        "alias": "--keel-color-slate-100",
+        "figmaAlias": "keel-color/slate/100"
+      },
+      "indigo": {
+        "alias": "--keel-color-indigo-100",
+        "figmaAlias": "keel-color/indigo/100"
+      }
+    }
+  },
+  {
+    "collection": "Accent",
     "figmaName": "keel-color/surface/page",
     "cssVar": "--keel-color-surface-page",
     "type": "COLOR",
@@ -2075,22 +2091,6 @@ export const tokens: Token[] = [
       "indigo": {
         "alias": "--keel-color-foundation-white",
         "figmaAlias": "keel-color/foundation/white"
-      }
-    }
-  },
-  {
-    "collection": "Accent",
-    "figmaName": "keel-color/surface/page-hover",
-    "cssVar": "--keel-color-surface-page-hover",
-    "type": "COLOR",
-    "values": {
-      "default": {
-        "alias": "--keel-color-slate-100",
-        "figmaAlias": "keel-color/slate/100"
-      },
-      "indigo": {
-        "alias": "--keel-color-indigo-100",
-        "figmaAlias": "keel-color/indigo/100"
       }
     }
   },

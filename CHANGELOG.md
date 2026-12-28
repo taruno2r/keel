@@ -3,7 +3,18 @@
 All notable changes to `@taruno2r/keel`. Versions follow [semantic versioning](https://semver.org); until 1.0.0, a
 minor version (0.x.0) can include breaking changes.
 
-## 0.1.0 (unreleased)
+## 0.2.0 (2026-12-28)
+
+- **Text styles from Figma.** Every Figma text style is now synced and generated: a `font` value
+  (`font: var(--keel-typography-heading-h1)`) and a class that applies the whole style
+  (`.keel-typography-heading-h1`), for all 14 styles (Heading H1 to H6 and Body).
+- **Headings are styled.** `h1` to `h6` use Heading H1 to H6. For a heading that looks smaller than its level, add
+  the class of the style it should look like (`<h2 class="keel-typography-heading-h4">`).
+- **Breaking:** `--keel-font-family-title` is now `--keel-font-family-heading`, matching Figma's Heading styles.
+- **Breaking:** `h1` to `h6` have no margins now (they had the browser's default margins). Space headings with your
+  layout, using Keel's spacing tokens.
+
+## 0.1.0 (2026-12-28)
 
 First release on npm.
 

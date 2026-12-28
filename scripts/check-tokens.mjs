@@ -1,8 +1,9 @@
 // Fails (exit 1) when:
 //   1. src/tokens/generated/ is out of date with src/tokens/figma/variables.json
 //      (someone edited the snapshot or generated files without running `npm run tokens`), or
-//   2. a token or effect style in the snapshot isn't shown on any Storybook page
-//      (no entry in src/docs/foundations/coverage.ts matches it).
+//   2. a token, effect style or text style in the snapshot isn't shown on any Storybook page
+//      (no entry in src/docs/foundations/coverage.ts matches it), or
+//   3. hand-written CSS in src/ uses a --keel-* variable that the generated tokens don't define.
 //
 //   npm run tokens:check
 
@@ -45,9 +46,11 @@ const snapshot = JSON.parse(readFileSync(join(root, 'src/tokens/figma/variables.
 const entries = Object.values(coverage).flatMap((page) => Object.values(page));
 // Effect styles are checked as if they were a collection named EFFECT_STYLES (see coverage.ts).
 const EFFECT_STYLES = 'Effect styles';
+const TEXT_STYLES = 'Text styles';
 const groups = [
   ...snapshot.collections.map((c) => [c.name, c.variables.map((v) => v.name)]),
   [EFFECT_STYLES, (snapshot.effectStyles ?? []).map((s) => s.name)],
+  [TEXT_STYLES, (snapshot.textStyles ?? []).map((s) => s.name)],
 ];
 const uncovered = groups.flatMap(([col, names]) =>
   names.filter((n) => !entries.some(([c, prefix]) => c === col && n.startsWith(prefix))).map((n) => `${col} / ${n}`),
@@ -62,7 +65,29 @@ if (uncovered.length) {
 } else {
   const total = snapshot.collections.reduce((n, c) => n + c.variables.length, 0);
   const styles = snapshot.effectStyles?.length ?? 0;
-  console.log(`✓ All ${total} tokens${styles ? ` and ${styles} effect styles` : ''} are shown in Storybook`);
+  const texts = snapshot.textStyles?.length ?? 0;
+  console.log(`✓ All ${total} tokens, ${styles} effect styles and ${texts} text styles are shown in Storybook`);
+}
+
+// 3. Every --keel-* variable the hand-written CSS uses exists, so a renamed or removed Figma variable or style
+//    can't leave a component reading a variable that's gone (CSS would ignore it without an error).
+// Defined: every token, plus the component-level variables a component sets itself (`--keel-card-padding: …` in
+// its CSS, or `'--keel-card-padding'` set from its TSX).
+const defined = new Set();
+const srcFiles = listFiles(join(root, 'src'));
+for (const f of srcFiles.filter((f) => f.endsWith('.css')))
+  for (const m of readFileSync(f, 'utf8').matchAll(/(--keel-[a-z0-9-]+)\s*:/g)) defined.add(m[1]);
+for (const f of srcFiles.filter((f) => f.endsWith('.tsx') && !f.startsWith(generated)))
+  for (const m of readFileSync(f, 'utf8').matchAll(/['"`](--keel-[a-z0-9-]+)['"`]/g)) defined.add(m[1]);
+const missing = [];
+for (const f of srcFiles.filter((f) => f.endsWith('.css') && !f.startsWith(generated)))
+  for (const m of readFileSync(f, 'utf8').matchAll(/var\(\s*(--keel-[a-z0-9-]+)/g))
+    if (!defined.has(m[1])) missing.push(`${relative(root, f)}: ${m[1]}`);
+if (missing.length) {
+  failed = true;
+  console.error(`✗ ${missing.length} CSS reference(s) to a --keel-* variable that doesn't exist:\n${[...new Set(missing)].map((m) => `    ${m}`).join('\n')}`);
+} else {
+  console.log('✓ Every --keel-* variable used in the CSS exists');
 }
 
 process.exit(failed ? 1 : 0);

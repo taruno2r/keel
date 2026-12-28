@@ -5,10 +5,34 @@
    the text around them (like Link) match Figma without setting it themselves. */
 body {
   margin: 0;
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
   color: var(--keel-color-text-primary);
   background: var(--keel-color-surface-page);
+}
+
+/* Headings use the Figma text styles of the same level: h1 is "Typography/Heading/H1", down to h6. Their margins
+   are 0, so a page spaces them with its layout (gap and spacing tokens), not the browser's default margins.
+   :where() keeps these at zero specificity, so a component's own heading styles (Modal's title) and the
+   text-style classes (.keel-typography-heading-h3 on an h2, for a heading that looks smaller than its level)
+   always win. */
+:where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+}
+:where(h1) {
+  font: var(--keel-typography-heading-h1);
+}
+:where(h2) {
+  font: var(--keel-typography-heading-h2);
+}
+:where(h3) {
+  font: var(--keel-typography-heading-h3);
+}
+:where(h4) {
+  font: var(--keel-typography-heading-h4);
+}
+:where(h5) {
+  font: var(--keel-typography-heading-h5);
+}
+:where(h6) {
+  font: var(--keel-typography-heading-h6);
 }

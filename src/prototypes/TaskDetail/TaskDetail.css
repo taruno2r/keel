@@ -172,10 +172,10 @@
 
 /* ---------- Text, in Keel text styles ---------- */
 
-/* Title/H5 */
+/* Heading/H5 */
 .proto-task__title {
   margin: 0;
-  font-family: var(--keel-font-family-title);
+  font-family: var(--keel-font-family-heading);
   font-weight: var(--keel-font-weight-inter-bold);
   font-size: var(--keel-typography-font-size-24);
   line-height: var(--keel-typography-line-height-28);

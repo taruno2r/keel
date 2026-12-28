@@ -26,6 +26,8 @@ export function Save() {
 - **Font:** Keel uses [Inter](https://fonts.google.com/specimen/Inter), which the package doesn't include. Load it
   yourself, for example from Google Fonts:
   `<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />`.
+- **Text:** set text in Keel's text styles, with `font: var(--keel-typography-body-large)` or the class
+  `.keel-typography-body-large`. Headings `h1` to `h6` use Heading H1 to H6, with no margins.
 - **Themes:** the `default` theme applies by default. Set `data-theme="indigo"` on `<html>` (or any element) for the
   Indigo theme.
 - **Components and props:** see [Storybook](https://taruno2r.github.io/keel/), or

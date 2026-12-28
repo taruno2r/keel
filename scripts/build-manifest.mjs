@@ -62,7 +62,7 @@ const components = Object.values(source.components)
     const docgen = c.reactDocgen ?? {};
     return {
       name: c.name,
-      import: `import { ${c.name} } from 'keel';`,
+      import: `import { ${c.name} } from '@taruno2r/keel';`,
       description: docgen.description ?? c.description ?? '',
       props: Object.entries(docgen.props ?? {}).map(([name, p]) => ({
         name,

@@ -7,7 +7,7 @@ Keel is a React design system. Figma is the source of truth, and Storybook docum
 Read `src/components/manifest.json` before building UI. It lists every component with its import, a
 description of when to use it, its props (type, allowed values, default) and example code. Props typed
 `IconName` take one of the names in its `iconNames` list. Import components only from the package entry
-point: `import { Button } from 'keel'` (inside this repo, `src/index.ts`).
+point: `import { Button } from '@taruno2r/keel'` (inside this repo, `src/index.ts`).
 
 To build from a Figma design, `src/components/figma/components.json` lists the same components as Figma has
 them, with their properties, and `src/components/figma/mapping.json` says how those map to code props (Figma's

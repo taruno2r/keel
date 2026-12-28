@@ -22,6 +22,11 @@ mapping.
 Use only these components and their props. Style layouts with Keel tokens (`--keel-*` CSS variables), and
 don't restyle components: if one can't do what you need, say so instead of working around it.
 
+Set text in Keel's text styles (Foundations / Typography in Storybook): each is a `font` value,
+`font: var(--keel-typography-body-large)`, and a class, `.keel-typography-body-large`. Headings `h1` to `h6` use
+Heading H1 to H6 by default; for a heading that looks smaller than its level, add the class of the style it should
+look like (`<h2 class="keel-typography-heading-h4">`).
+
 ## Building a new component
 
 To build a component from its Figma component set, follow `.claude/skills/figma-to-code/SKILL.md` (`/figma-to-code`).

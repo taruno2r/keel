@@ -1017,8 +1017,8 @@ export const tokens: Token[] = [
   },
   {
     "collection": "Primitives",
-    "figmaName": "keel-font/font-family/title",
-    "cssVar": "--keel-font-family-title",
+    "figmaName": "keel-font/font-family/heading",
+    "cssVar": "--keel-font-family-heading",
     "type": "STRING",
     "values": {
       "value": {
@@ -2812,5 +2812,104 @@ export const effectStyles: EffectStyle[] = [
     "figmaName": "Shadow/lg",
     "cssVar": "--keel-shadow-lg",
     "value": "0 var(--keel-shadow-lg-y) var(--keel-shadow-lg-blur) 0 var(--keel-color-shadow-default)"
+  }
+]
+
+/** Figma text styles, each as one CSS `font` value and a class that applies the whole style. */
+export interface TextStyle {
+  figmaName: string
+  cssVar: string
+  className: string
+  value: string
+  textTransform?: string
+  textDecoration?: string
+  letterSpacing?: string
+  description?: string
+}
+
+export const textStyles: TextStyle[] = [
+  {
+    "figmaName": "Typography/Heading/H1",
+    "cssVar": "--keel-typography-heading-h1",
+    "className": "keel-typography-heading-h1",
+    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-60)/var(--keel-typography-line-height-72) var(--keel-font-family-heading)"
+  },
+  {
+    "figmaName": "Typography/Heading/H2",
+    "cssVar": "--keel-typography-heading-h2",
+    "className": "keel-typography-heading-h2",
+    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-48)/var(--keel-typography-line-height-56) var(--keel-font-family-heading)"
+  },
+  {
+    "figmaName": "Typography/Heading/H3",
+    "cssVar": "--keel-typography-heading-h3",
+    "className": "keel-typography-heading-h3",
+    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-40)/var(--keel-typography-line-height-48) var(--keel-font-family-heading)"
+  },
+  {
+    "figmaName": "Typography/Heading/H4",
+    "cssVar": "--keel-typography-heading-h4",
+    "className": "keel-typography-heading-h4",
+    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-32)/var(--keel-typography-line-height-36) var(--keel-font-family-heading)"
+  },
+  {
+    "figmaName": "Typography/Heading/H5",
+    "cssVar": "--keel-typography-heading-h5",
+    "className": "keel-typography-heading-h5",
+    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-24)/var(--keel-typography-line-height-28) var(--keel-font-family-heading)"
+  },
+  {
+    "figmaName": "Typography/Heading/H6",
+    "cssVar": "--keel-typography-heading-h6",
+    "className": "keel-typography-heading-h6",
+    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-20)/var(--keel-typography-line-height-24) var(--keel-font-family-heading)"
+  },
+  {
+    "figmaName": "Typography/Body/Large Bold",
+    "cssVar": "--keel-typography-body-large-bold",
+    "className": "keel-typography-body-large-bold",
+    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-20)/var(--keel-typography-line-height-24) var(--keel-font-family-body)"
+  },
+  {
+    "figmaName": "Typography/Body/Large",
+    "cssVar": "--keel-typography-body-large",
+    "className": "keel-typography-body-large",
+    "value": "var(--keel-font-weight-inter-regular) var(--keel-typography-font-size-20)/var(--keel-typography-line-height-24) var(--keel-font-family-body)"
+  },
+  {
+    "figmaName": "Typography/Body/Medium Bold",
+    "cssVar": "--keel-typography-body-medium-bold",
+    "className": "keel-typography-body-medium-bold",
+    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-16)/var(--keel-typography-line-height-20) var(--keel-font-family-body)"
+  },
+  {
+    "figmaName": "Typography/Body/Medium",
+    "cssVar": "--keel-typography-body-medium",
+    "className": "keel-typography-body-medium",
+    "value": "var(--keel-font-weight-inter-regular) var(--keel-typography-font-size-16)/var(--keel-typography-line-height-20) var(--keel-font-family-body)"
+  },
+  {
+    "figmaName": "Typography/Body/Small Bold",
+    "cssVar": "--keel-typography-body-small-bold",
+    "className": "keel-typography-body-small-bold",
+    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-14)/var(--keel-typography-line-height-18) var(--keel-font-family-body)"
+  },
+  {
+    "figmaName": "Typography/Body/Small",
+    "cssVar": "--keel-typography-body-small",
+    "className": "keel-typography-body-small",
+    "value": "var(--keel-font-weight-inter-regular) var(--keel-typography-font-size-14)/var(--keel-typography-line-height-18) var(--keel-font-family-body)"
+  },
+  {
+    "figmaName": "Typography/Body/XSmall Bold",
+    "cssVar": "--keel-typography-body-xsmall-bold",
+    "className": "keel-typography-body-xsmall-bold",
+    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-12)/var(--keel-typography-line-height-16) var(--keel-font-family-body)"
+  },
+  {
+    "figmaName": "Typography/Body/XSmall",
+    "cssVar": "--keel-typography-body-xsmall",
+    "className": "keel-typography-body-xsmall",
+    "value": "var(--keel-font-weight-inter-regular) var(--keel-typography-font-size-12)/var(--keel-typography-line-height-16) var(--keel-font-family-body)"
   }
 ]

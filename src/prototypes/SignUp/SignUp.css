@@ -32,11 +32,11 @@
   gap: var(--keel-spacing-4x);
 }
 
-/* Figma text style Title/H5 */
+/* Figma text style Heading/H5 */
 .proto-signup__title {
   margin: 0;
   color: var(--keel-color-text-primary);
-  font-family: var(--keel-font-family-title);
+  font-family: var(--keel-font-family-heading);
   font-weight: var(--keel-font-weight-inter-bold);
   font-size: var(--keel-typography-font-size-24);
   line-height: var(--keel-typography-line-height-28);

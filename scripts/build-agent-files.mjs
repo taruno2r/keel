@@ -60,6 +60,9 @@ Rules for agents:
   of working around it.
 - A component that isn't listed here isn't built yet: don't invent it, say it's missing.
 - Props typed \`IconName\` take one of the names in the manifest's \`iconNames\` list.
+- Set text in Keel's text styles: \`font: var(--keel-typography-body-large)\` or the class \`.keel-typography-body-large\`.
+  Headings h1 to h6 use Heading H1 to H6; for a heading that looks smaller than its level, add the class of the style
+  it should look like (\`<h2 class="keel-typography-heading-h4">\`).
 
 ## Docs
 

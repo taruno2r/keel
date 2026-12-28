@@ -61,14 +61,14 @@
   margin: 0;
 }
 
-/* Title: text style "Typography/Title/H6", up to two lines ending in "…" (Figma truncation, max lines 2). */
+/* Title: text style "Typography/Heading/H6", up to two lines ending in "…" (Figma truncation, max lines 2). */
 .keel-modal__title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
-  font-family: var(--keel-font-family-title);
+  font-family: var(--keel-font-family-heading);
   font-weight: var(--keel-font-weight-inter-bold);
   font-size: var(--keel-typography-font-size-20);
   line-height: var(--keel-typography-line-height-24);

@@ -82,7 +82,7 @@ and a `surface/page` background.
 | Layout container | unmapped (no width tokens; plain `max-width`) | | | | |
 | Grid | unmapped (CSS grid + `--keel-spacing-*`) | | | | |
 | Grid item | unmapped | | | | |
-| Heading | unmapped (HTML heading in a Keel text style, e.g. Title/H5) | | | | |
+| Heading | unmapped (HTML heading in a Keel text style, e.g. Heading/H5) | | | | |
 | Prose passage | unmapped (`<p>` in Body/Medium) | | | | |
 | Text link | `Link` | `href` | children | | [verified] |
 | Image / media | `Avatar` only (people) | `src`, `fallback`, `alt` | | | [verified] |

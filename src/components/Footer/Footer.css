@@ -1,25 +1,30 @@
 /*
  * Footer: Figma Keel, component "Footer" (Footer page, node 10467:1830).
- * A Separator on top, then the copyright at the start and the links at the end.
+ * One row with padding spacing/3x by spacing/4x: the copyright at the start and the links at the end (Figma
+ * space between), and a Separator along the top edge.
  * Figma's component is a fixed 480px wide; in code the footer fills its container.
  */
 .keel-footer {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-/* Layout: padding spacing/4x, the copyright and links pushed to either end (Figma space between). It wraps
-   (Figma wrap): when both don't fit on one row, the links move to their own row under the copyright, with
-   spacing/4x between the rows. Figma's gap between them is ignored by space between (and unbound), so code
-   keeps at least spacing/4x between them. */
-.keel-footer__layout {
-  display: flex;
+  /* Code only (Figma's row doesn't wrap): when the copyright and links don't fit on one row, like five links on a
+     320px screen, the links move to their own row under the copyright, spacing/4x below it. */
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  /* Figma's gap is ignored by space between (and unbound), so code keeps at least spacing/4x between them. */
   gap: var(--keel-spacing-4x);
-  padding: var(--keel-spacing-4x);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--keel-spacing-3x) var(--keel-spacing-4x);
+}
+
+/* Figma's Separator is placed absolutely along the top edge, inside the footer, so it adds no height. */
+.keel-footer__separator {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
 }
 
 /* Copyright: text style "Typography/Body/Medium", text/secondary. */

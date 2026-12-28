@@ -710,7 +710,7 @@
     {
       "name": "Footer",
       "import": "import { Footer } from 'keel';",
-      "description": "Use the footer at the bottom of every page, for the copyright and up to five links to pages people look\nfor at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. For the main way\naround the product, use the navigation instead.",
+      "description": "Use the footer at the bottom of every page, for the copyright and up to five links to pages people look\nfor at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. For the main way\naround the product, use the header instead.",
       "props": [
         {
           "name": "copyrightText",
@@ -752,6 +752,88 @@
           "name": "Narrow",
           "description": "Code only: on a narrow screen (here a 320px phone viewport) the links move to their own row under the\ncopyright, and wrap.",
           "code": "const Narrow = () => <Footer copyrightText=\"©2026 Keel\" linksLabel=\"Footer\">(<>\n      <Link href=\"#about\">About</Link>\n      <Link href=\"#privacy\">Privacy</Link>\n      <Link href=\"#terms\">Terms</Link>\n      <Link href=\"#help\">Help</Link>\n      <Link href=\"#contact\">Contact</Link>\n    </>)</Footer>;"
+        }
+      ]
+    },
+    {
+      "name": "Header",
+      "import": "import { Header } from 'keel';",
+      "description": "Use the header at the top of every page, for the `logo`, `links` to the main pages of the site and up to 4\n`actions`, like Home, Work and Writing with a contact button. Use 1 to 4 links with labels of a word or\ntwo, and mark the page people are on with `currentPage`. The logo goes back to the home page; give it an\naccessible name. For links at the end of the page, like Privacy and Terms, use the footer instead; to move\nbetween sections of the same page, use tabs.",
+      "props": [
+        {
+          "name": "logo",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Figma `Logo` (a slot): the logo or site name at the start, like an `<img>` or an SVG. It links to\n`logoHref`. Give it an accessible name, like the `<img>`'s `alt`, or set `logoLabel`. Leave it out for no\nlogo (Figma `showLogo` off)."
+        },
+        {
+          "name": "logoHref",
+          "type": "string",
+          "required": false,
+          "default": "'/'",
+          "description": "Code only: where the logo links to. Defaults to `/`, the home page (Figma annotation)."
+        },
+        {
+          "name": "logoLabel",
+          "type": "string",
+          "required": false,
+          "description": "Code only: the logo link's accessible name, like “Keel home”, for a logo that has none of its own (an SVG\nwithout a title). Not visible."
+        },
+        {
+          "name": "links",
+          "type": "HeaderLinkItem[]",
+          "required": true,
+          "description": "Figma `Navigation Links` (a slot for 1 to 4 `.HeaderLink`): the main pages, in order. Mark the page people\nare on with `currentPage`. Code doesn't enforce the 1 to 4 limit."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Figma `Other Actions` (a slot for up to 4 Button and IconButton): actions at the end, like contact or\nshare buttons. Leave it out for none (Figma `showActions` off). Code doesn't enforce the limit of 4."
+        },
+        {
+          "name": "linksLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Main'",
+          "description": "Code only: the links' name for screen readers (a navigation landmark). Defaults to “Main”. Not visible."
+        }
+      ],
+      "examples": [
+        {
+          "name": "Default",
+          "description": "Figma Header with its defaults: the logo, three `.HeaderLink` (the first with currentPage = true, bold) and two\nIconButtons. Hover or press a link for Figma's hover and active looks (the underline); press Tab for the\nfocused look, on the logo and the links.",
+          "code": "const Default = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\" />;"
+        },
+        {
+          "name": "Current page",
+          "description": "Figma `.HeaderLink` currentPage = true on another link: only the page people are on is bold.",
+          "code": "const CurrentPage = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home' },\n      { label: 'Work', href: '#work', currentPage: true },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\" />;"
+        },
+        {
+          "name": "Four links",
+          "description": "The most links Figma's Navigation Links slot takes.",
+          "code": "const FourLinks = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[...links, { label: 'About', href: '#about' }]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\" />;"
+        },
+        {
+          "name": "Custom actions",
+          "description": "Figma Other Actions takes any Buttons and IconButtons, with any icon (IconButton's `iconName`, Figma's icon swap).\nHere a theme toggle and a share button, and a small secondary Button.",
+          "code": "const CustomActions = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"moon\" label=\"Switch to dark mode\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"share-2\" label=\"Share this page\" onClick={() => {}} />\n      <Button variant=\"secondary\" size=\"small\" onClick={() => {}}>\n        Contact\n      </Button>\n    </>)}\n    linksLabel=\"Main\" />;"
+        },
+        {
+          "name": "No logo",
+          "description": "Figma `showLogo` off: in code, leave out `logo`.",
+          "code": "const NoLogo = () => <Header\n    logo={undefined}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\" />;"
+        },
+        {
+          "name": "No actions",
+          "description": "Figma `showActions` off: in code, leave out `actions`.",
+          "code": "const NoActions = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={undefined}\n    linksLabel=\"Main\" />;"
+        },
+        {
+          "name": "Narrow",
+          "description": "Code only: on a narrow screen (here a 320px phone viewport) four links wrap onto a second row. Figma doesn't\ndraw this; a mobile header is still to be designed.",
+          "code": "const Narrow = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[...links, { label: 'About', href: '#about' }]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\" />;"
         }
       ]
     },

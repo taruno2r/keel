@@ -45,10 +45,10 @@
 }
 
 /* State = hover and active (drawn the same): Figma draws the underline as a bottom stroke, inside the label's
-   frame, of border/width/sm in border/default (not the text colour). A 1px background line at the bottom of the
+   frame, of border/width/sm in text/secondary, the label's colour. A 1px background line at the bottom of the
    label's box draws the same thing without changing its height, as a border would. */
 .keel-breadcrumbs__link:is(:hover, :active) {
-  background: linear-gradient(var(--keel-color-border-default), var(--keel-color-border-default)) left bottom / 100%
+  background: linear-gradient(var(--keel-color-text-secondary), var(--keel-color-text-secondary)) left bottom / 100%
     var(--keel-border-width-sm) no-repeat;
 }
 

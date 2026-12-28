@@ -171,6 +171,42 @@
         "linksLabel": "The links' name for screen readers (their nav landmark), defaulting to “Footer”. Not visible, so not in Figma."
       }
     },
+    "Header": {
+      "properties": {
+        "Logo": {
+          "code": "logo",
+          "note": "Figma's slot holds the logo; in code it's the logo prop, drawn as a link to logoHref (Figma annotation: the logo goes to the home page)."
+        },
+        "Navigation Links": {
+          "code": "links",
+          "note": "Figma's slot holds 1 to 4 private .HeaderLink instances; in code each one is an item ({ label, href, currentPage }). .HeaderLink's label and currentPage are the item's label and currentPage (bold, aria-current=\"page\"). .HeaderLink's State (hover, active, focused) is browser states. Code documents the 1 to 4 limit on links but doesn't enforce it. Each link's href is code-only: Figma draws the look, not the link target.",
+          "limits": {
+            "min": 1,
+            "max": 4
+          }
+        },
+        "Other Actions": {
+          "code": "actions",
+          "note": "Figma's slot holds up to 4 Buttons and IconButtons; in code they're the actions prop. Code documents the limit of 4 but doesn't enforce it.",
+          "limits": {
+            "max": 4
+          }
+        },
+        "showLogo": {
+          "code": null,
+          "note": "Figma hides the Logo slot (and its gap) with this boolean, because an instance can't leave a frame out. In code, leave out logo instead: no logo, no gap. A decision, 2026-12-28."
+        },
+        "showActions": {
+          "code": null,
+          "note": "Figma hides the Other Actions slot with this boolean. In code, leave out actions instead. A decision, 2026-12-28."
+        }
+      },
+      "codeOnly": {
+        "logoHref": "Where the logo links to, defaulting to “/” (the home page, Figma annotation). Figma draws the look, not the link target.",
+        "logoLabel": "The logo link's accessible name, for a logo with none of its own. Not visible.",
+        "linksLabel": "The links' name for screen readers (their nav landmark), defaulting to “Main”. Not visible, so not in Figma."
+      }
+    },
     "Icon": {
       "properties": {
         "name": {

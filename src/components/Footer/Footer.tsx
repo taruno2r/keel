@@ -34,7 +34,7 @@ export interface FooterProps extends HTMLAttributes<HTMLElement> {
 /**
  * Use the footer at the bottom of every page, for the copyright and up to five links to pages people look
  * for at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. For the main way
- * around the product, use the navigation instead.
+ * around the product, use the header instead.
  */
 export function Footer({ copyrightText, children, linksLabel = 'Footer', className, ...rest }: FooterProps) {
   const links = flatten(children)
@@ -44,15 +44,14 @@ export function Footer({ copyrightText, children, linksLabel = 'Footer', classNa
     )
   return (
     <footer className={['keel-footer', className].filter(Boolean).join(' ')} {...rest}>
-      <Separator />
-      <div className="keel-footer__layout">
-        <p className="keel-footer__copyright">{copyrightText}</p>
-        {links.length > 0 && (
-          <nav aria-label={linksLabel} className="keel-footer__links">
-            {links.slice(0, MAX_LINKS)}
-          </nav>
-        )}
-      </div>
+      {/* Figma's Separator along the top edge: decoration, the footer landmark already starts here. */}
+      <Separator className="keel-footer__separator" aria-hidden="true" />
+      <p className="keel-footer__copyright">{copyrightText}</p>
+      {links.length > 0 && (
+        <nav aria-label={linksLabel} className="keel-footer__links">
+          {links.slice(0, MAX_LINKS)}
+        </nav>
+      )}
     </footer>
   )
 }

@@ -39,6 +39,11 @@ export interface HeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'children
    */
   links: HeaderLinkItem[]
   /**
+   * Same as Figma `linksPosition`: `start` puts the links right after the logo, `end` puts them at the end,
+   * before any `actions`, with the logo staying at the start. Defaults to `start`.
+   */
+  linksPosition?: 'start' | 'end'
+  /**
    * Figma `Other Actions` (a slot for up to 4 Button and IconButton): actions at the end, like contact or
    * share buttons. Leave it out for none (Figma `showActions` off). Code doesn't enforce the limit of 4.
    */
@@ -66,6 +71,7 @@ export function Header({
   logoHref = '/',
   logoLabel,
   links,
+  linksPosition = 'start',
   actions,
   linksLabel = 'Main',
   maxContentWidth,
@@ -78,7 +84,11 @@ export function Header({
     ...style,
   } as CSSProperties
   return (
-    <header className={['keel-header', className].filter(Boolean).join(' ')} style={vars} {...rest}>
+    <header
+      className={['keel-header', `keel-header--links-${linksPosition}`, className].filter(Boolean).join(' ')}
+      style={vars}
+      {...rest}
+    >
       {/* Figma "Layout": the content, up to maxContentWidth wide and centred. */}
       <div className="keel-header__layout">
         <div className="keel-header__start">

@@ -3,6 +3,12 @@
 All notable changes to `@taruno2r/keel`. Versions follow [semantic versioning](https://semver.org); until 1.0.0, a
 minor version (0.x.0) can include breaking changes.
 
+## Unreleased
+
+- **Header links position.** `linksPosition="end"` puts the navigation links at the end, before any actions,
+  with the logo at the start (Figma `linksPosition`). They stay in the navigation landmark, with `aria-current`.
+  Defaults to `start`, so existing headers don't change.
+
 ## 0.3.0 (2026-12-30)
 
 - **Card eyebrow.** `eyebrow` shows one short line above the title, like a date, a type or a reading time (Figma

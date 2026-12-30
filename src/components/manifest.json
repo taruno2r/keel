@@ -824,6 +824,13 @@
           "description": "Figma `Navigation Links` (a slot for 1 to 4 `.HeaderLink`): the main pages, in order. Mark the page people\nare on with `currentPage`. Code doesn't enforce the 1 to 4 limit."
         },
         {
+          "name": "linksPosition",
+          "type": "'start' | 'end'",
+          "required": false,
+          "default": "'start'",
+          "description": "Same as Figma `linksPosition`: `start` puts the links right after the logo, `end` puts them at the end,\nbefore any `actions`, with the logo staying at the start. Defaults to `start`."
+        },
+        {
           "name": "actions",
           "type": "ReactNode",
           "required": false,
@@ -883,6 +890,21 @@
           "name": "Max content width",
           "description": "Code only (Figma annotation on Layout): `maxContentWidth` caps the content's width and centres it, while the\nseparator runs edge to edge. Here 1104px in a 1280px-wide page, so the content starts 88px from each edge.\nScroll sideways in a narrow window.",
           "code": "const MaxContentWidth = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\"\n    maxContentWidth={1104} />;"
+        },
+        {
+          "name": "Links end",
+          "description": "Figma linksPosition = end: the logo at the start, the links at the end, before the actions.",
+          "code": "const LinksEnd = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\"\n    linksPosition=\"end\" />;"
+        },
+        {
+          "name": "Links end, max content width",
+          "description": "Figma linksPosition = end, with no actions and the content capped at 1104px (`maxContentWidth`): the\nportfolio's home page header, the site name at the start and the links at the end.",
+          "code": "const LinksEndMaxContentWidth = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={undefined}\n    linksLabel=\"Main\"\n    linksPosition=\"end\"\n    maxContentWidth={1104} />;"
+        },
+        {
+          "name": "Links end, no logo",
+          "description": "Code only: linksPosition = end with no logo. The links stay at the end.",
+          "code": "const LinksEndNoLogo = () => <Header\n    logo={undefined}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={undefined}\n    linksLabel=\"Main\"\n    linksPosition=\"end\" />;"
         }
       ]
     },

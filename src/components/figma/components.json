@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-28T06:35:08.311Z"
+    "exportedAt": "2026-12-30T09:12:41.866Z"
   },
   "components": [
     {
@@ -314,6 +314,11 @@
           "default": "Card Description"
         },
         {
+          "name": "eyebrow",
+          "type": "TEXT",
+          "default": "Eyebrow"
+        },
+        {
           "name": "label",
           "type": "TEXT",
           "nested": "Badge",
@@ -345,6 +350,11 @@
         },
         {
           "name": "showDescription",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "showEyebrow",
           "type": "BOOLEAN",
           "default": true
         },

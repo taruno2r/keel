@@ -16,6 +16,17 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | '
   /** Same as Figma `title`: the card's heading. Up to two lines, then it ends in “…”. */
   title: string
   /**
+   * Figma `eyebrow` and `showEyebrow`: one short line above the title, like a date (“July 2026”), a type
+   * (“Case study”) or a reading time (“5 min read”). Passing it shows it. Up to two lines, then it ends in “…”.
+   * Screen readers hear it after the title, since the title comes first in the HTML.
+   */
+  eyebrow?: string
+  /**
+   * With `eyebrow`, when it's a date: the date in machine-readable form, like `2026-07` or `2026-07-14`. The
+   * eyebrow then renders as `<time datetime="…">`. Not visible, so not in Figma.
+   */
+  eyebrowDateTime?: string
+  /**
    * Figma `description` and `showDescription`: the text under the title. Passing it shows it; leave it out
    * for a title-only card. Any length.
    */
@@ -93,6 +104,8 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | '
  */
 export function Card({
   title,
+  eyebrow,
+  eyebrowDateTime,
   description,
   orientation = 'vertical',
   image,
@@ -156,6 +169,15 @@ export function Card({
         {badge !== undefined && <Badge label={badge} variant={badgeVariant} />}
         <Part className="keel-card__text">
           <Title className="keel-card__title">{title}</Title>
+          {/* After the title in the HTML so screen readers hear the title first; CSS shows it above. */}
+          {eyebrow !== undefined &&
+            (eyebrowDateTime !== undefined ? (
+              <time className="keel-card__eyebrow" dateTime={eyebrowDateTime}>
+                {eyebrow}
+              </time>
+            ) : (
+              <Part className="keel-card__eyebrow">{eyebrow}</Part>
+            ))}
           {description !== undefined && <Part className="keel-card__description">{description}</Part>}
         </Part>
         {children != null && children !== false && <Part className="keel-card__custom">{children}</Part>}

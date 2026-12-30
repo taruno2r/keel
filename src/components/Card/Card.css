@@ -42,14 +42,16 @@
   box-shadow: inset 0 0 0 var(--keel-border-width-sm) var(--keel-color-border-subtle);
 }
 
-/* Image: Figma draws it 2:1 in both orientations (288×144, 296×148) with square corners, cropped to fill
-   (image fill FILL). Horizontal: the image and the content each take half the width (both FILL). */
+/* Image: Figma draws it 2:1 in both orientations (288×144, 296×148), cropped to fill (image fill FILL). Its four
+   corners are bound to border/radius/xlg, the card's radius (#95), so code uses the card's radius and follows
+   `radius`. Horizontal: the image and the content each take half the width (both FILL). */
 .keel-card__image {
   display: block;
   flex: none;
   width: 100%;
   aspect-ratio: 2 / 1;
   overflow: hidden;
+  border-radius: var(--keel-card-radius);
   /* Code only: the empty image area while the photo loads or when it fails (decided: keep the area). Figma
      has no token for it; surface/card is the neutral fill Keel uses behind content (the default Badge). */
   background: var(--keel-color-surface-card);
@@ -74,7 +76,7 @@
   gap: var(--keel-spacing-3x);
   min-width: 0;
 }
-/* Text Elements: gap spacing/1x between title and description. */
+/* Text Elements: gap spacing/1x between the eyebrow, title and description. */
 .keel-card__text {
   display: flex;
   flex-direction: column;
@@ -90,20 +92,28 @@
   line-clamp: 2;
   overflow: hidden;
   margin: 0;
-  font-family: var(--keel-font-family-heading);
-  font-weight: var(--keel-font-weight-inter-bold);
-  font-size: var(--keel-typography-font-size-20);
-  line-height: var(--keel-typography-line-height-24);
+  font: var(--keel-typography-heading-h6);
   color: var(--keel-color-text-primary);
+}
+
+/* Eyebrow: text style "Typography/Body/XSmall" in text/secondary, up to two lines ending in "…" (Figma
+   truncation, max lines 2). It follows the title in the HTML, so `order` puts it above the title, as Figma
+   draws it. */
+.keel-card__eyebrow {
+  order: -1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font: var(--keel-typography-body-xsmall);
+  color: var(--keel-color-text-secondary);
 }
 
 /* Description: text style "Typography/Body/Medium", any length (Figma has no truncation). */
 .keel-card__description {
   display: block;
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
   color: var(--keel-color-text-secondary);
 }
 

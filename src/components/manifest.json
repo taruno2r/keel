@@ -353,6 +353,18 @@
           "description": "Same as Figma `title`: the card's heading. Up to two lines, then it ends in “…”."
         },
         {
+          "name": "eyebrow",
+          "type": "string",
+          "required": false,
+          "description": "Figma `eyebrow` and `showEyebrow`: one short line above the title, like a date (“July 2026”), a type\n(“Case study”) or a reading time (“5 min read”). Passing it shows it. Up to two lines, then it ends in “…”.\nScreen readers hear it after the title, since the title comes first in the HTML."
+        },
+        {
+          "name": "eyebrowDateTime",
+          "type": "string",
+          "required": false,
+          "description": "With `eyebrow`, when it's a date: the date in machine-readable form, like `2026-07` or `2026-07-14`. The\neyebrow then renders as `<time datetime=\"…\">`. Not visible, so not in Figma."
+        },
+        {
           "name": "description",
           "type": "string",
           "required": false,
@@ -459,78 +471,93 @@
       "examples": [
         {
           "name": "Default",
-          "description": "Figma orientation = vertical, State = default, with its defaults: image, badge, title, description and a Button.",
-          "code": "const Default = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+          "description": "Figma orientation = vertical, State = default, with its defaults: image, badge, eyebrow, title, description and a Button.",
+          "code": "const Default = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"Eyebrow\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
         },
         {
           "name": "Horizontal",
           "description": "Figma orientation = horizontal: the image beside the text, each taking half the width (Figma draws it 640px wide).",
-          "code": "const Horizontal = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"horizontal\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+          "code": "const Horizontal = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"Eyebrow\"\n    description=\"Card Description\"\n    orientation=\"horizontal\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
         },
         {
           "name": "Without Image",
           "description": "Figma showImage = false: a text-only card.",
-          "code": "const WithoutImage = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={undefined}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+          "code": "const WithoutImage = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"Eyebrow\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={undefined}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
         },
         {
           "name": "Title Only",
           "description": "Figma showBadge = false, showDescription = false, showActions = false: the title only.",
-          "code": "const TitleOnly = () => <Card\n    title=\"Card Title\"\n    description={undefined}\n    orientation=\"vertical\"\n    image={undefined}\n    imageAlt=\"\"\n    badge={undefined}\n    badgeVariant=\"default\"\n    actions={undefined}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+          "code": "const TitleOnly = () => <Card\n    title=\"Card Title\"\n    eyebrow={undefined}\n    description={undefined}\n    orientation=\"vertical\"\n    image={undefined}\n    imageAlt=\"\"\n    badge={undefined}\n    badgeVariant=\"default\"\n    actions={undefined}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
         },
         {
           "name": "Badge Variant",
           "description": "Figma's exposed Badge with variant = success.",
-          "code": "const BadgeVariant = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Active\"\n    badgeVariant=\"success\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+          "code": "const BadgeVariant = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"Eyebrow\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Active\"\n    badgeVariant=\"success\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
         },
         {
           "name": "Actions",
           "description": "Figma Actions slot with a Button and a Link side by side.",
-          "code": "const Actions = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={(<>\n      <Button size=\"medium\">Open</Button>\n      <Link href=\"#details\">Details</Link>\n    </>)}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+          "code": "const Actions = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"Eyebrow\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={(<>\n      <Button size=\"medium\">Open</Button>\n      <Link href=\"#details\">Details</Link>\n    </>)}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
         },
         {
           "name": "Full Width Action",
           "description": "Figma Actions slot (Fill width) with its Button set to Fill: a Button with `width=\"100%\"` spans the card.",
-          "code": "const FullWidthAction = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge={undefined}\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\" width=\"100%\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+          "code": "const FullWidthAction = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"Eyebrow\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge={undefined}\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\" width=\"100%\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
         },
         {
           "name": "Custom Content",
           "description": "Figma customContent = true: anything in the Children slot, between the text and the actions.",
-          "code": "const CustomContent = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3}>(<p style={{ margin: 0, color: 'var(--keel-color-text-secondary)', fontSize: 'var(--keel-typography-font-size-14)' }}>Updated 3 days ago by Taylor Owens\n            </p>)</Card>;"
+          "code": "const CustomContent = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"Eyebrow\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3}>(<p style={{ margin: 0, color: 'var(--keel-color-text-secondary)', fontSize: 'var(--keel-typography-font-size-14)' }}>Updated 3 days ago by Taylor Owens\n            </p>)</Card>;"
         },
         {
           "name": "Without Border",
           "description": "Figma showBorder = false.",
-          "code": "const WithoutBorder = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder={false}\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+          "code": "const WithoutBorder = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"Eyebrow\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder={false}\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
         },
         {
           "name": "Clickable",
           "description": "Figma State = hover, active and focused: a card with `href` is one link. Hover it, press it (it scales to\ninteractive/active/scale-3) and Tab to it for the focus ring. Actions aren’t shown on a clickable card.",
-          "code": "const Clickable = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"New\"\n    badgeVariant=\"accent\"\n    actions={undefined}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3}\n    href=\"#article\" />;"
+          "code": "const Clickable = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"Eyebrow\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"New\"\n    badgeVariant=\"accent\"\n    actions={undefined}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3}\n    href=\"#article\" />;"
         },
         {
           "name": "Clickable Button",
           "description": "Figma State = hover, active and focused, as a button: a card with `onClick`. Its title is plain text, not a heading.",
-          "code": "const ClickableButton = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={undefined}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3}\n    onClick={() => {}} />;"
+          "code": "const ClickableButton = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"Eyebrow\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={undefined}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3}\n    onClick={() => {}} />;"
+        },
+        {
+          "name": "Eyebrow Date",
+          "description": "Figma `eyebrow` as a date: with `eyebrowDateTime` (code only) it renders as `<time datetime=\"2026-07\">`.",
+          "code": "const EyebrowDate = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"July 2026\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge={undefined}\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3}\n    eyebrowDateTime=\"2026-07\" />;"
+        },
+        {
+          "name": "Without Eyebrow",
+          "description": "Figma `showEyebrow` = false: no line above the title.",
+          "code": "const WithoutEyebrow = () => <Card\n    title=\"Card Title\"\n    eyebrow={undefined}\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
         },
         {
           "name": "Custom Padding And Radius",
           "description": "Code only (Figma annotations): `padding` and `radius` take any spacing or radius token. Here 2x and lg.",
-          "code": "const CustomPaddingAndRadius = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={undefined}\n    showBorder\n    padding=\"2x\"\n    radius=\"lg\"\n    headingLevel={3}\n    href=\"#article\" />;"
+          "code": "const CustomPaddingAndRadius = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"Eyebrow\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={undefined}\n    showBorder\n    padding=\"2x\"\n    radius=\"lg\"\n    headingLevel={3}\n    href=\"#article\" />;"
+        },
+        {
+          "name": "No Padding",
+          "description": "`padding=\"0\"` without a border, in both orientations: the image keeps the card's radius on all four corners\n(#95), so it sits flush with the card's edge.",
+          "code": "const NoPadding = () => <div style={{ display: 'grid', gap: 'var(--keel-spacing-6x)' }}>\n    <div style={{ maxWidth: 320 }}><Card\n            title=\"Card Title\"\n            eyebrow=\"Eyebrow\"\n            description=\"Card Description\"\n            orientation=\"vertical\"\n            image={sampleImage}\n            imageAlt=\"\"\n            badge=\"Badge\"\n            badgeVariant=\"default\"\n            actions={undefined}\n            showBorder={false}\n            padding=\"0\"\n            radius=\"xlg\"\n            headingLevel={3}\n            href=\"#article\" /></div>\n    <Card\n        title=\"Card Title\"\n        eyebrow=\"Eyebrow\"\n        description=\"Card Description\"\n        image={sampleImage}\n        imageAlt=\"\"\n        badge=\"Badge\"\n        badgeVariant=\"default\"\n        actions={undefined}\n        showBorder={false}\n        padding=\"0\"\n        radius=\"xlg\"\n        headingLevel={3}\n        href=\"#article\"\n        orientation=\"horizontal\" />\n</div>;"
         },
         {
           "name": "Long Text",
           "description": "Code only: a long title stops after two lines with “…”, as Figma truncates it; the description wraps.",
-          "code": "const LongText = () => <Card\n    title=\"A much longer card title that keeps going well past the two lines a card title is allowed\"\n    description=\"The description has no limit, so it wraps onto as many lines as it needs, and the card grows to fit it.\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+          "code": "const LongText = () => <Card\n    title=\"A much longer card title that keeps going well past the two lines a card title is allowed\"\n    eyebrow=\"A long eyebrow also stops after two lines with “…”, the same way Figma truncates the title above it\"\n    description=\"The description has no limit, so it wraps onto as many lines as it needs, and the card grows to fit it.\"\n    orientation=\"vertical\"\n    image={sampleImage}\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
         },
         {
           "name": "Image Fails To Load",
           "description": "Code only: an image that fails to load leaves the empty image area.",
-          "code": "const ImageFailsToLoad = () => <Card\n    title=\"Card Title\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image=\"https://invalid.example/missing.png\"\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
+          "code": "const ImageFailsToLoad = () => <Card\n    title=\"Card Title\"\n    eyebrow=\"Eyebrow\"\n    description=\"Card Description\"\n    orientation=\"vertical\"\n    image=\"https://invalid.example/missing.png\"\n    imageAlt=\"\"\n    badge=\"Badge\"\n    badgeVariant=\"default\"\n    actions={<Button size=\"medium\">Label</Button>}\n    showBorder\n    padding=\"4x\"\n    radius=\"xlg\"\n    headingLevel={3} />;"
         },
         {
           "name": "All Variants",
           "description": "Every Figma variant: vertical and horizontal, static and clickable.",
-          "code": "const AllVariants = () => <div style={{ display: 'grid', gap: 'var(--keel-spacing-6x)' }}>\n    <div style={{ maxWidth: 320 }}><Card\n            title=\"Card Title\"\n            description=\"Card Description\"\n            orientation=\"vertical\"\n            image={sampleImage}\n            imageAlt=\"\"\n            badge=\"Badge\"\n            badgeVariant=\"default\"\n            actions={<Button size=\"medium\">Label</Button>}\n            showBorder\n            padding=\"4x\"\n            radius=\"xlg\"\n            headingLevel={3} /></div>\n    <div style={{ maxWidth: 320 }}><Card\n            title=\"Card Title\"\n            description=\"Card Description\"\n            orientation=\"vertical\"\n            image={sampleImage}\n            imageAlt=\"\"\n            badge=\"Badge\"\n            badgeVariant=\"default\"\n            showBorder\n            padding=\"4x\"\n            radius=\"xlg\"\n            headingLevel={3}\n            href=\"#article\"\n            actions={undefined} /></div>\n    <Card\n        title=\"Card Title\"\n        description=\"Card Description\"\n        image={sampleImage}\n        imageAlt=\"\"\n        badge=\"Badge\"\n        badgeVariant=\"default\"\n        actions={<Button size=\"medium\">Label</Button>}\n        showBorder\n        padding=\"4x\"\n        radius=\"xlg\"\n        headingLevel={3}\n        orientation=\"horizontal\" />\n    <Card\n        title=\"Card Title\"\n        description=\"Card Description\"\n        image={sampleImage}\n        imageAlt=\"\"\n        badge=\"Badge\"\n        badgeVariant=\"default\"\n        showBorder\n        padding=\"4x\"\n        radius=\"xlg\"\n        headingLevel={3}\n        orientation=\"horizontal\"\n        href=\"#article\"\n        actions={undefined} />\n</div>;"
+          "code": "const AllVariants = () => <div style={{ display: 'grid', gap: 'var(--keel-spacing-6x)' }}>\n    <div style={{ maxWidth: 320 }}><Card\n            title=\"Card Title\"\n            eyebrow=\"Eyebrow\"\n            description=\"Card Description\"\n            orientation=\"vertical\"\n            image={sampleImage}\n            imageAlt=\"\"\n            badge=\"Badge\"\n            badgeVariant=\"default\"\n            actions={<Button size=\"medium\">Label</Button>}\n            showBorder\n            padding=\"4x\"\n            radius=\"xlg\"\n            headingLevel={3} /></div>\n    <div style={{ maxWidth: 320 }}><Card\n            title=\"Card Title\"\n            eyebrow=\"Eyebrow\"\n            description=\"Card Description\"\n            orientation=\"vertical\"\n            image={sampleImage}\n            imageAlt=\"\"\n            badge=\"Badge\"\n            badgeVariant=\"default\"\n            showBorder\n            padding=\"4x\"\n            radius=\"xlg\"\n            headingLevel={3}\n            href=\"#article\"\n            actions={undefined} /></div>\n    <Card\n        title=\"Card Title\"\n        eyebrow=\"Eyebrow\"\n        description=\"Card Description\"\n        image={sampleImage}\n        imageAlt=\"\"\n        badge=\"Badge\"\n        badgeVariant=\"default\"\n        actions={<Button size=\"medium\">Label</Button>}\n        showBorder\n        padding=\"4x\"\n        radius=\"xlg\"\n        headingLevel={3}\n        orientation=\"horizontal\" />\n    <Card\n        title=\"Card Title\"\n        eyebrow=\"Eyebrow\"\n        description=\"Card Description\"\n        image={sampleImage}\n        imageAlt=\"\"\n        badge=\"Badge\"\n        badgeVariant=\"default\"\n        showBorder\n        padding=\"4x\"\n        radius=\"xlg\"\n        headingLevel={3}\n        orientation=\"horizontal\"\n        href=\"#article\"\n        actions={undefined} />\n</div>;"
         }
       ]
     },

@@ -3,6 +3,13 @@
 All notable changes to `@taruno2r/keel`. Versions follow [semantic versioning](https://semver.org); until 1.0.0, a
 minor version (0.x.0) can include breaking changes.
 
+## Unreleased
+
+- **Card eyebrow.** `eyebrow` shows one short line above the title, like a date, a type or a reading time (Figma
+  `eyebrow` and `showEyebrow`), in Body XSmall. With `eyebrowDateTime` it renders as `<time datetime="…">`.
+- **Card image corners.** The image now has the card's radius on all four corners, so it follows `radius` and
+  sits flush with the card's edge at `padding="0"`. With the default padding, its corners were square before.
+
 ## 0.2.0 (2026-12-28)
 
 - **Text styles from Figma.** Every Figma text style is now synced and generated: a `font` value

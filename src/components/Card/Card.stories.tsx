@@ -27,6 +27,7 @@ const meta = {
   decorators: [(Story, { parameters }) => <div style={{ maxWidth: parameters.cardWidth ?? 320 }}><Story /></div>],
   args: {
     title: 'Card Title',
+    eyebrow: 'Eyebrow',
     description: 'Card Description',
     orientation: 'vertical',
     image: sampleImage,
@@ -41,6 +42,8 @@ const meta = {
   },
   argTypes: {
     title: { control: 'text' },
+    eyebrow: { control: 'text' },
+    eyebrowDateTime: { control: 'text' },
     description: { control: 'text' },
     orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
     image: { control: 'text' },
@@ -63,7 +66,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Figma orientation = vertical, State = default, with its defaults: image, badge, title, description and a Button. */
+/** Figma orientation = vertical, State = default, with its defaults: image, badge, eyebrow, title, description and a Button. */
 export const Default: Story = {}
 
 /** Figma orientation = horizontal: the image beside the text, each taking half the width (Figma draws it 640px wide). */
@@ -79,7 +82,7 @@ export const WithoutImage: Story = {
 
 /** Figma showBadge = false, showDescription = false, showActions = false: the title only. */
 export const TitleOnly: Story = {
-  args: { image: undefined, badge: undefined, description: undefined, actions: undefined },
+  args: { image: undefined, badge: undefined, eyebrow: undefined, description: undefined, actions: undefined },
 }
 
 /** Figma's exposed Badge with variant = success. */
@@ -133,14 +136,40 @@ export const ClickableButton: Story = {
   args: { onClick: fn(), actions: undefined },
 }
 
+/** Figma `eyebrow` as a date: with `eyebrowDateTime` (code only) it renders as `<time datetime="2026-07">`. */
+export const EyebrowDate: Story = {
+  args: { eyebrow: 'July 2026', eyebrowDateTime: '2026-07', badge: undefined },
+}
+
+/** Figma `showEyebrow` = false: no line above the title. */
+export const WithoutEyebrow: Story = {
+  args: { eyebrow: undefined },
+}
+
 /** Code only (Figma annotations): `padding` and `radius` take any spacing or radius token. Here 2x and lg. */
 export const CustomPaddingAndRadius: Story = {
   args: { padding: '2x', radius: 'lg', href: '#article', actions: undefined },
 }
 
+/**
+ * `padding="0"` without a border, in both orientations: the image keeps the card's radius on all four corners
+ * (#95), so it sits flush with the card's edge.
+ */
+export const NoPadding: Story = {
+  parameters: { cardWidth: 640 },
+  args: { padding: '0', showBorder: false, actions: undefined, href: '#article' },
+  render: (args) => (
+    <div style={{ display: 'grid', gap: 'var(--keel-spacing-6x)' }}>
+      <div style={{ maxWidth: 320 }}><Card {...args} /></div>
+      <Card {...args} orientation="horizontal" />
+    </div>
+  ),
+}
+
 /** Code only: a long title stops after two lines with “…”, as Figma truncates it; the description wraps. */
 export const LongText: Story = {
   args: {
+    eyebrow: 'A long eyebrow also stops after two lines with “…”, the same way Figma truncates the title above it',
     title: 'A much longer card title that keeps going well past the two lines a card title is allowed',
     description:
       'The description has no limit, so it wraps onto as many lines as it needs, and the card grows to fit it.',

@@ -31,6 +31,7 @@ const meta = {
   argTypes: {
     copyrightText: { control: 'text' },
     linksLabel: { control: 'text' },
+    maxContentWidth: { control: 'number' },
     children: { control: false },
   },
 } satisfies Meta<typeof Footer>
@@ -70,4 +71,16 @@ export const CopyrightOnly: Story = {
 export const Narrow: Story = {
   args: FiveLinks.args,
   globals: { viewport: { value: 'mobile1' } },
+}
+
+/**
+ * Code only (Figma annotation on Layout): `maxContentWidth` caps the content's width and centres it, while the
+ * separator runs edge to edge. Here 1104px in a 1280px-wide page, so the content starts 88px from each edge.
+ * Scroll sideways in a narrow window.
+ */
+export const MaxContentWidth: Story = {
+  name: 'Max content width',
+  args: { maxContentWidth: 1104 },
+  parameters: { layout: 'fullscreen' },
+  decorators: [(Story) => <div style={{ width: 1280 }}><Story /></div>],
 }

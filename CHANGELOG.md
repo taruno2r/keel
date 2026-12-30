@@ -9,6 +9,9 @@ minor version (0.x.0) can include breaking changes.
   `eyebrow` and `showEyebrow`), in Body XSmall. With `eyebrowDateTime` it renders as `<time datetime="…">`.
 - **Card image corners.** The image now has the card's radius on all four corners, so it follows `radius` and
   sits flush with the card's edge at `padding="0"`. With the default padding, its corners were square before.
+- **Header and Footer content width.** `maxContentWidth` caps the content's width in pixels and centres it, while
+  the separator still runs edge to edge, so the content can line up with the page's column. Without it, nothing
+  changes.
 
 ## 0.2.0 (2026-12-28)
 

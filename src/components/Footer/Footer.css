@@ -7,6 +7,19 @@
 .keel-footer {
   position: relative;
   display: flex;
+  align-items: center;
+  /* Centres the Layout once it reaches maxContentWidth. */
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--keel-spacing-3x) var(--keel-spacing-4x);
+}
+
+/* Figma "Layout": fills the footer, up to its max width (Figma annotation: the maxContentWidth prop, any pixel
+   value; none by default, since page widths are the site's, #86), centred. The Separator stays edge to edge. */
+.keel-footer__layout {
+  display: flex;
+  flex: 1;
   /* Code only (Figma's row doesn't wrap): when the copyright and links don't fit on one row, like five links on a
      320px screen, the links move to their own row under the copyright, spacing/4x below it. */
   flex-wrap: wrap;
@@ -14,9 +27,8 @@
   justify-content: space-between;
   /* Figma's gap is ignored by space between (and unbound), so code keeps at least spacing/4x between them. */
   gap: var(--keel-spacing-4x);
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--keel-spacing-3x) var(--keel-spacing-4x);
+  min-width: 0;
+  max-width: var(--keel-footer-max-content-width, none);
 }
 
 /* Figma's Separator is placed absolutely along the top edge, inside the footer, so it adds no height. */

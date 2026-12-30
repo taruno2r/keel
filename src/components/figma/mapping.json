@@ -173,7 +173,8 @@
         }
       },
       "codeOnly": {
-        "linksLabel": "The links' name for screen readers (their nav landmark), defaulting to “Footer”. Not visible, so not in Figma."
+        "linksLabel": "The links' name for screen readers (their nav landmark), defaulting to “Footer”. Not visible, so not in Figma.",
+        "maxContentWidth": "The widest the content gets, in pixels (any value; none by default, since page widths are the site's, #86). In Figma the designer sets the Layout layer's max width instead, as its annotation says."
       }
     },
     "Header": {
@@ -209,7 +210,8 @@
       "codeOnly": {
         "logoHref": "Where the logo links to, defaulting to “/” (the home page, Figma annotation). Figma draws the look, not the link target.",
         "logoLabel": "The logo link's accessible name, for a logo with none of its own. Not visible.",
-        "linksLabel": "The links' name for screen readers (their nav landmark), defaulting to “Main”. Not visible, so not in Figma."
+        "linksLabel": "The links' name for screen readers (their nav landmark), defaulting to “Main”. Not visible, so not in Figma.",
+        "maxContentWidth": "The widest the content gets, in pixels (any value; none by default, since page widths are the site's, #86). In Figma the designer sets the Layout layer's max width instead, as its annotation says."
       }
     },
     "Icon": {

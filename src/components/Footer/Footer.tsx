@@ -1,4 +1,4 @@
-import { Children, Fragment, isValidElement, type HTMLAttributes, type ReactElement, type ReactNode } from 'react'
+import { Children, Fragment, isValidElement, type CSSProperties, type HTMLAttributes, type ReactElement, type ReactNode } from 'react'
 import { Separator } from '../Separator'
 import './Footer.css'
 
@@ -29,6 +29,13 @@ export interface FooterProps extends HTMLAttributes<HTMLElement> {
    * not in Figma.
    */
   linksLabel?: string
+  /**
+   * The widest the content gets, in pixels, like `1104`. Past it the content stays centred while the separator above it
+   * still runs edge to edge, so the content can line up with the page's column. Leave it out for content that
+   * spans the full width. Code only: in Figma the designer sets the Layout layer's max width instead, as its
+   * annotation says.
+   */
+  maxContentWidth?: number
 }
 
 /**
@@ -36,22 +43,37 @@ export interface FooterProps extends HTMLAttributes<HTMLElement> {
  * for at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. For the main way
  * around the product, use the header instead.
  */
-export function Footer({ copyrightText, children, linksLabel = 'Footer', className, ...rest }: FooterProps) {
+export function Footer({
+  copyrightText,
+  children,
+  linksLabel = 'Footer',
+  maxContentWidth,
+  className,
+  style,
+  ...rest
+}: FooterProps) {
   const links = flatten(children)
   if (import.meta.env.DEV && links.length > MAX_LINKS)
     console.warn(
       `Footer shows up to ${MAX_LINKS} links, so the last ${links.length - MAX_LINKS} of ${links.length} aren’t shown.`,
     )
+  const vars = {
+    ...(maxContentWidth !== undefined && { '--keel-footer-max-content-width': `${maxContentWidth}px` }),
+    ...style,
+  } as CSSProperties
   return (
-    <footer className={['keel-footer', className].filter(Boolean).join(' ')} {...rest}>
+    <footer className={['keel-footer', className].filter(Boolean).join(' ')} style={vars} {...rest}>
       {/* Figma's Separator along the top edge: decoration, the footer landmark already starts here. */}
       <Separator className="keel-footer__separator" aria-hidden="true" />
-      <p className="keel-footer__copyright">{copyrightText}</p>
-      {links.length > 0 && (
-        <nav aria-label={linksLabel} className="keel-footer__links">
-          {links.slice(0, MAX_LINKS)}
-        </nav>
-      )}
+      {/* Figma "Layout": the content, up to maxContentWidth wide and centred. */}
+      <div className="keel-footer__layout">
+        <p className="keel-footer__copyright">{copyrightText}</p>
+        {links.length > 0 && (
+          <nav aria-label={linksLabel} className="keel-footer__links">
+            {links.slice(0, MAX_LINKS)}
+          </nav>
+        )}
+      </div>
     </footer>
   )
 }

@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from 'react'
+import type { CSSProperties, HTMLAttributes, ReactNode } from 'react'
 import { Separator } from '../Separator'
 import './Header.css'
 
@@ -45,6 +45,13 @@ export interface HeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'children
   actions?: ReactNode
   /** Code only: the links' name for screen readers (a navigation landmark). Defaults to “Main”. Not visible. */
   linksLabel?: string
+  /**
+   * The widest the content gets, in pixels, like `1104`. Past it the content stays centred while the separator
+   * under it still runs edge to edge, so the content can line up with the page's column. Leave it out for
+   * content that spans the full width. Code only: in Figma the designer sets the Layout layer's max width
+   * instead, as its annotation says.
+   */
+  maxContentWidth?: number
 }
 
 /**
@@ -61,36 +68,45 @@ export function Header({
   links,
   actions,
   linksLabel = 'Main',
+  maxContentWidth,
   className,
+  style,
   ...rest
 }: HeaderProps) {
+  const vars = {
+    ...(maxContentWidth !== undefined && { '--keel-header-max-content-width': `${maxContentWidth}px` }),
+    ...style,
+  } as CSSProperties
   return (
-    <header className={['keel-header', className].filter(Boolean).join(' ')} {...rest}>
-      <div className="keel-header__start">
-        {logo != null && logo !== false && (
-          <a className="keel-header__logo" href={logoHref} aria-label={logoLabel}>
-            {logo}
-          </a>
-        )}
-        <nav aria-label={linksLabel} className="keel-header__nav">
-          <ul className="keel-header__links">
-            {links.map((link, index) => (
-              <li key={`${index}-${link.label}`} className="keel-header__item">
-                <a
-                  className={['keel-header__link', link.currentPage && 'keel-header__link--current']
-                    .filter(Boolean)
-                    .join(' ')}
-                  href={link.href}
-                  aria-current={link.currentPage ? 'page' : undefined}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+    <header className={['keel-header', className].filter(Boolean).join(' ')} style={vars} {...rest}>
+      {/* Figma "Layout": the content, up to maxContentWidth wide and centred. */}
+      <div className="keel-header__layout">
+        <div className="keel-header__start">
+          {logo != null && logo !== false && (
+            <a className="keel-header__logo" href={logoHref} aria-label={logoLabel}>
+              {logo}
+            </a>
+          )}
+          <nav aria-label={linksLabel} className="keel-header__nav">
+            <ul className="keel-header__links">
+              {links.map((link, index) => (
+                <li key={`${index}-${link.label}`} className="keel-header__item">
+                  <a
+                    className={['keel-header__link', link.currentPage && 'keel-header__link--current']
+                      .filter(Boolean)
+                      .join(' ')}
+                    href={link.href}
+                    aria-current={link.currentPage ? 'page' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        {actions != null && actions !== false && <div className="keel-header__actions">{actions}</div>}
       </div>
-      {actions != null && actions !== false && <div className="keel-header__actions">{actions}</div>}
       {/* Figma's Separator along the bottom edge: decoration, the header landmark already ends here. */}
       <Separator className="keel-header__separator" aria-hidden="true" />
     </header>

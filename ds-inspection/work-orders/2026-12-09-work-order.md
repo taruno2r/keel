@@ -28,17 +28,17 @@ No station scored red. The first two yellows below are the closest to red and th
 
 ## 🟡 Schedule (yellows)
 
-### 3. Build the four Figma-only components
+### 3. Build the four Figma-only components (Footer done 2026-12-24: #72)
 - **Station:** 1, Coverage · **Evidence:** [verified] Chip, ColorSelector, Footer and Navigation (with `.Navigation Item`) exist in Figma with no code. ColorSelector, Footer and Navigation have no Figma description.
 - **First move:** run `/figma-to-code` on Chip first (it's already described), then Navigation. · **Done when:** `components:check` lists 22 components. · **Effort:** M
 - **Suggested timing:** before the next showing.
 
-### 4. Decide which staples to design next
+### 4. Decide which staples to design next (done 2026-12-28: #58–#84, Select, Modal, Card and six more built)
 - **Station:** 1, Coverage; 8, Feedback · **Evidence:** [verified] no Select or Menu, Dialog, Card, Table, Accordion, Pagination, Breadcrumb, inline Alert, loading state, Avatar group or Date picker. Task detail hit four of them. Breadcrumb and Header pages exist but are empty.
 - **First move:** rank them by which prototypes need them. Select and Dialog are already blocking. · **Done when:** the top three are designed in Figma. · **Effort:** L
 - **Suggested timing:** this quarter.
 
-### 5. File known gaps as issues
+### 5. File known gaps as issues (done 2026-12-28: #57–#88, 16 issues filed)
 - **Station:** 7, Governance; 8, Feedback · **Evidence:** [verified] 0 GitHub issues. Gaps live in `TaskDetail.stories.tsx` and PR descriptions.
 - **First move:** one issue per gap from Stations 1 and 3, labelled `from-prototype` or `from-inspection`. · **Done when:** each work-order item links to an issue. · **Effort:** S
 - **Suggested timing:** this week.

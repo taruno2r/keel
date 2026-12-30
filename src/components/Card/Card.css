@@ -15,8 +15,8 @@
   width: 100%;
   margin: 0;
   padding: var(--keel-card-padding);
-  /* Figma gap spacing/4x between the image and the content. It stays fixed when padding changes (decided). */
-  gap: var(--keel-spacing-4x);
+  /* Figma gap spacing/6x between the image and the content. It stays fixed when padding changes (decided). */
+  gap: var(--keel-spacing-6x);
   border: none;
   border-radius: var(--keel-card-radius);
   /* Code only: clips the image to the corners when padding is small. */
@@ -68,23 +68,23 @@
   object-fit: cover;
 }
 
-/* Content: Figma gap spacing/3x between the badge, text, custom content and actions. */
+/* Content: Figma gap spacing/5x between the badge, text, custom content and actions. */
 .keel-card__content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--keel-spacing-3x);
+  gap: var(--keel-spacing-5x);
   min-width: 0;
 }
-/* Text Elements: gap spacing/1x between the eyebrow, title and description. */
+/* Text Elements: gap spacing/2x between the eyebrow, title and description. */
 .keel-card__text {
   display: flex;
   flex-direction: column;
-  gap: var(--keel-spacing-1x);
+  gap: var(--keel-spacing-2x);
   align-self: stretch;
 }
 
-/* Title: text style "Typography/Heading/H6", up to two lines ending in "…" (Figma truncation, max lines 2). */
+/* Title: text style "Typography/Heading/H5", up to two lines ending in "…" (Figma truncation, max lines 2). */
 .keel-card__title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -92,7 +92,7 @@
   line-clamp: 2;
   overflow: hidden;
   margin: 0;
-  font: var(--keel-typography-heading-h6);
+  font: var(--keel-typography-heading-h5);
   color: var(--keel-color-text-primary);
 }
 
@@ -110,10 +110,10 @@
   color: var(--keel-color-text-secondary);
 }
 
-/* Description: text style "Typography/Body/Medium", any length (Figma has no truncation). */
+/* Description: text style "Typography/Body/Large", any length (Figma has no truncation). */
 .keel-card__description {
   display: block;
-  font: var(--keel-typography-body-medium);
+  font: var(--keel-typography-body-large);
   color: var(--keel-color-text-secondary);
 }
 

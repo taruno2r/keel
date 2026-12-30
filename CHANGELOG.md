@@ -3,7 +3,7 @@
 All notable changes to `@taruno2r/keel`. Versions follow [semantic versioning](https://semver.org); until 1.0.0, a
 minor version (0.x.0) can include breaking changes.
 
-## Unreleased
+## 0.3.0 (2026-12-30)
 
 - **Card eyebrow.** `eyebrow` shows one short line above the title, like a date, a type or a reading time (Figma
   `eyebrow` and `showEyebrow`), in Body XSmall. With `eyebrowDateTime` it renders as `<time datetime="…">`.

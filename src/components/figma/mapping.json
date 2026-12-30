@@ -91,6 +91,10 @@
           "code": "image",
           "note": "Figma shows or hides the Image layer (its fill is the picture); in code, passing the image URL shows it."
         },
+        "showEyebrow": {
+          "code": "eyebrow",
+          "note": "Figma shows or hides the eyebrow; in code, passing eyebrow text shows it."
+        },
         "showBadge": {
           "code": "badge",
           "note": "Figma shows or hides the Badge; in code, passing badge text shows it."
@@ -125,6 +129,7 @@
         }
       },
       "codeOnly": {
+        "eyebrowDateTime": "With eyebrow, when it’s a date: the machine-readable date, so the eyebrow renders as <time datetime>. Not visible, so not in Figma.",
         "imageAlt": "The image’s text for screen readers; empty by default (decorative). Not visible, so not in Figma.",
         "href": "Makes the whole card a link (an <a>) with Figma’s hover, active and focused states, as the set annotation says. Behaviour, not a design property.",
         "target": "With href: where the link opens. Browser behaviour only.",

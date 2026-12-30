@@ -757,6 +757,12 @@
           "required": false,
           "default": "'Footer'",
           "description": "The links’ name for screen readers (they’re a navigation landmark). Defaults to “Footer”. Not visible, so\nnot in Figma."
+        },
+        {
+          "name": "maxContentWidth",
+          "type": "number",
+          "required": false,
+          "description": "The widest the content gets, in pixels, like `1104`. Past it the content stays centred while the separator above it\nstill runs edge to edge, so the content can line up with the page's column. Leave it out for content that\nspans the full width. Code only: in Figma the designer sets the Layout layer's max width instead, as its\nannotation says."
         }
       ],
       "examples": [
@@ -779,6 +785,11 @@
           "name": "Narrow",
           "description": "Code only: on a narrow screen (here a 320px phone viewport) the links move to their own row under the\ncopyright, and wrap.",
           "code": "const Narrow = () => <Footer copyrightText=\"©2026 Keel\" linksLabel=\"Footer\">(<>\n      <Link href=\"#about\">About</Link>\n      <Link href=\"#privacy\">Privacy</Link>\n      <Link href=\"#terms\">Terms</Link>\n      <Link href=\"#help\">Help</Link>\n      <Link href=\"#contact\">Contact</Link>\n    </>)</Footer>;"
+        },
+        {
+          "name": "Max content width",
+          "description": "Code only (Figma annotation on Layout): `maxContentWidth` caps the content's width and centres it, while the\nseparator runs edge to edge. Here 1104px in a 1280px-wide page, so the content starts 88px from each edge.\nScroll sideways in a narrow window.",
+          "code": "const MaxContentWidth = () => <Footer copyrightText=\"©2026 Keel\" linksLabel=\"Footer\" maxContentWidth={1104}>(<>\n      <Link href=\"#privacy\">Privacy</Link>\n      <Link href=\"#terms\">Terms</Link>\n      <Link href=\"#contact\">Contact</Link>\n    </>)</Footer>;"
         }
       ]
     },
@@ -824,6 +835,12 @@
           "required": false,
           "default": "'Main'",
           "description": "Code only: the links' name for screen readers (a navigation landmark). Defaults to “Main”. Not visible."
+        },
+        {
+          "name": "maxContentWidth",
+          "type": "number",
+          "required": false,
+          "description": "The widest the content gets, in pixels, like `1104`. Past it the content stays centred while the separator\nunder it still runs edge to edge, so the content can line up with the page's column. Leave it out for\ncontent that spans the full width. Code only: in Figma the designer sets the Layout layer's max width\ninstead, as its annotation says."
         }
       ],
       "examples": [
@@ -861,6 +878,11 @@
           "name": "Narrow",
           "description": "Code only: on a narrow screen (here a 320px phone viewport) four links wrap onto a second row. Figma doesn't\ndraw this; a mobile header is still to be designed.",
           "code": "const Narrow = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[...links, { label: 'About', href: '#about' }]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\" />;"
+        },
+        {
+          "name": "Max content width",
+          "description": "Code only (Figma annotation on Layout): `maxContentWidth` caps the content's width and centres it, while the\nseparator runs edge to edge. Here 1104px in a 1280px-wide page, so the content starts 88px from each edge.\nScroll sideways in a narrow window.",
+          "code": "const MaxContentWidth = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\"\n    maxContentWidth={1104} />;"
         }
       ]
     },

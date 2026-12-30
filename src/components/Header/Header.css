@@ -10,14 +10,26 @@
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  /* Figma's gap (66, unbound) is ignored by space between. Code keeps at least spacing/4x between the start
-     and the actions, as Footer does. */
-  gap: var(--keel-spacing-4x);
+  /* Centres the Layout once it reaches maxContentWidth. */
+  justify-content: center;
   box-sizing: border-box;
   width: 100%;
   min-height: 40px;
   padding: var(--keel-spacing-4x);
+}
+
+/* Figma "Layout": fills the header, up to its max width (Figma annotation: the maxContentWidth prop, any pixel
+   value; none by default, since page widths are the site's, #86), centred. The Separator stays edge to edge. */
+.keel-header__layout {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  /* Figma's gap (unbound) is ignored by space between. Code keeps at least spacing/4x between the start and
+     the actions, as Footer does. */
+  gap: var(--keel-spacing-4x);
+  min-width: 0;
+  max-width: var(--keel-header-max-content-width, none);
 }
 
 /* Figma "Logo + Nav": the logo, then the links, spacing/6x apart. It takes the room the actions leave, so the

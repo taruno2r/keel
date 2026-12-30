@@ -51,6 +51,7 @@ const meta = {
     links: { control: 'object' },
     actions: { control: false },
     linksLabel: { control: 'text' },
+    maxContentWidth: { control: 'number' },
   },
 } satisfies Meta<typeof Header>
 
@@ -142,4 +143,16 @@ export const LinksOnlyTest: Story = {
 export const Narrow: Story = {
   args: FourLinks.args,
   globals: { viewport: { value: 'mobile1' } },
+}
+
+/**
+ * Code only (Figma annotation on Layout): `maxContentWidth` caps the content's width and centres it, while the
+ * separator runs edge to edge. Here 1104px in a 1280px-wide page, so the content starts 88px from each edge.
+ * Scroll sideways in a narrow window.
+ */
+export const MaxContentWidth: Story = {
+  name: 'Max content width',
+  args: { maxContentWidth: 1104 },
+  parameters: { layout: 'fullscreen' },
+  decorators: [(Story) => <div style={{ width: 1280 }}><Story /></div>],
 }

@@ -7,10 +7,37 @@ import { Meta } from '@storybook/addon-docs/blocks';
 ## What is Keel?
 
 Keel is a themeable design system for the web, made of React components and design tokens and documented here in
-Storybook. It is designed in Figma, and
-Figma is the source of truth for every visual decision. The code copies Figma exactly and never invents values.
+Storybook. It is designed in Figma, and Figma is the source of truth for every visual decision. The code copies
+Figma exactly and never invents values.
 
 Like a ship's keel, it is the part you don't see that keeps everything built on it steady and pointing the same way.
+
+## Use Keel
+
+Keel is published on npm as [`@taruno2r/keel`](https://www.npmjs.com/package/@taruno2r/keel) and needs React 19.
+Import the stylesheet once at the root of your app, then import components from the package:
+
+```tsx
+import '@taruno2r/keel/style.css'
+import { Button } from '@taruno2r/keel'
+
+export function Save() {
+  return <Button variant="primary">Save</Button>
+}
+```
+
+`style.css` holds every token, the page's base text style and every component's styles. Keel uses
+[Inter](https://fonts.google.com/specimen/Inter), which the package doesn't include, so load it yourself. Versions
+follow semantic versioning, and every release is listed in the
+[changelog](https://github.com/taruno2r/keel/blob/master/CHANGELOG.md).
+
+## What's in Keel
+
+- **Foundations:** colour, spacing, radius, border, typography, text styles, shadow, interactive and motion tokens,
+  two themes (Default and Indigo) and a full icon set, all synced from Figma.
+- **27 components**, grouped in the sidebar by what they're for: Actions, Content, Feedback, Forms, Navigation and
+  Overlays.
+- **Prototypes:** small screens built only from Keel components, to test how the system holds up in practice.
 
 ## How Keel is built
 
@@ -42,6 +69,14 @@ Tokens come in layers, and each layer points at the one below it:
 The one exception today is font family and font weight, which components take from primitives because there are
 no semantic tokens for them yet.
 
+### Text styles and shadows are Figma styles
+
+Each Figma text style is a `font` value and a class: `font: var(--keel-typography-body-large)` or
+`.keel-typography-body-large`. Headings `h1` to `h6` use Heading H1 to H6 and have no margins; for a heading that
+looks smaller than its level, add the class of the style it should look like
+(`<h2 class="keel-typography-heading-h4">`). Figma's effect styles become shadows the same way:
+`box-shadow: var(--keel-shadow-md)`. See **Foundations / Typography** and **Foundations / Shadow**.
+
 ### Themes are Figma modes
 
 Each mode of the **Accent** collection is a theme. A theme applies to everything under an element with
@@ -58,32 +93,50 @@ pass a `color`. See **Foundations / Icons** for the full set.
 
 ### Generated, never hand-edited
 
-The repo keeps an exact snapshot of the Figma variables and icons. Everything in `src/tokens/generated/` and
-`src/icons/generated/` is built from those snapshots by scripts, and is never edited by hand. If something looks
-wrong, it is fixed in Figma and synced again.
+The repo keeps an exact snapshot of the Figma variables, text and effect styles, icons and component properties.
+Everything in `src/tokens/generated/` and `src/icons/generated/` is built from those snapshots by scripts, and so is
+the component manifest (`src/components/manifest.json`). None of it is edited by hand. If something looks wrong, it
+is fixed in Figma and synced again.
+
+### Built for agents too
+
+Agents get the same information people do. `AGENTS.md` sets the rules, the manifest lists every component with
+its props, allowed values and examples, and `src/components/figma/mapping.json` says how Figma's properties map to
+code props. While Storybook runs, its MCP server serves the same docs to agents. Without the repo, an agent can
+start at the published site's [`llms.txt`](https://taruno2r.github.io/keel/llms.txt).
 
 ## Built with Claude Code, under written rules
 
 Keel is built with [Claude Code](https://claude.com/claude-code). The AI does the work, but it works to rules that
 are written down, so the results are repeatable rather than improvised.
 
-- **Repeatable jobs are skills.** `/sync-tokens` and `/sync-icons` are step-by-step instructions kept in the repo
-  (`.claude/skills/`). They say exactly which script to run in Figma, how to check the copy, what to regenerate
-  and what to report.
+- **Repeatable jobs are skills.** `/figma-to-code`, `/sync-components`, `/sync-tokens` and `/sync-icons` are
+  step-by-step instructions kept in the repo (`.claude/skills/`). They say exactly what to read from Figma, how to
+  check the copy, what to regenerate and what to report.
 - **Figma is the source of truth.** Values are never invented or patched in code. If Figma looks wrong, the
   problem is reported, not worked around.
-- **Figma is read-only.** Every Figma call in the sync flows only reads. Claude never writes to the design file.
+- **Figma is read, not changed.** The sync flows only read the design file. The one thing Claude writes there is a
+  component's usage description, when `/figma-to-code` builds it, so Figma and the code describe it in the same
+  words.
+- **Figma and code match, property for property.** A component's props match its Figma properties one to one,
+  and every difference is recorded in `mapping.json` with a reason and checked.
+- **Every Figma annotation is a requirement.** Notes on a component, its variants or its layers are read and built.
 - **A component's states come from its own Figma variants.** Hover, focus, selected and the rest are styled only
   from what Figma draws for that component, never borrowed from another one. A missing state is flagged for a
   design decision.
+- **Pressable things press.** Every component you can press scales down slightly while it's pressed, using the
+  interactive tokens.
 - **Consistent controls.** In Storybook, any prop with more than two options is a dropdown.
-- **Every change is a branch and a pull request.** Nothing is committed or merged without review.
+- **Every change is a branch and a pull request.** Nothing is merged without review, and gaps and requests are
+  tracked as [GitHub issues](https://github.com/taruno2r/keel/issues).
+- **Breaking changes are versioned.** A change that breaks code using Keel bumps the version and is listed in the
+  changelog.
 
 ## How output is checked
 
 Nothing is accepted on trust. Every change has to pass checks that a script runs, not a judgement call:
 
-- **Exact copy from Figma.** A sync fingerprints the Figma variables and icons (count and hash) and the repo's
+- **Exact copy from Figma.** A sync fingerprints what it copies from Figma (count and hash) and the repo's
   snapshot must match it exactly. If it doesn't, the copy is redone, never edited until it matches.
 - **Generated files are current.** `npm run tokens:check` and `npm run icons:check` fail if the generated CSS or
   icon set is out of date with its snapshot.
@@ -91,32 +144,26 @@ Nothing is accepted on trust. Every change has to pass checks that a script runs
   (see `src/docs/foundations/coverage.ts`), so a new Figma variable can't silently miss Storybook.
 - **What changed is listed.** `npm run tokens:diff` reports variables added, removed or changed since the last
   commit, and removed names are searched for so nothing is left pointing at a deleted token.
+- **Components match Figma.** `npm run components:check` fails if a component's props, options or defaults drift
+  from its Figma properties, and `npm run manifest:check` fails if the manifest is out of date.
 - **Code checks.** TypeScript (`npx tsc -b`) and the linter (`npm run lint`) must pass.
-- **Every story is a test.** `npm run test-storybook` renders every story in headless Chromium. Accessibility
-  checks run on every story too; violations are reported in the test UI but don't fail the run yet.
+- **Every story is a test.** `npm run test-storybook` renders every story in headless Chromium and runs its
+  behaviour tests. Accessibility checks (axe) run on every story, and any violation fails the run.
+- **Checked before merge.** GitHub Actions runs all of these on every pull request, and `master` only accepts a
+  change once they pass.
 - **Looked at, not just tested.** Affected pages are screenshotted and reviewed, and every pull request is
   reviewed before it merges.
-- **Published on merge.** Every push to `master` builds this Storybook and publishes it to
+- **Published on merge.** Every push to `master` builds this Storybook, with the agent files, and publishes it to
   [GitHub Pages](https://taruno2r.github.io/keel/).
-
-## Where Keel is now, and what's next
-
-**Now.** The foundations are in place: colour, spacing, radius, border, typography, interactive and motion tokens,
-two themes and a full icon set, all synced from Figma. The first components are built: **Badge**, **Button**,
-**Icon**, **Label** and **TextField**.
-
-**Next.**
-
-1. **Complete the components.** Build out the rest of the library from Figma, under the same rules and checks.
-2. **Power my renewed portfolio.** My redesigned portfolio site will be built on Keel, the first real product to
-   use it, and a test of whether the system holds up in practice.
-3. **Make it public.** Open up Keel so others can see how it is built, use it, and learn from the approach.
 
 ## Working on Keel
 
-- **Tokens changed in Figma:** run `/sync-tokens` in Claude Code.
+- **Tokens or styles changed in Figma:** run `/sync-tokens` in Claude Code.
 - **Icons changed in Figma:** run `/sync-icons` in Claude Code.
-- **Adding a component:** create `src/components/<Name>/` with `<Name>.tsx`, `<Name>.css` and
-  `<Name>.stories.tsx`, then export it from `src/index.ts`.
+- **A component changed in Figma:** run `/sync-components` to see what differs from the code.
+- **Adding a component:** run `/figma-to-code` with the Figma component. It builds `src/components/<Name>/`
+  (component, styles and stories), exports it from `src/index.ts` and updates the manifest and mapping.
+- **After changing a component:** run `npm run manifest`, then `npm run manifest:check` and
+  `npm run components:check`.
 - **Trying an idea:** build an interactive prototype from Keel components in `src/prototypes/<Name>/`.
   See **Prototypes / Overview**.

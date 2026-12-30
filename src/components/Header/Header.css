@@ -1,6 +1,8 @@
 /*
- * Header: Figma Keel, component "Header" (Header page, node 10933:1359), with each link drawn from the private
+ * Header: Figma Keel, component set "Header" (Header page, node 10996:176), with each link drawn from the private
  * component set ".HeaderLink" (node 10933:1269).
+ * linksPosition = start (node 10933:1359) or end (node 10996:265): whether the links follow the logo or sit
+ * at the end of "Logo + Nav", before the actions.
  * Padding spacing/4x all round (56px high with Figma's content), at least 40px high. The logo and links sit at
  * the start, spacing/6x apart, the actions at the end (Figma space between), and a Separator runs along the
  * bottom edge.
@@ -33,7 +35,8 @@
 }
 
 /* Figma "Logo + Nav": the logo, then the links, spacing/6x apart. It takes the room the actions leave, so the
-   links can wrap inside it. */
+   links can wrap inside it. Figma also pads its end by spacing/4x, the same space the Layout's gap keeps before
+   the actions. */
 .keel-header__start {
   display: flex;
   flex: 1;
@@ -64,6 +67,17 @@
 
 .keel-header__nav {
   min-width: 0;
+}
+
+/* linksPosition = end: Figma spreads "Logo + Nav" (space between), so the links go to its end, before the
+   actions. The logo keeps spacing/6x before them as the smallest gap. Code pushes the nav to the end with an
+   auto margin, so with no logo the links still sit at the end (in Figma, space between would leave a lone
+   item at the start). When they wrap, the rows line up at the end too. */
+.keel-header--links-end .keel-header__nav {
+  margin-inline-start: auto;
+}
+.keel-header--links-end .keel-header__links {
+  justify-content: flex-end;
 }
 
 /* Figma "Navigation Links" slot: the links, spacing/4x apart. Code only (Figma doesn't wrap): when they don't fit,

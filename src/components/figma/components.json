@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-30T09:12:41.866Z"
+    "exportedAt": "2026-12-30T10:53:23.657Z"
   },
   "components": [
     {
@@ -519,8 +519,8 @@
     {
       "name": "Header",
       "page": "Header",
-      "nodeId": "10933:1359",
-      "key": "5e9a00763b60315c2714a08107a170e953522de8",
+      "nodeId": "10996:176",
+      "key": "5257a316a1cecb3fd8db2e57143186862aa75254",
       "properties": [
         {
           "name": "Logo",
@@ -538,6 +538,15 @@
           "max": 4
         },
         {
+          "name": "linksPosition",
+          "type": "VARIANT",
+          "options": [
+            "start",
+            "end"
+          ],
+          "default": "start"
+        },
+        {
           "name": "showActions",
           "type": "BOOLEAN",
           "default": true
@@ -548,7 +557,11 @@
           "default": true
         }
       ],
-      "description": "Use the header at the top of every page, for the Logo, Navigation Links to the main pages of the site and up to 4 Other Actions, like Home, Work and Writing with a contact button. Use 1 to 4 links with labels of a word or two, and mark the page people are on with currentPage. The logo goes back to the home page. For links at the end of the page, like Privacy and Terms, use the footer instead; to move between sections of the same page, use tabs."
+      "description": "Use the header at the top of every page, for the Logo, Navigation Links to the main pages of the site and up to 4 Other Actions, like Home, Work and Writing with a contact button. Use 1 to 4 links with labels of a word or two, and mark the page people are on with currentPage. The logo goes back to the home page. For links at the end of the page, like Privacy and Terms, use the footer instead; to move between sections of the same page, use tabs.",
+      "variants": [
+        "linksPosition=end",
+        "linksPosition=start"
+      ]
     },
     {
       "name": "Icon",

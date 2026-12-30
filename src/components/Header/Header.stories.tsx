@@ -49,6 +49,7 @@ const meta = {
     logoHref: { control: 'text' },
     logoLabel: { control: 'text' },
     links: { control: 'object' },
+    linksPosition: { control: 'inline-radio', options: ['start', 'end'] },
     actions: { control: false },
     linksLabel: { control: 'text' },
     maxContentWidth: { control: 'number' },
@@ -155,4 +156,27 @@ export const MaxContentWidth: Story = {
   args: { maxContentWidth: 1104 },
   parameters: { layout: 'fullscreen' },
   decorators: [(Story) => <div style={{ width: 1280 }}><Story /></div>],
+}
+
+/** Figma linksPosition = end: the logo at the start, the links at the end, before the actions. */
+export const LinksEnd: Story = {
+  name: 'Links end',
+  args: { linksPosition: 'end' },
+}
+
+/**
+ * Figma linksPosition = end, with no actions and the content capped at 1104px (`maxContentWidth`): the
+ * portfolio's home page header, the site name at the start and the links at the end.
+ */
+export const LinksEndMaxContentWidth: Story = {
+  name: 'Links end, max content width',
+  args: { linksPosition: 'end', actions: undefined, maxContentWidth: 1104 },
+  parameters: { layout: 'fullscreen' },
+  decorators: [(Story) => <div style={{ width: 1280 }}><Story /></div>],
+}
+
+/** Code only: linksPosition = end with no logo. The links stay at the end. */
+export const LinksEndNoLogo: Story = {
+  name: 'Links end, no logo',
+  args: { linksPosition: 'end', logo: undefined, actions: undefined },
 }

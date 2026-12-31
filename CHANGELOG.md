@@ -3,8 +3,11 @@
 All notable changes to `@taruno2r/keel`. Versions follow [semantic versioning](https://semver.org); until 1.0.0, a
 minor version (0.x.0) can include breaking changes.
 
-## Unreleased
+## 0.4.0 (2026-12-31)
 
+- **Card spacing and text styles from Figma.** More room between the image and the content (spacing/6x), inside
+  the content (spacing/5x) and between the eyebrow, title and description (spacing/2x). The title is Heading H5
+  and the description Body Large, as Figma now draws them.
 - **Header links position.** `linksPosition="end"` puts the navigation links at the end, before any actions,
   with the logo at the start (Figma `linksPosition`). They stay in the navigation landmark, with `aria-current`.
   Defaults to `start`, so existing headers don't change.

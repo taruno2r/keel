@@ -20,8 +20,8 @@
   padding: var(--keel-spacing-4x);
 }
 
-/* Figma "Layout": fills the header, up to its max width (Figma annotation: the maxContentWidth prop, any pixel
-   value; none by default, since page widths are the site's, #86), centred. The Separator stays edge to edge. */
+/* Figma "Layout": fills the header, up to its max width (Figma annotation: the maxContentWidth prop, 1152px by
+   default, any pixel value or none; #104 made 1152px Keel's default, revising #86), centred. The Separator stays edge to edge. */
 .keel-header__layout {
   display: flex;
   flex: 1;
@@ -31,7 +31,7 @@
      the actions, as Footer does. */
   gap: var(--keel-spacing-4x);
   min-width: 0;
-  max-width: var(--keel-header-max-content-width, none);
+  max-width: var(--keel-header-max-content-width, 1152px);
 }
 
 /* Figma "Logo + Nav": the logo, then the links, spacing/6x apart. It takes the room the actions leave, so the

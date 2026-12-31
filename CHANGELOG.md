@@ -8,6 +8,10 @@ minor version (0.x.0) can include breaking changes.
 - **Header links position.** `linksPosition="end"` puts the navigation links at the end, before any actions,
   with the logo at the start (Figma `linksPosition`). They stay in the navigation landmark, with `aria-current`.
   Defaults to `start`, so existing headers don't change.
+- **Breaking: Header and Footer content width defaults to 1152px.** `maxContentWidth` now defaults to `1152`, so
+  the content lines up with Keel's page column without extra props (#104). Before, the content spanned the full
+  width unless you passed a value. Pass `maxContentWidth={null}` to keep the full width, or another number for a
+  different column.
 
 ## 0.3.0 (2026-12-30)
 

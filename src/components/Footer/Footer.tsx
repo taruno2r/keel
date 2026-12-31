@@ -30,24 +30,25 @@ export interface FooterProps extends HTMLAttributes<HTMLElement> {
    */
   linksLabel?: string
   /**
-   * The widest the content gets, in pixels, like `1104`. Past it the content stays centred while the separator above it
-   * still runs edge to edge, so the content can line up with the page's column. Leave it out for content that
-   * spans the full width. Code only: in Figma the designer sets the Layout layer's max width instead, as its
-   * annotation says.
+   * The widest the content gets, in pixels. Defaults to `1152`, Keel's page column. Past it the content stays
+   * centred while the separator above it still runs edge to edge, so the content lines up with the page's
+   * column. Pass another width for a different column, or `null` for content that spans the full width. Code
+   * only: in Figma the Layout layer has a max width of 1152px, as its annotation says.
    */
-  maxContentWidth?: number
+  maxContentWidth?: number | null
 }
 
 /**
  * Use the footer at the bottom of every page, for the copyright and up to five links to pages people look
- * for at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. For the main way
- * around the product, use the header instead.
+ * for at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. Its content is 1152px
+ * wide at most, Keel's page column, so it lines up with the page; pass `maxContentWidth` for another column. For
+ * the main way around the product, use the header instead.
  */
 export function Footer({
   copyrightText,
   children,
   linksLabel = 'Footer',
-  maxContentWidth,
+  maxContentWidth = 1152,
   className,
   style,
   ...rest
@@ -58,7 +59,7 @@ export function Footer({
       `Footer shows up to ${MAX_LINKS} links, so the last ${links.length - MAX_LINKS} of ${links.length} aren’t shown.`,
     )
   const vars = {
-    ...(maxContentWidth !== undefined && { '--keel-footer-max-content-width': `${maxContentWidth}px` }),
+    '--keel-footer-max-content-width': maxContentWidth === null ? 'none' : `${maxContentWidth}px`,
     ...style,
   } as CSSProperties
   return (

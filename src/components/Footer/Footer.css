@@ -15,8 +15,8 @@
   padding: var(--keel-spacing-3x) var(--keel-spacing-4x);
 }
 
-/* Figma "Layout": fills the footer, up to its max width (Figma annotation: the maxContentWidth prop, any pixel
-   value; none by default, since page widths are the site's, #86), centred. The Separator stays edge to edge. */
+/* Figma "Layout": fills the footer, up to its max width (Figma annotation: the maxContentWidth prop, 1152px by
+   default, any pixel value or none; #104 made 1152px Keel's default, revising #86), centred. The Separator stays edge to edge. */
 .keel-footer__layout {
   display: flex;
   flex: 1;
@@ -28,7 +28,7 @@
   /* Figma's gap is ignored by space between (and unbound), so code keeps at least spacing/4x between them. */
   gap: var(--keel-spacing-4x);
   min-width: 0;
-  max-width: var(--keel-footer-max-content-width, none);
+  max-width: var(--keel-footer-max-content-width, 1152px);
 }
 
 /* Figma's Separator is placed absolutely along the top edge, inside the footer, so it adds no height. */

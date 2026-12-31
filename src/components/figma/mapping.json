@@ -185,7 +185,7 @@
         },
         "Navigation Links": {
           "code": "links",
-          "note": "Figma's slot holds 1 to 4 private .HeaderLink instances; in code each one is an item ({ label, href, currentPage }). .HeaderLink's label and currentPage are the item's label and currentPage (bold, aria-current=\"page\"). .HeaderLink's State (hover, active, focused) is browser states. Code documents the 1 to 4 limit on links but doesn't enforce it. Each link's href is code-only: Figma draws the look, not the link target.",
+          "note": "Figma's slot holds 1 to 4 private .HeaderLink instances; in code each one is an item ({ label, href, currentPage }). .HeaderLink's label and currentPage are the item's label and currentPage (underlined, aria-current=\"page\"). .HeaderLink's State (hover, active, focused) is browser states. Code documents the 1 to 4 limit on links but doesn't enforce it. Each link's href is code-only: Figma draws the look, not the link target.",
           "limits": {
             "min": 1,
             "max": 4

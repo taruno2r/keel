@@ -865,12 +865,12 @@
       "examples": [
         {
           "name": "Default",
-          "description": "Figma Header with its defaults: the logo, three `.HeaderLink` (the first with currentPage = true, bold) and two\nIconButtons. Hover or press a link for Figma's hover and active looks (the underline); press Tab for the\nfocused look, on the logo and the links.",
+          "description": "Figma Header with its defaults: the logo, three `.HeaderLink` (the first with currentPage = true, underlined)\nand two IconButtons. Hover or press a link for Figma's hover and active looks (the underline); press Tab for\nthe focused look, on the logo and the links.",
           "code": "const Default = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\" />;"
         },
         {
           "name": "Current page",
-          "description": "Figma `.HeaderLink` currentPage = true on another link: only the page people are on is bold.",
+          "description": "Figma `.HeaderLink` currentPage = true on another link: only the page people are on is underlined, at the same weight as the\nothers, so the links don't move.",
           "code": "const CurrentPage = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home' },\n      { label: 'Work', href: '#work', currentPage: true },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\" />;"
         },
         {

@@ -3,6 +3,11 @@
 All notable changes to `@taruno2r/keel`. Versions follow [semantic versioning](https://semver.org); until 1.0.0, a
 minor version (0.x.0) can include breaking changes.
 
+## Unreleased
+
+- **Header current page is underlined.** The link for the page people are on is underlined, as on hover, and no
+  longer bold, so the links don't shift when the current page changes (Figma `.HeaderLink` currentPage).
+
 ## 0.4.0 (2026-12-31)
 
 - **Card spacing and text styles from Figma.** More room between the image and the content (spacing/6x), inside

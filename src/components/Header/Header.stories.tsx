@@ -61,9 +61,9 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Figma Header with its defaults: the logo, three `.HeaderLink` (the first with currentPage = true, bold) and two
- * IconButtons. Hover or press a link for Figma's hover and active looks (the underline); press Tab for the
- * focused look, on the logo and the links. */
+/** Figma Header with its defaults: the logo, three `.HeaderLink` (the first with currentPage = true, underlined)
+ * and two IconButtons. Hover or press a link for Figma's hover and active looks (the underline); press Tab for
+ * the focused look, on the logo and the links. */
 export const Default: Story = {
   tags: ['!test'],
 }
@@ -83,7 +83,8 @@ export const DefaultTest: Story = {
   },
 }
 
-/** Figma `.HeaderLink` currentPage = true on another link: only the page people are on is bold. */
+/** Figma `.HeaderLink` currentPage = true on another link: only the page people are on is underlined, at the same weight as the
+ * others, so the links don't move. */
 export const CurrentPage: Story = {
   name: 'Current page',
   args: {

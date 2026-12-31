@@ -112,15 +112,13 @@
   transition: transform var(--keel-motion-duration-1);
 }
 
-/* currentPage = true: text style "Typography/Body/Medium Bold". Same colour; it keeps every state below. */
+/* State = hover and active (drawn the same), and currentPage = true in every state: Figma draws the underline as
+   a bottom stroke of border/width/sm in text/primary, outside the label's frame. A shadow under the box draws the
+   same line without taking room, so nothing moves. The current page keeps the Regular weight of
+   "Typography/Body/Medium", so its label is as wide as the others and the links don't shift. The radius is
+   squared off here so the line has square ends. */
+.keel-header__link:is(:hover, :active),
 .keel-header__link--current {
-  font-weight: var(--keel-font-weight-inter-bold);
-}
-
-/* State = hover and active (drawn the same): Figma draws the underline as a bottom stroke of border/width/sm in
-   text/primary, outside the label's frame. A shadow under the box draws the same line without taking room, so
-   nothing moves. The radius is squared off here so the line has square ends. */
-.keel-header__link:is(:hover, :active) {
   border-radius: 0;
   box-shadow: 0 var(--keel-border-width-sm) 0 0 var(--keel-color-text-primary);
 }

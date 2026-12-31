@@ -9,8 +9,8 @@ export interface HeaderLinkItem {
   /** Code only: where the link goes. Figma draws the look, not the link target. */
   href: string
   /**
-   * Figma `currentPage` on `.HeaderLink`: the page people are on. Its label is bold, and screen readers hear
-   * it as the current page (`aria-current="page"`). Set it on one link at most.
+   * Figma `currentPage` on `.HeaderLink`: the page people are on. Its label is underlined, as on hover, and
+   * screen readers hear it as the current page (`aria-current="page"`). Set it on one link at most.
    */
   currentPage?: boolean
 }

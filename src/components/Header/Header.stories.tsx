@@ -38,7 +38,9 @@ const meta = {
           'Use the header at the top of every page, for the `logo`, `links` to the main pages of the site and up ' +
           'to 4 `actions`, like Home, Work and Writing with a contact button. Use 1 to 4 links with labels of ' +
           'a word or two, and mark the page people are on with `currentPage`. The logo goes back to the home ' +
-          'page; give it an accessible name. For links at the end of the page, like Privacy and Terms, use the ' +
+          'page; give it an accessible name. Its content is 1152px wide at most, Keel\'s page column, so it lines ' +
+          'up with the page; pass `maxContentWidth` for another column. For links at the end of the page, like ' +
+          'Privacy and Terms, use the ' +
           'footer instead; to move between sections of the same page, use tabs.',
       },
     },
@@ -147,13 +149,34 @@ export const Narrow: Story = {
 }
 
 /**
- * Code only (Figma annotation on Layout): `maxContentWidth` caps the content's width and centres it, while the
- * separator runs edge to edge. Here 1104px in a 1280px-wide page, so the content starts 88px from each edge.
- * Scroll sideways in a narrow window.
+ * Code only (Figma annotation on Layout): `maxContentWidth` caps the content's width at 1152px by default and
+ * centres it, while the separator runs edge to edge. Here in a 1280px-wide page, so the content starts 64px from
+ * each edge. Scroll sideways in a narrow window.
  */
 export const MaxContentWidth: Story = {
   name: 'Max content width',
+  parameters: { layout: 'fullscreen' },
+  decorators: [(Story) => <div style={{ width: 1280 }}><Story /></div>],
+}
+
+/**
+ * Code only: `maxContentWidth={1104}` caps the content at a narrower column, so in a 1280px-wide page it starts
+ * 88px from each edge. Scroll sideways in a narrow window.
+ */
+export const CustomMaxContentWidth: Story = {
+  name: 'Custom max content width',
   args: { maxContentWidth: 1104 },
+  parameters: { layout: 'fullscreen' },
+  decorators: [(Story) => <div style={{ width: 1280 }}><Story /></div>],
+}
+
+/**
+ * Code only: `maxContentWidth={null}` turns the cap off, so the content spans the full width of a 1280px-wide
+ * page. Scroll sideways in a narrow window.
+ */
+export const NoMaxContentWidth: Story = {
+  name: 'No max content width',
+  args: { maxContentWidth: null },
   parameters: { layout: 'fullscreen' },
   decorators: [(Story) => <div style={{ width: 1280 }}><Story /></div>],
 }
@@ -165,12 +188,12 @@ export const LinksEnd: Story = {
 }
 
 /**
- * Figma linksPosition = end, with no actions and the content capped at 1104px (`maxContentWidth`): the
- * portfolio's home page header, the site name at the start and the links at the end.
+ * Figma linksPosition = end, with no actions and the content capped at the default 1152px (`maxContentWidth`):
+ * the portfolio's home page header, the site name at the start and the links at the end.
  */
 export const LinksEndMaxContentWidth: Story = {
   name: 'Links end, max content width',
-  args: { linksPosition: 'end', actions: undefined, maxContentWidth: 1104 },
+  args: { linksPosition: 'end', actions: undefined },
   parameters: { layout: 'fullscreen' },
   decorators: [(Story) => <div style={{ width: 1280 }}><Story /></div>],
 }

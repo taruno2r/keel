@@ -51,20 +51,21 @@ export interface HeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'children
   /** Code only: the links' name for screen readers (a navigation landmark). Defaults to “Main”. Not visible. */
   linksLabel?: string
   /**
-   * The widest the content gets, in pixels, like `1104`. Past it the content stays centred while the separator
-   * under it still runs edge to edge, so the content can line up with the page's column. Leave it out for
-   * content that spans the full width. Code only: in Figma the designer sets the Layout layer's max width
-   * instead, as its annotation says.
+   * The widest the content gets, in pixels. Defaults to `1152`, Keel's page column. Past it the content stays
+   * centred while the separator under it still runs edge to edge, so the content lines up with the page's
+   * column. Pass another width for a different column, or `null` for content that spans the full width. Code
+   * only: in Figma the Layout layer has a max width of 1152px, as its annotation says.
    */
-  maxContentWidth?: number
+  maxContentWidth?: number | null
 }
 
 /**
  * Use the header at the top of every page, for the `logo`, `links` to the main pages of the site and up to 4
  * `actions`, like Home, Work and Writing with a contact button. Use 1 to 4 links with labels of a word or
  * two, and mark the page people are on with `currentPage`. The logo goes back to the home page; give it an
- * accessible name. For links at the end of the page, like Privacy and Terms, use the footer instead; to move
- * between sections of the same page, use tabs.
+ * accessible name. Its content is 1152px wide at most, Keel's page column, so it lines up with the page; pass
+ * `maxContentWidth` for another column. For links at the end of the page, like Privacy and Terms, use the footer
+ * instead; to move between sections of the same page, use tabs.
  */
 export function Header({
   logo,
@@ -74,13 +75,13 @@ export function Header({
   linksPosition = 'start',
   actions,
   linksLabel = 'Main',
-  maxContentWidth,
+  maxContentWidth = 1152,
   className,
   style,
   ...rest
 }: HeaderProps) {
   const vars = {
-    ...(maxContentWidth !== undefined && { '--keel-header-max-content-width': `${maxContentWidth}px` }),
+    '--keel-header-max-content-width': maxContentWidth === null ? 'none' : `${maxContentWidth}px`,
     ...style,
   } as CSSProperties
   return (

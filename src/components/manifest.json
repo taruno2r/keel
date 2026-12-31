@@ -737,7 +737,7 @@
     {
       "name": "Footer",
       "import": "import { Footer } from '@taruno2r/keel';",
-      "description": "Use the footer at the bottom of every page, for the copyright and up to five links to pages people look\nfor at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. For the main way\naround the product, use the header instead.",
+      "description": "Use the footer at the bottom of every page, for the copyright and up to five links to pages people look\nfor at the end, like Privacy, Terms and Contact. Keep the link labels to a word or two. Its content is 1152px\nwide at most, Keel's page column, so it lines up with the page; pass `maxContentWidth` for another column. For\nthe main way around the product, use the header instead.",
       "props": [
         {
           "name": "copyrightText",
@@ -760,9 +760,10 @@
         },
         {
           "name": "maxContentWidth",
-          "type": "number",
+          "type": "number | null",
           "required": false,
-          "description": "The widest the content gets, in pixels, like `1104`. Past it the content stays centred while the separator above it\nstill runs edge to edge, so the content can line up with the page's column. Leave it out for content that\nspans the full width. Code only: in Figma the designer sets the Layout layer's max width instead, as its\nannotation says."
+          "default": "1152",
+          "description": "The widest the content gets, in pixels. Defaults to `1152`, Keel's page column. Past it the content stays\ncentred while the separator above it still runs edge to edge, so the content lines up with the page's\ncolumn. Pass another width for a different column, or `null` for content that spans the full width. Code\nonly: in Figma the Layout layer has a max width of 1152px, as its annotation says."
         }
       ],
       "examples": [
@@ -788,15 +789,25 @@
         },
         {
           "name": "Max content width",
-          "description": "Code only (Figma annotation on Layout): `maxContentWidth` caps the content's width and centres it, while the\nseparator runs edge to edge. Here 1104px in a 1280px-wide page, so the content starts 88px from each edge.\nScroll sideways in a narrow window.",
-          "code": "const MaxContentWidth = () => <Footer copyrightText=\"©2026 Keel\" linksLabel=\"Footer\" maxContentWidth={1104}>(<>\n      <Link href=\"#privacy\">Privacy</Link>\n      <Link href=\"#terms\">Terms</Link>\n      <Link href=\"#contact\">Contact</Link>\n    </>)</Footer>;"
+          "description": "Code only (Figma annotation on Layout): `maxContentWidth` caps the content's width at 1152px by default and\ncentres it, while the separator runs edge to edge. Here in a 1280px-wide page, so the content starts 64px from\neach edge. Scroll sideways in a narrow window.",
+          "code": "const MaxContentWidth = () => <Footer copyrightText=\"©2026 Keel\" linksLabel=\"Footer\">(<>\n      <Link href=\"#privacy\">Privacy</Link>\n      <Link href=\"#terms\">Terms</Link>\n      <Link href=\"#contact\">Contact</Link>\n    </>)</Footer>;"
+        },
+        {
+          "name": "Custom max content width",
+          "description": "Code only: `maxContentWidth={1104}` caps the content at a narrower column, so in a 1280px-wide page it starts\n88px from each edge. Scroll sideways in a narrow window.",
+          "code": "const CustomMaxContentWidth = () => <Footer copyrightText=\"©2026 Keel\" linksLabel=\"Footer\" maxContentWidth={1104}>(<>\n      <Link href=\"#privacy\">Privacy</Link>\n      <Link href=\"#terms\">Terms</Link>\n      <Link href=\"#contact\">Contact</Link>\n    </>)</Footer>;"
+        },
+        {
+          "name": "No max content width",
+          "description": "Code only: `maxContentWidth={null}` turns the cap off, so the content spans the full width of a 1280px-wide\npage. Scroll sideways in a narrow window.",
+          "code": "const NoMaxContentWidth = () => <Footer copyrightText=\"©2026 Keel\" linksLabel=\"Footer\" maxContentWidth={null}>(<>\n      <Link href=\"#privacy\">Privacy</Link>\n      <Link href=\"#terms\">Terms</Link>\n      <Link href=\"#contact\">Contact</Link>\n    </>)</Footer>;"
         }
       ]
     },
     {
       "name": "Header",
       "import": "import { Header } from '@taruno2r/keel';",
-      "description": "Use the header at the top of every page, for the `logo`, `links` to the main pages of the site and up to 4\n`actions`, like Home, Work and Writing with a contact button. Use 1 to 4 links with labels of a word or\ntwo, and mark the page people are on with `currentPage`. The logo goes back to the home page; give it an\naccessible name. For links at the end of the page, like Privacy and Terms, use the footer instead; to move\nbetween sections of the same page, use tabs.",
+      "description": "Use the header at the top of every page, for the `logo`, `links` to the main pages of the site and up to 4\n`actions`, like Home, Work and Writing with a contact button. Use 1 to 4 links with labels of a word or\ntwo, and mark the page people are on with `currentPage`. The logo goes back to the home page; give it an\naccessible name. Its content is 1152px wide at most, Keel's page column, so it lines up with the page; pass\n`maxContentWidth` for another column. For links at the end of the page, like Privacy and Terms, use the footer\ninstead; to move between sections of the same page, use tabs.",
       "props": [
         {
           "name": "logo",
@@ -845,9 +856,10 @@
         },
         {
           "name": "maxContentWidth",
-          "type": "number",
+          "type": "number | null",
           "required": false,
-          "description": "The widest the content gets, in pixels, like `1104`. Past it the content stays centred while the separator\nunder it still runs edge to edge, so the content can line up with the page's column. Leave it out for\ncontent that spans the full width. Code only: in Figma the designer sets the Layout layer's max width\ninstead, as its annotation says."
+          "default": "1152",
+          "description": "The widest the content gets, in pixels. Defaults to `1152`, Keel's page column. Past it the content stays\ncentred while the separator under it still runs edge to edge, so the content lines up with the page's\ncolumn. Pass another width for a different column, or `null` for content that spans the full width. Code\nonly: in Figma the Layout layer has a max width of 1152px, as its annotation says."
         }
       ],
       "examples": [
@@ -888,8 +900,18 @@
         },
         {
           "name": "Max content width",
-          "description": "Code only (Figma annotation on Layout): `maxContentWidth` caps the content's width and centres it, while the\nseparator runs edge to edge. Here 1104px in a 1280px-wide page, so the content starts 88px from each edge.\nScroll sideways in a narrow window.",
-          "code": "const MaxContentWidth = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\"\n    maxContentWidth={1104} />;"
+          "description": "Code only (Figma annotation on Layout): `maxContentWidth` caps the content's width at 1152px by default and\ncentres it, while the separator runs edge to edge. Here in a 1280px-wide page, so the content starts 64px from\neach edge. Scroll sideways in a narrow window.",
+          "code": "const MaxContentWidth = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\" />;"
+        },
+        {
+          "name": "Custom max content width",
+          "description": "Code only: `maxContentWidth={1104}` caps the content at a narrower column, so in a 1280px-wide page it starts\n88px from each edge. Scroll sideways in a narrow window.",
+          "code": "const CustomMaxContentWidth = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\"\n    maxContentWidth={1104} />;"
+        },
+        {
+          "name": "No max content width",
+          "description": "Code only: `maxContentWidth={null}` turns the cap off, so the content spans the full width of a 1280px-wide\npage. Scroll sideways in a narrow window.",
+          "code": "const NoMaxContentWidth = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={(<>\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"calendar\" label=\"Book a call\" onClick={() => {}} />\n      <IconButton variant=\"ghost\" size=\"custom\" customSize={24} iconSize=\"small\" iconName=\"mail\" label=\"Send an email\" onClick={() => {}} />\n    </>)}\n    linksLabel=\"Main\"\n    maxContentWidth={null} />;"
         },
         {
           "name": "Links end",
@@ -898,8 +920,8 @@
         },
         {
           "name": "Links end, max content width",
-          "description": "Figma linksPosition = end, with no actions and the content capped at 1104px (`maxContentWidth`): the\nportfolio's home page header, the site name at the start and the links at the end.",
-          "code": "const LinksEndMaxContentWidth = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={undefined}\n    linksLabel=\"Main\"\n    linksPosition=\"end\"\n    maxContentWidth={1104} />;"
+          "description": "Figma linksPosition = end, with no actions and the content capped at the default 1152px (`maxContentWidth`):\nthe portfolio's home page header, the site name at the start and the links at the end.",
+          "code": "const LinksEndMaxContentWidth = () => <Header\n    logo={(<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n      <rect width=\"24\" height=\"24\" rx=\"6\" fill=\"var(--keel-color-text-primary)\" />\n      <circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"var(--keel-color-surface-page)\" />\n    </svg>)}\n    logoHref=\"#home\"\n    logoLabel=\"Keel home\"\n    links={[\n      { label: 'Home', href: '#home', currentPage: true },\n      { label: 'Work', href: '#work' },\n      { label: 'Writing', href: '#writing' },\n    ]}\n    actions={undefined}\n    linksLabel=\"Main\"\n    linksPosition=\"end\" />;"
         },
         {
           "name": "Links end, no logo",

@@ -27,10 +27,7 @@
   background: transparent;
   /* Text style "Typography/Body/Medium" in text/primary. */
   color: var(--keel-color-text-primary);
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
   /* Figma's label hugs its text and never wraps or truncates. */
   white-space: nowrap;
   cursor: pointer;

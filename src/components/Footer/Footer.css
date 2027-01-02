@@ -42,10 +42,7 @@
 /* Copyright: text style "Typography/Body/Medium", text/secondary. */
 .keel-footer__copyright {
   margin: 0;
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
   color: var(--keel-color-text-secondary);
 }
 

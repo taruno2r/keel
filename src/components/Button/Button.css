@@ -16,8 +16,8 @@
   background: transparent;
   color: var(--keel-color-text-primary);
   cursor: pointer;
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
+  font-family: var(--keel-typography-font-family-sans);
+  font-weight: var(--keel-typography-font-weight-regular);
   white-space: nowrap;
   /* Hover and press animate over motion/duration-1. No easing token yet, so the CSS default (ease). */
   transition:
@@ -38,24 +38,21 @@
   min-height: 32px;
   padding: var(--keel-spacing-1x) var(--keel-spacing-4x);
   /* Text style "Typography/Body/XSmall". */
-  font-size: var(--keel-typography-font-size-12);
-  line-height: var(--keel-typography-line-height-16);
+  font: var(--keel-typography-body-xsmall);
 }
 .keel-button--medium {
   min-width: 55px;
   min-height: 40px;
   padding: var(--keel-spacing-1x) var(--keel-spacing-5x);
   /* Text style "Typography/Body/Medium". */
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
 }
 .keel-button--large {
   min-width: 67px;
   min-height: 48px;
   padding: var(--keel-spacing-1x) var(--keel-spacing-6x);
   /* Text style "Typography/Body/Large". */
-  font-size: var(--keel-typography-font-size-20);
-  line-height: var(--keel-typography-line-height-24);
+  font: var(--keel-typography-body-large);
 }
 
 /* variant (State = default, then State = hover / active: Figma's active variants use the hover colours) */

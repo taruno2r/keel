@@ -67,7 +67,7 @@ function Fonts() {
             <tr key={t.cssVar}>
               <td style={td}><Code>{t.cssVar}</Code></td>
               <td style={td}><Code>{resolve(t, 'value')}</Code></td>
-              <td style={{ ...td, fontFamily: 'var(--keel-font-family-body)', fontWeight: `var(${t.cssVar})`, fontSize: 20 }}>{SAMPLE}</td>
+              <td style={{ ...td, fontFamily: 'var(--keel-typography-font-family-sans)', fontWeight: `var(${t.cssVar})`, fontSize: 20 }}>{SAMPLE}</td>
             </tr>
           ))}
         </TokenTable>

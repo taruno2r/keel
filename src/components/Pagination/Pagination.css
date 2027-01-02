@@ -34,10 +34,7 @@
   background: transparent;
   /* Text style "Typography/Body/Small" in text/primary, centred. */
   color: var(--keel-color-text-primary);
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-14);
-  line-height: var(--keel-typography-line-height-18);
+  font: var(--keel-typography-body-small);
   cursor: pointer;
   /* Hover and press animate over motion/duration-1, like Button. No easing token yet, so the CSS default. */
   transition:

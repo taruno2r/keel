@@ -1006,127 +1006,6 @@ export const tokens: Token[] = [
   },
   {
     "collection": "Primitives",
-    "figmaName": "keel-font/font-family/body",
-    "cssVar": "--keel-font-family-body",
-    "type": "STRING",
-    "values": {
-      "value": {
-        "value": "'Inter', system-ui, sans-serif"
-      }
-    }
-  },
-  {
-    "collection": "Primitives",
-    "figmaName": "keel-font/font-family/heading",
-    "cssVar": "--keel-font-family-heading",
-    "type": "STRING",
-    "values": {
-      "value": {
-        "value": "'Inter', system-ui, sans-serif"
-      }
-    }
-  },
-  {
-    "collection": "Primitives",
-    "figmaName": "keel-font/font-weight/inter/thin",
-    "cssVar": "--keel-font-weight-inter-thin",
-    "type": "STRING",
-    "values": {
-      "value": {
-        "value": "100"
-      }
-    }
-  },
-  {
-    "collection": "Primitives",
-    "figmaName": "keel-font/font-weight/inter/light",
-    "cssVar": "--keel-font-weight-inter-light",
-    "type": "STRING",
-    "values": {
-      "value": {
-        "value": "300"
-      }
-    }
-  },
-  {
-    "collection": "Primitives",
-    "figmaName": "keel-font/font-weight/inter/regular",
-    "cssVar": "--keel-font-weight-inter-regular",
-    "type": "STRING",
-    "values": {
-      "value": {
-        "value": "400"
-      }
-    }
-  },
-  {
-    "collection": "Primitives",
-    "figmaName": "keel-font/font-weight/inter/medium",
-    "cssVar": "--keel-font-weight-inter-medium",
-    "type": "STRING",
-    "values": {
-      "value": {
-        "value": "500"
-      }
-    }
-  },
-  {
-    "collection": "Primitives",
-    "figmaName": "keel-font/font-weight/inter/bold",
-    "cssVar": "--keel-font-weight-inter-bold",
-    "type": "STRING",
-    "values": {
-      "value": {
-        "value": "700"
-      }
-    }
-  },
-  {
-    "collection": "Primitives",
-    "figmaName": "keel-font/font-weight/inter/black",
-    "cssVar": "--keel-font-weight-inter-black",
-    "type": "STRING",
-    "values": {
-      "value": {
-        "value": "900"
-      }
-    }
-  },
-  {
-    "collection": "Primitives",
-    "figmaName": "keel-font/font-weight/inter/extra-bold",
-    "cssVar": "--keel-font-weight-inter-extra-bold",
-    "type": "STRING",
-    "values": {
-      "value": {
-        "value": "800"
-      }
-    }
-  },
-  {
-    "collection": "Primitives",
-    "figmaName": "keel-font/font-weight/inter/extra-light",
-    "cssVar": "--keel-font-weight-inter-extra-light",
-    "type": "STRING",
-    "values": {
-      "value": {
-        "value": "200"
-      }
-    }
-  },
-  {
-    "collection": "Primitives",
-    "figmaName": "keel-font/font-weight/inter/semi-bold",
-    "cssVar": "--keel-font-weight-inter-semi-bold",
-    "type": "STRING",
-    "values": {
-      "value": {
-        "value": "600"
-      }
-    }
-  },
-  {
-    "collection": "Primitives",
     "figmaName": "keel-scale/0",
     "cssVar": "--keel-scale-0",
     "type": "FLOAT",
@@ -1419,6 +1298,127 @@ export const tokens: Token[] = [
     "values": {
       "value": {
         "value": "512px"
+      }
+    }
+  },
+  {
+    "collection": "Primitives",
+    "figmaName": "keel-typography/font-family/sans",
+    "cssVar": "--keel-typography-font-family-sans",
+    "type": "STRING",
+    "values": {
+      "value": {
+        "value": "'Inter', system-ui, sans-serif"
+      }
+    }
+  },
+  {
+    "collection": "Primitives",
+    "figmaName": "keel-typography/font-family/serif",
+    "cssVar": "--keel-typography-font-family-serif",
+    "type": "STRING",
+    "values": {
+      "value": {
+        "value": "'Playfair Display', serif"
+      }
+    }
+  },
+  {
+    "collection": "Primitives",
+    "figmaName": "keel-typography/font-weight/thin",
+    "cssVar": "--keel-typography-font-weight-thin",
+    "type": "STRING",
+    "values": {
+      "value": {
+        "value": "100"
+      }
+    }
+  },
+  {
+    "collection": "Primitives",
+    "figmaName": "keel-typography/font-weight/light",
+    "cssVar": "--keel-typography-font-weight-light",
+    "type": "STRING",
+    "values": {
+      "value": {
+        "value": "300"
+      }
+    }
+  },
+  {
+    "collection": "Primitives",
+    "figmaName": "keel-typography/font-weight/regular",
+    "cssVar": "--keel-typography-font-weight-regular",
+    "type": "STRING",
+    "values": {
+      "value": {
+        "value": "400"
+      }
+    }
+  },
+  {
+    "collection": "Primitives",
+    "figmaName": "keel-typography/font-weight/medium",
+    "cssVar": "--keel-typography-font-weight-medium",
+    "type": "STRING",
+    "values": {
+      "value": {
+        "value": "500"
+      }
+    }
+  },
+  {
+    "collection": "Primitives",
+    "figmaName": "keel-typography/font-weight/bold",
+    "cssVar": "--keel-typography-font-weight-bold",
+    "type": "STRING",
+    "values": {
+      "value": {
+        "value": "700"
+      }
+    }
+  },
+  {
+    "collection": "Primitives",
+    "figmaName": "keel-typography/font-weight/black",
+    "cssVar": "--keel-typography-font-weight-black",
+    "type": "STRING",
+    "values": {
+      "value": {
+        "value": "900"
+      }
+    }
+  },
+  {
+    "collection": "Primitives",
+    "figmaName": "keel-typography/font-weight/extra-bold",
+    "cssVar": "--keel-typography-font-weight-extra-bold",
+    "type": "STRING",
+    "values": {
+      "value": {
+        "value": "800"
+      }
+    }
+  },
+  {
+    "collection": "Primitives",
+    "figmaName": "keel-typography/font-weight/extra-light",
+    "cssVar": "--keel-typography-font-weight-extra-light",
+    "type": "STRING",
+    "values": {
+      "value": {
+        "value": "200"
+      }
+    }
+  },
+  {
+    "collection": "Primitives",
+    "figmaName": "keel-typography/font-weight/semi-bold",
+    "cssVar": "--keel-typography-font-weight-semi-bold",
+    "type": "STRING",
+    "values": {
+      "value": {
+        "value": "600"
       }
     }
   },
@@ -2832,84 +2832,84 @@ export const textStyles: TextStyle[] = [
     "figmaName": "Typography/Heading/H1",
     "cssVar": "--keel-typography-heading-h1",
     "className": "keel-typography-heading-h1",
-    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-60)/var(--keel-typography-line-height-72) var(--keel-font-family-heading)"
+    "value": "var(--keel-typography-font-weight-medium) var(--keel-typography-font-size-60)/var(--keel-typography-line-height-72) var(--keel-typography-font-family-serif)"
   },
   {
     "figmaName": "Typography/Heading/H2",
     "cssVar": "--keel-typography-heading-h2",
     "className": "keel-typography-heading-h2",
-    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-48)/var(--keel-typography-line-height-56) var(--keel-font-family-heading)"
+    "value": "var(--keel-typography-font-weight-medium) var(--keel-typography-font-size-48)/var(--keel-typography-line-height-56) var(--keel-typography-font-family-serif)"
   },
   {
     "figmaName": "Typography/Heading/H3",
     "cssVar": "--keel-typography-heading-h3",
     "className": "keel-typography-heading-h3",
-    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-40)/var(--keel-typography-line-height-48) var(--keel-font-family-heading)"
+    "value": "var(--keel-typography-font-weight-medium) var(--keel-typography-font-size-40)/var(--keel-typography-line-height-48) var(--keel-typography-font-family-serif)"
   },
   {
     "figmaName": "Typography/Heading/H4",
     "cssVar": "--keel-typography-heading-h4",
     "className": "keel-typography-heading-h4",
-    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-32)/var(--keel-typography-line-height-36) var(--keel-font-family-heading)"
+    "value": "var(--keel-typography-font-weight-medium) var(--keel-typography-font-size-32)/var(--keel-typography-line-height-40) var(--keel-typography-font-family-serif)"
   },
   {
     "figmaName": "Typography/Heading/H5",
     "cssVar": "--keel-typography-heading-h5",
     "className": "keel-typography-heading-h5",
-    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-24)/var(--keel-typography-line-height-28) var(--keel-font-family-heading)"
+    "value": "var(--keel-typography-font-weight-bold) var(--keel-typography-font-size-24)/var(--keel-typography-line-height-28) var(--keel-typography-font-family-sans)"
   },
   {
     "figmaName": "Typography/Heading/H6",
     "cssVar": "--keel-typography-heading-h6",
     "className": "keel-typography-heading-h6",
-    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-20)/var(--keel-typography-line-height-24) var(--keel-font-family-heading)"
+    "value": "var(--keel-typography-font-weight-bold) var(--keel-typography-font-size-20)/var(--keel-typography-line-height-24) var(--keel-typography-font-family-sans)"
   },
   {
     "figmaName": "Typography/Body/Large Bold",
     "cssVar": "--keel-typography-body-large-bold",
     "className": "keel-typography-body-large-bold",
-    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-20)/var(--keel-typography-line-height-24) var(--keel-font-family-body)"
+    "value": "var(--keel-typography-font-weight-semi-bold) var(--keel-typography-font-size-20)/var(--keel-typography-line-height-28) var(--keel-typography-font-family-sans)"
   },
   {
     "figmaName": "Typography/Body/Large",
     "cssVar": "--keel-typography-body-large",
     "className": "keel-typography-body-large",
-    "value": "var(--keel-font-weight-inter-regular) var(--keel-typography-font-size-20)/var(--keel-typography-line-height-24) var(--keel-font-family-body)"
+    "value": "var(--keel-typography-font-weight-light) var(--keel-typography-font-size-20)/var(--keel-typography-line-height-28) var(--keel-typography-font-family-sans)"
   },
   {
     "figmaName": "Typography/Body/Medium Bold",
     "cssVar": "--keel-typography-body-medium-bold",
     "className": "keel-typography-body-medium-bold",
-    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-16)/var(--keel-typography-line-height-20) var(--keel-font-family-body)"
+    "value": "var(--keel-typography-font-weight-semi-bold) var(--keel-typography-font-size-16)/var(--keel-typography-line-height-24) var(--keel-typography-font-family-sans)"
   },
   {
     "figmaName": "Typography/Body/Medium",
     "cssVar": "--keel-typography-body-medium",
     "className": "keel-typography-body-medium",
-    "value": "var(--keel-font-weight-inter-regular) var(--keel-typography-font-size-16)/var(--keel-typography-line-height-20) var(--keel-font-family-body)"
+    "value": "var(--keel-typography-font-weight-light) var(--keel-typography-font-size-16)/var(--keel-typography-line-height-24) var(--keel-typography-font-family-sans)"
   },
   {
     "figmaName": "Typography/Body/Small Bold",
     "cssVar": "--keel-typography-body-small-bold",
     "className": "keel-typography-body-small-bold",
-    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-14)/var(--keel-typography-line-height-18) var(--keel-font-family-body)"
+    "value": "var(--keel-typography-font-weight-bold) var(--keel-typography-font-size-14)/var(--keel-typography-line-height-20) var(--keel-typography-font-family-sans)"
   },
   {
     "figmaName": "Typography/Body/Small",
     "cssVar": "--keel-typography-body-small",
     "className": "keel-typography-body-small",
-    "value": "var(--keel-font-weight-inter-regular) var(--keel-typography-font-size-14)/var(--keel-typography-line-height-18) var(--keel-font-family-body)"
+    "value": "var(--keel-typography-font-weight-regular) var(--keel-typography-font-size-14)/var(--keel-typography-line-height-20) var(--keel-typography-font-family-sans)"
   },
   {
     "figmaName": "Typography/Body/XSmall Bold",
     "cssVar": "--keel-typography-body-xsmall-bold",
     "className": "keel-typography-body-xsmall-bold",
-    "value": "var(--keel-font-weight-inter-bold) var(--keel-typography-font-size-12)/var(--keel-typography-line-height-16) var(--keel-font-family-body)"
+    "value": "var(--keel-typography-font-weight-bold) var(--keel-typography-font-size-12)/var(--keel-typography-line-height-16) var(--keel-typography-font-family-sans)"
   },
   {
     "figmaName": "Typography/Body/XSmall",
     "cssVar": "--keel-typography-body-xsmall",
     "className": "keel-typography-body-xsmall",
-    "value": "var(--keel-font-weight-inter-regular) var(--keel-typography-font-size-12)/var(--keel-typography-line-height-16) var(--keel-font-family-body)"
+    "value": "var(--keel-typography-font-weight-regular) var(--keel-typography-font-size-12)/var(--keel-typography-line-height-16) var(--keel-typography-font-family-sans)"
   }
 ]

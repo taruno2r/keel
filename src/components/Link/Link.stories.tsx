@@ -46,9 +46,9 @@ export const DefaultTest: Story = {
     const link = canvas.getByRole('link', { name: 'Read the privacy policy' })
     await expect(link).toHaveAttribute('href', '#privacy')
     await expect(getComputedStyle(link).textDecorationLine).toBe('underline')
-    // Keel's base text (tokens/index.css) is Body/Medium, and the link takes it: 16px on a 20px line.
+    // Keel's base text (tokens/index.css) is Body/Medium, and the link takes it: 16px on a 24px line.
     await expect(getComputedStyle(link).fontSize).toBe('16px')
-    await expect(getComputedStyle(link).lineHeight).toBe('20px')
+    await expect(getComputedStyle(link).lineHeight).toBe('24px')
     await expect(getComputedStyle(link).fontFamily).toBe(getComputedStyle(canvasElement.ownerDocument.body).fontFamily)
     await userEvent.click(link)
     await expect(args.onClick).toHaveBeenCalledTimes(1)
@@ -85,15 +85,14 @@ export const InASentence: Story = {
   ),
 }
 
-/** Code only: in smaller text (Body/Small sizes here), the link is small too, because it takes the font around it. */
+/** Code only: in smaller text (Body/Small here), the link is small too, because it takes the font around it. */
 export const InSmallText: Story = {
   name: 'In small text',
   render: (args) => (
     <p
       style={{
         margin: 0,
-        fontSize: 'var(--keel-typography-font-size-14)',
-        lineHeight: 'var(--keel-typography-line-height-18)',
+        font: 'var(--keel-typography-body-small)',
       }}
     >
       Need help? <Link {...args}>Contact support</Link>

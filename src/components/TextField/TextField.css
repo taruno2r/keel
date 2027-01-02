@@ -10,11 +10,11 @@
   gap: var(--keel-spacing-1x);
   /* Figma's component is a fixed 328px wide; in code the field fills its container instead. */
   width: 100%;
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
+  font-family: var(--keel-typography-font-family-sans);
+  font-weight: var(--keel-typography-font-weight-regular);
 }
 
-/* Figma "Input": a 1px border that counts toward the size (so the field is 46px tall), padding of
+/* Figma "Input": a 1px border that counts toward the size (so the field is 50px tall), padding of
    spacing/3x (top and bottom) and spacing/2x (sides), and items spacing/2x apart. */
 .keel-text-field__input {
   box-sizing: border-box;
@@ -39,9 +39,7 @@
   outline: none;
   background: transparent;
   color: var(--keel-color-text-primary);
-  font: inherit;
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
   text-overflow: ellipsis;
 }
 
@@ -53,8 +51,7 @@
 .keel-text-field__description,
 .keel-text-field__error {
   margin: 0;
-  font-size: var(--keel-typography-font-size-12);
-  line-height: var(--keel-typography-line-height-16);
+  font: var(--keel-typography-body-xsmall);
 }
 .keel-text-field__description {
   color: var(--keel-color-text-secondary);

@@ -67,10 +67,7 @@
   flex: 1 1 auto;
   min-width: 0;
   color: var(--keel-color-text-primary);
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
 }
 
 /* checked = true: surface/accent fill and no stroke. indeterminate = true is drawn only with

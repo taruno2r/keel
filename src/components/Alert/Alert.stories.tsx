@@ -60,7 +60,7 @@ export const DefaultTest: Story = {
     await expect(canvas.getByRole(roleFor(args.variant))).toHaveTextContent(args.title)
     await expect(canvasElement.querySelector('.keel-icon')).toHaveAttribute('aria-hidden', 'true')
     // Figma's height with one line of title and no description (close to, so browser zoom doesn't break it).
-    if (!args.description) await expect(canvasElement.querySelector('.keel-alert')!.getBoundingClientRect().height).toBeCloseTo(52, 0)
+    if (!args.description) await expect(canvasElement.querySelector('.keel-alert')!.getBoundingClientRect().height).toBeCloseTo(56, 0)
   },
 }
 
@@ -164,7 +164,7 @@ export const LongTextTest: Story = {
     const title = canvasElement.querySelector('.keel-alert__title')!
     const description = canvasElement.querySelector('.keel-alert__description')!
     await expect(title.scrollWidth).toBeGreaterThan(title.clientWidth)
-    // Two lines of Typography/Body/Small (18px line height).
-    await expect(description.getBoundingClientRect().height).toBe(36)
+    // Two lines of Typography/Body/Small (20px line height).
+    await expect(description.getBoundingClientRect().height).toBe(40)
   },
 }

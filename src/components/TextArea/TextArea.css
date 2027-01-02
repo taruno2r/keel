@@ -10,8 +10,8 @@
   gap: var(--keel-spacing-1x);
   /* Figma's component is a fixed 328px wide; in code it fills its container instead. */
   width: 100%;
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
+  font-family: var(--keel-typography-font-family-sans);
+  font-weight: var(--keel-typography-font-weight-regular);
 }
 
 /* Figma "Input": a 1px border that counts toward the size, padding of spacing/3x (top and bottom) and
@@ -49,9 +49,7 @@
   outline: none;
   background: transparent;
   color: var(--keel-color-text-primary);
-  font: inherit;
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
   resize: none;
   overflow: auto;
 }
@@ -65,8 +63,7 @@
 .keel-text-area__description,
 .keel-text-area__error {
   margin: 0;
-  font-size: var(--keel-typography-font-size-12);
-  line-height: var(--keel-typography-line-height-16);
+  font: var(--keel-typography-body-xsmall);
 }
 .keel-text-area__description {
   color: var(--keel-color-text-secondary);

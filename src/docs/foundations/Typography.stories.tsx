@@ -51,7 +51,7 @@ export const Typography: Story = {
       <Section title="Font size" description="Figma collection “Typography”.">
         <MeasureTable
           items={tokensFor(coverage.typography.fontSize)}
-          visual={(v) => <span style={{ fontFamily: 'var(--keel-font-family-body)', fontSize: `var(${v})`, lineHeight: 1.2, whiteSpace: 'nowrap' }}>Aa</span>}
+          visual={(v) => <span style={{ fontFamily: 'var(--keel-typography-font-family-sans)', fontSize: `var(${v})`, lineHeight: 1.2, whiteSpace: 'nowrap' }}>Aa</span>}
         />
       </Section>
       <Section title="Line height" description="Figma collection “Typography”.">

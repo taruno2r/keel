@@ -23,9 +23,10 @@ export function Save() {
 
 - **Styles:** `style.css` holds every token (`--keel-*` CSS variables), the page's base text style and every
   component's styles. Style your layouts with the tokens; don't restyle the components.
-- **Font:** Keel uses [Inter](https://fonts.google.com/specimen/Inter), which the package doesn't include. Load it
-  yourself, for example from Google Fonts:
-  `<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />`.
+- **Fonts:** Keel uses [Inter](https://fonts.google.com/specimen/Inter) (sans, for body text and Heading H5 and H6) and
+  [Playfair Display](https://fonts.google.com/specimen/Playfair+Display) (serif, for Heading H1 to H4), which the
+  package doesn't include. Load them yourself, for example from Google Fonts:
+  `<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet" />`.
 - **Text:** set text in Keel's text styles, with `font: var(--keel-typography-body-large)` or the class
   `.keel-typography-body-large`. Headings `h1` to `h6` use Heading H1 to H6, with no margins.
 - **Themes:** the `default` theme applies by default. Set `data-theme="indigo"` on `<html>` (or any element) for the

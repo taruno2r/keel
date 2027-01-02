@@ -12,8 +12,8 @@
   gap: var(--keel-spacing-1x);
   /* Figma's component is a fixed 328px wide; in code the Select fills its container instead. */
   width: 100%;
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
+  font-family: var(--keel-typography-font-family-sans);
+  font-weight: var(--keel-typography-font-weight-regular);
 }
 
 /* Code only: holds the input, and the hidden native select that sits over it (so the browser's "choose an
@@ -35,7 +35,7 @@
   pointer-events: none;
 }
 
-/* Figma "Input": a 1px border that counts toward the size (so the Select is 46px tall), padding of
+/* Figma "Input": a 1px border that counts toward the size (so the Select is 50px tall), padding of
    spacing/3x (top and bottom) and spacing/2x (sides), and the text and chevron spacing/2x apart. */
 .keel-select__input {
   box-sizing: border-box;
@@ -58,16 +58,17 @@
 }
 
 /* Figma "Input Text": Typography/Body/Medium in text/primary, one line, cut off with an ellipsis when too long.
-   With Populated = false it's empty, and the chevron keeps the input's height. */
+   With Populated = false it's empty and keeps one line's height (1lh), so the input stays 50px tall, Figma's min
+   height (the 20px chevron alone would leave it 46px). */
 .keel-select__value {
   flex: 1 1 auto;
   min-width: 0;
+  min-height: 1lh;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   /* Text style "Typography/Body/Medium". */
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
 }
 
 .keel-select__chevron {
@@ -79,8 +80,7 @@
 .keel-select__error {
   margin: 0;
   /* Text style "Typography/Body/XSmall". */
-  font-size: var(--keel-typography-font-size-12);
-  line-height: var(--keel-typography-line-height-16);
+  font: var(--keel-typography-body-xsmall);
 }
 .keel-select__description {
   color: var(--keel-color-text-secondary);
@@ -199,8 +199,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   /* Text style "Typography/Body/Medium". */
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
 }
 
 /* selected = true: Icon/check (medium, 20px) after the label. */

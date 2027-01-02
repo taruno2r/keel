@@ -12,7 +12,7 @@ export const Code = ({ children }: { children: ReactNode }) => <code style={mono
 export function Section({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
   return (
     <section style={{ marginBottom: 'var(--keel-spacing-12x)' }}>
-      <h2 style={{ margin: '0 0 var(--keel-spacing-1x)', fontSize: 20, lineHeight: 'var(--keel-typography-line-height-20)', fontWeight: 'var(--keel-font-weight-inter-semi-bold)' }}>{title}</h2>
+      <h2 style={{ margin: '0 0 var(--keel-spacing-1x)', fontSize: 20, lineHeight: 'var(--keel-typography-line-height-20)', fontWeight: 'var(--keel-typography-font-weight-semi-bold)' }}>{title}</h2>
       {description && <p style={{ margin: '0 0 var(--keel-spacing-4x)', color: 'var(--keel-color-text-secondary)' }}>{description}</p>}
       {children}
     </section>
@@ -24,7 +24,7 @@ export function TokenTable({ head, children }: { head: string[]; children: React
     textAlign: 'left',
     padding: 'var(--keel-spacing-2x) var(--keel-spacing-3x)',
     borderBottom: 'var(--keel-border-width-sm) solid var(--keel-color-border-default)',
-    fontWeight: 'var(--keel-font-weight-inter-semi-bold)',
+    fontWeight: 'var(--keel-typography-font-weight-semi-bold)',
     fontSize: 13,
     color: 'var(--keel-color-text-secondary)',
   }
@@ -41,7 +41,7 @@ export function TokenTable({ head, children }: { head: string[]; children: React
 export function Subsection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div style={{ marginBottom: 'var(--keel-spacing-6x)' }}>
-      <h3 style={{ margin: '0 0 var(--keel-spacing-2x)', fontSize: 16, lineHeight: 'var(--keel-typography-line-height-20)', fontWeight: 'var(--keel-font-weight-inter-semi-bold)' }}>{title}</h3>
+      <h3 style={{ margin: '0 0 var(--keel-spacing-2x)', fontSize: 16, lineHeight: 'var(--keel-typography-line-height-20)', fontWeight: 'var(--keel-typography-font-weight-semi-bold)' }}>{title}</h3>
       {children}
     </div>
   )

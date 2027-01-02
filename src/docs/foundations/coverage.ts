@@ -12,8 +12,8 @@ export const coverage = {
   primitives: {
     color: ['Primitives', 'keel-color/'],
     scale: ['Primitives', 'keel-scale/'],
-    fontFamily: ['Primitives', 'keel-font/font-family/'],
-    fontWeight: ['Primitives', 'keel-font/font-weight/'],
+    fontFamily: ['Primitives', 'keel-typography/font-family/'],
+    fontWeight: ['Primitives', 'keel-typography/font-weight/'],
   },
   theme: {
     all: ['Accent', ''],

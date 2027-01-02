@@ -3,7 +3,7 @@
 All notable changes to `@taruno2r/keel`. Versions follow [semantic versioning](https://semver.org); until 1.0.0, a
 minor version (0.x.0) can include breaking changes.
 
-## Unreleased
+## 0.5.0 (2027-01-02)
 
 - **New typography from Figma.** Heading H1 to H4 are now set in Playfair Display Medium (H4 on a 40px line).
   Heading H5 and H6 stay Inter Bold. Body Large and Medium are Light, their Bold styles Semi Bold, and every Body

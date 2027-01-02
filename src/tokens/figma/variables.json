@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "8IEdts3bNiwKEwISZ9Md9D",
-    "exportedAt": "2026-12-28T09:33:00.478Z"
+    "exportedAt": "2027-01-02T10:01:05.624Z"
   },
   "collections": [
     {
@@ -11,16 +11,16 @@
       ],
       "variables": [
         {
-          "name": "keel-font/font-family/heading",
+          "name": "keel-typography/font-family/serif",
           "type": "STRING",
           "values": {
             "Value": {
-              "value": "Inter"
+              "value": "Playfair Display"
             }
           }
         },
         {
-          "name": "keel-font/font-family/body",
+          "name": "keel-typography/font-family/sans",
           "type": "STRING",
           "values": {
             "Value": {
@@ -272,7 +272,7 @@
           }
         },
         {
-          "name": "keel-font/font-weight/inter/thin",
+          "name": "keel-typography/font-weight/thin",
           "type": "STRING",
           "values": {
             "Value": {
@@ -281,7 +281,7 @@
           }
         },
         {
-          "name": "keel-font/font-weight/inter/extra-light",
+          "name": "keel-typography/font-weight/extra-light",
           "type": "STRING",
           "values": {
             "Value": {
@@ -290,7 +290,7 @@
           }
         },
         {
-          "name": "keel-font/font-weight/inter/light",
+          "name": "keel-typography/font-weight/light",
           "type": "STRING",
           "values": {
             "Value": {
@@ -299,7 +299,7 @@
           }
         },
         {
-          "name": "keel-font/font-weight/inter/regular",
+          "name": "keel-typography/font-weight/regular",
           "type": "STRING",
           "values": {
             "Value": {
@@ -308,7 +308,7 @@
           }
         },
         {
-          "name": "keel-font/font-weight/inter/medium",
+          "name": "keel-typography/font-weight/medium",
           "type": "STRING",
           "values": {
             "Value": {
@@ -317,7 +317,7 @@
           }
         },
         {
-          "name": "keel-font/font-weight/inter/semi-bold",
+          "name": "keel-typography/font-weight/semi-bold",
           "type": "STRING",
           "values": {
             "Value": {
@@ -326,7 +326,7 @@
           }
         },
         {
-          "name": "keel-font/font-weight/inter/bold",
+          "name": "keel-typography/font-weight/bold",
           "type": "STRING",
           "values": {
             "Value": {
@@ -335,7 +335,7 @@
           }
         },
         {
-          "name": "keel-font/font-weight/inter/extra-bold",
+          "name": "keel-typography/font-weight/extra-bold",
           "type": "STRING",
           "values": {
             "Value": {
@@ -344,7 +344,7 @@
           }
         },
         {
-          "name": "keel-font/font-weight/inter/black",
+          "name": "keel-typography/font-weight/black",
           "type": "STRING",
           "values": {
             "Value": {
@@ -2046,20 +2046,20 @@
           }
         },
         {
-          "name": "keel-interactive/active/scale-1",
-          "type": "FLOAT",
-          "values": {
-            "Mode 1": {
-              "value": 0.9300000071525574
-            }
-          }
-        },
-        {
           "name": "keel-interactive/focus-ring/offset",
           "type": "FLOAT",
           "values": {
             "Mode 1": {
               "alias": "keel-scale/2"
+            }
+          }
+        },
+        {
+          "name": "keel-interactive/active/scale-1",
+          "type": "FLOAT",
+          "values": {
+            "Mode 1": {
+              "value": 0.9300000071525574
             }
           }
         },
@@ -2315,8 +2315,8 @@
   "textStyles": [
     {
       "name": "Typography/Heading/H1",
-      "fontFamily": "Inter",
-      "fontStyle": "Bold",
+      "fontFamily": "Playfair Display",
+      "fontStyle": "Medium",
       "fontSize": 60,
       "lineHeight": {
         "unit": "PIXELS",
@@ -2331,15 +2331,15 @@
       "textDecoration": "NONE",
       "bound": {
         "fontSize": "keel-typography/font-size/60",
-        "fontStyle": "keel-font/font-weight/inter/bold",
-        "fontFamily": "keel-font/font-family/heading",
+        "fontStyle": "keel-typography/font-weight/medium",
+        "fontFamily": "keel-typography/font-family/serif",
         "lineHeight": "keel-typography/line-height/72"
       }
     },
     {
       "name": "Typography/Heading/H2",
-      "fontFamily": "Inter",
-      "fontStyle": "Bold",
+      "fontFamily": "Playfair Display",
+      "fontStyle": "Medium",
       "fontSize": 48,
       "lineHeight": {
         "unit": "PIXELS",
@@ -2354,15 +2354,15 @@
       "textDecoration": "NONE",
       "bound": {
         "fontSize": "keel-typography/font-size/48",
-        "fontStyle": "keel-font/font-weight/inter/bold",
-        "fontFamily": "keel-font/font-family/heading",
+        "fontStyle": "keel-typography/font-weight/medium",
+        "fontFamily": "keel-typography/font-family/serif",
         "lineHeight": "keel-typography/line-height/56"
       }
     },
     {
       "name": "Typography/Heading/H3",
-      "fontFamily": "Inter",
-      "fontStyle": "Bold",
+      "fontFamily": "Playfair Display",
+      "fontStyle": "Medium",
       "fontSize": 40,
       "lineHeight": {
         "unit": "PIXELS",
@@ -2377,19 +2377,19 @@
       "textDecoration": "NONE",
       "bound": {
         "fontSize": "keel-typography/font-size/40",
-        "fontStyle": "keel-font/font-weight/inter/bold",
-        "fontFamily": "keel-font/font-family/heading",
+        "fontStyle": "keel-typography/font-weight/medium",
+        "fontFamily": "keel-typography/font-family/serif",
         "lineHeight": "keel-typography/line-height/48"
       }
     },
     {
       "name": "Typography/Heading/H4",
-      "fontFamily": "Inter",
-      "fontStyle": "Bold",
+      "fontFamily": "Playfair Display",
+      "fontStyle": "Medium",
       "fontSize": 32,
       "lineHeight": {
         "unit": "PIXELS",
-        "value": 36
+        "value": 40
       },
       "letterSpacing": {
         "unit": "PERCENT",
@@ -2400,9 +2400,9 @@
       "textDecoration": "NONE",
       "bound": {
         "fontSize": "keel-typography/font-size/32",
-        "fontStyle": "keel-font/font-weight/inter/bold",
-        "fontFamily": "keel-font/font-family/heading",
-        "lineHeight": "keel-typography/line-height/36"
+        "fontStyle": "keel-typography/font-weight/medium",
+        "fontFamily": "keel-typography/font-family/serif",
+        "lineHeight": "keel-typography/line-height/40"
       }
     },
     {
@@ -2423,8 +2423,8 @@
       "textDecoration": "NONE",
       "bound": {
         "fontSize": "keel-typography/font-size/24",
-        "fontStyle": "keel-font/font-weight/inter/bold",
-        "fontFamily": "keel-font/font-family/heading",
+        "fontStyle": "keel-typography/font-weight/bold",
+        "fontFamily": "keel-typography/font-family/sans",
         "lineHeight": "keel-typography/line-height/28"
       }
     },
@@ -2446,19 +2446,19 @@
       "textDecoration": "NONE",
       "bound": {
         "fontSize": "keel-typography/font-size/20",
-        "fontStyle": "keel-font/font-weight/inter/bold",
-        "fontFamily": "keel-font/font-family/heading",
+        "fontStyle": "keel-typography/font-weight/bold",
+        "fontFamily": "keel-typography/font-family/sans",
         "lineHeight": "keel-typography/line-height/24"
       }
     },
     {
       "name": "Typography/Body/Large Bold",
       "fontFamily": "Inter",
-      "fontStyle": "Bold",
+      "fontStyle": "Semi Bold",
       "fontSize": 20,
       "lineHeight": {
         "unit": "PIXELS",
-        "value": 24
+        "value": 28
       },
       "letterSpacing": {
         "unit": "PERCENT",
@@ -2469,16 +2469,39 @@
       "textDecoration": "NONE",
       "bound": {
         "fontSize": "keel-typography/font-size/20",
-        "fontStyle": "keel-font/font-weight/inter/bold",
-        "fontFamily": "keel-font/font-family/body",
-        "lineHeight": "keel-typography/line-height/24"
+        "fontStyle": "keel-typography/font-weight/semi-bold",
+        "fontFamily": "keel-typography/font-family/sans",
+        "lineHeight": "keel-typography/line-height/28"
       }
     },
     {
       "name": "Typography/Body/Large",
       "fontFamily": "Inter",
-      "fontStyle": "Regular",
+      "fontStyle": "Light",
       "fontSize": 20,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 28
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      },
+      "paragraphSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "keel-typography/font-size/20",
+        "fontStyle": "keel-typography/font-weight/light",
+        "fontFamily": "keel-typography/font-family/sans",
+        "lineHeight": "keel-typography/line-height/28"
+      }
+    },
+    {
+      "name": "Typography/Body/Medium Bold",
+      "fontFamily": "Inter",
+      "fontStyle": "Semi Bold",
+      "fontSize": 16,
       "lineHeight": {
         "unit": "PIXELS",
         "value": 24
@@ -2491,43 +2514,20 @@
       "textCase": "ORIGINAL",
       "textDecoration": "NONE",
       "bound": {
-        "fontSize": "keel-typography/font-size/20",
-        "fontStyle": "keel-font/font-weight/inter/regular",
-        "fontFamily": "keel-font/font-family/body",
-        "lineHeight": "keel-typography/line-height/24"
-      }
-    },
-    {
-      "name": "Typography/Body/Medium Bold",
-      "fontFamily": "Inter",
-      "fontStyle": "Bold",
-      "fontSize": 16,
-      "lineHeight": {
-        "unit": "PIXELS",
-        "value": 20
-      },
-      "letterSpacing": {
-        "unit": "PERCENT",
-        "value": 0
-      },
-      "paragraphSpacing": 0,
-      "textCase": "ORIGINAL",
-      "textDecoration": "NONE",
-      "bound": {
         "fontSize": "keel-typography/font-size/16",
-        "fontStyle": "keel-font/font-weight/inter/bold",
-        "fontFamily": "keel-font/font-family/body",
-        "lineHeight": "keel-typography/line-height/20"
+        "fontStyle": "keel-typography/font-weight/semi-bold",
+        "fontFamily": "keel-typography/font-family/sans",
+        "lineHeight": "keel-typography/line-height/24"
       }
     },
     {
       "name": "Typography/Body/Medium",
       "fontFamily": "Inter",
-      "fontStyle": "Regular",
+      "fontStyle": "Light",
       "fontSize": 16,
       "lineHeight": {
         "unit": "PIXELS",
-        "value": 20
+        "value": 24
       },
       "letterSpacing": {
         "unit": "PERCENT",
@@ -2538,9 +2538,9 @@
       "textDecoration": "NONE",
       "bound": {
         "fontSize": "keel-typography/font-size/16",
-        "fontStyle": "keel-font/font-weight/inter/regular",
-        "fontFamily": "keel-font/font-family/body",
-        "lineHeight": "keel-typography/line-height/20"
+        "fontStyle": "keel-typography/font-weight/light",
+        "fontFamily": "keel-typography/font-family/sans",
+        "lineHeight": "keel-typography/line-height/24"
       }
     },
     {
@@ -2550,7 +2550,7 @@
       "fontSize": 14,
       "lineHeight": {
         "unit": "PIXELS",
-        "value": 18
+        "value": 20
       },
       "letterSpacing": {
         "unit": "PERCENT",
@@ -2561,9 +2561,9 @@
       "textDecoration": "NONE",
       "bound": {
         "fontSize": "keel-typography/font-size/14",
-        "fontStyle": "keel-font/font-weight/inter/bold",
-        "fontFamily": "keel-font/font-family/body",
-        "lineHeight": "keel-typography/line-height/18"
+        "fontStyle": "keel-typography/font-weight/bold",
+        "fontFamily": "keel-typography/font-family/sans",
+        "lineHeight": "keel-typography/line-height/20"
       }
     },
     {
@@ -2573,7 +2573,7 @@
       "fontSize": 14,
       "lineHeight": {
         "unit": "PIXELS",
-        "value": 18
+        "value": 20
       },
       "letterSpacing": {
         "unit": "PERCENT",
@@ -2584,9 +2584,9 @@
       "textDecoration": "NONE",
       "bound": {
         "fontSize": "keel-typography/font-size/14",
-        "fontStyle": "keel-font/font-weight/inter/regular",
-        "fontFamily": "keel-font/font-family/body",
-        "lineHeight": "keel-typography/line-height/18"
+        "fontStyle": "keel-typography/font-weight/regular",
+        "fontFamily": "keel-typography/font-family/sans",
+        "lineHeight": "keel-typography/line-height/20"
       }
     },
     {
@@ -2607,8 +2607,8 @@
       "textDecoration": "NONE",
       "bound": {
         "fontSize": "keel-typography/font-size/12",
-        "fontStyle": "keel-font/font-weight/inter/bold",
-        "fontFamily": "keel-font/font-family/body",
+        "fontStyle": "keel-typography/font-weight/bold",
+        "fontFamily": "keel-typography/font-family/sans",
         "lineHeight": "keel-typography/line-height/16"
       }
     },
@@ -2630,8 +2630,8 @@
       "textDecoration": "NONE",
       "bound": {
         "fontSize": "keel-typography/font-size/12",
-        "fontStyle": "keel-font/font-weight/inter/regular",
-        "fontFamily": "keel-font/font-family/body",
+        "fontStyle": "keel-typography/font-weight/regular",
+        "fontFamily": "keel-typography/font-family/sans",
         "lineHeight": "keel-typography/line-height/16"
       }
     }

@@ -1165,8 +1165,8 @@
         },
         {
           "name": "In small text",
-          "description": "Code only: in smaller text (Body/Small sizes here), the link is small too, because it takes the font around it.",
-          "code": "const InSmallText = () => <p\n    style={{\n      margin: 0,\n      fontSize: 'var(--keel-typography-font-size-14)',\n      lineHeight: 'var(--keel-typography-line-height-18)',\n    }}>Need help? <Link\n        href=\"#privacy\"\n        onClick={fn((event: React.MouseEvent) => event.preventDefault())}>Contact support</Link>\n</p>;"
+          "description": "Code only: in smaller text (Body/Small here), the link is small too, because it takes the font around it.",
+          "code": "const InSmallText = () => <p\n    style={{\n      margin: 0,\n      font: 'var(--keel-typography-body-small)',\n    }}>Need help? <Link\n        href=\"#privacy\"\n        onClick={fn((event: React.MouseEvent) => event.preventDefault())}>Contact support</Link>\n</p>;"
         },
         {
           "name": "Opens in a new tab",

@@ -52,7 +52,12 @@ const slug = (s) =>
 // drop it so the CSS name gets it once: --keel-color-slate-50.
 const unprefixed = (figmaName) => figmaName.replace(new RegExp(`^${PREFIX}-`, 'i'), '');
 
-// "keel-font/font-family/body" -> "font/family/body" (drop the repeated "font" word)
+// A font family's CSS stack: the Figma font, then a generic fallback. A family variable named .../serif
+// ("keel-typography/font-family/serif") falls back to serif; every other family to the system sans-serif.
+const fontStack = (family, variableName = '') =>
+  /\/serif$/i.test(variableName) ? `'${family}', serif` : `'${family}', system-ui, sans-serif`;
+
+// "keel-font/font-family/sans" -> "font/family/sans" (drop the repeated "font" word, for a top folder named "font")
 export const cssVarName = (figmaName) =>
   `--${PREFIX}-` +
   unprefixed(figmaName)
@@ -74,8 +79,9 @@ const FONT_WEIGHTS = {
 };
 const fontWeight = (s) => FONT_WEIGHTS[s.replace(/\s+/g, '').toLowerCase()];
 
-const isFontFamily = (name) => /^font\/font[ -]family\//i.test(unprefixed(name));
-const isFontWeight = (name) => /^font\/font[ -]weight\//i.test(unprefixed(name));
+// Font families and weights sit in a "font-family" / "font-weight" folder ("keel-typography/font-family/sans").
+const isFontFamily = (name) => /(^|\/)font[ -]family\//i.test(unprefixed(name));
+const isFontWeight = (name) => /(^|\/)font[ -]weight\//i.test(unprefixed(name));
 
 // FLOATs that aren't lengths. Figma stores numbers as 32-bit floats (0.93 -> 0.9300000071525574),
 // so values are rounded to 6 significant digits.
@@ -107,7 +113,7 @@ function cssValue(variable, entry) {
     return v === 0 ? '0' : `${v}px`;
   }
   if (variable.type === 'COLOR') return v;
-  if (isFontFamily(variable.name)) return `'${v}', system-ui, sans-serif`;
+  if (isFontFamily(variable.name)) return fontStack(v, variable.name);
   if (isFontWeight(variable.name)) {
     const w = fontWeight(v);
     if (!w) throw new Error(`Unknown font weight "${v}" in ${variable.name}`);
@@ -244,7 +250,7 @@ for (const style of snapshot.textStyles ?? []) {
   if (/italic/i.test(style.fontStyle)) throw new Error(`${where} is italic: add font-style to the text style mapping first`);
   const lh = style.lineHeight;
   const rawLineHeight = lh.unit === 'AUTO' ? 'normal' : lh.unit === 'PERCENT' ? String(tidy(lh.value / 100)) : `${tidy(lh.value)}px`;
-  const value = `${field('fontStyle', String(weight))} ${field('fontSize', `${tidy(style.fontSize)}px`)}/${field('lineHeight', rawLineHeight)} ${field('fontFamily', `'${style.fontFamily}', system-ui, sans-serif`)}`;
+  const value = `${field('fontStyle', String(weight))} ${field('fontSize', `${tidy(style.fontSize)}px`)}/${field('lineHeight', rawLineHeight)} ${field('fontFamily', fontStack(style.fontFamily))}`;
   if (!(style.textCase in TEXT_CASE)) throw new Error(`${where} has text case ${style.textCase}: add a CSS mapping for it first`);
   if (!(style.textDecoration in TEXT_DECORATION)) throw new Error(`${where} has text decoration ${style.textDecoration}: add a CSS mapping for it first`);
   if (style.paragraphSpacing) throw new Error(`${where} has paragraph spacing ${style.paragraphSpacing}: add a CSS mapping for it first`);

@@ -21,10 +21,7 @@
   overflow-wrap: break-word;
 
   /* Text style "Typography/Body/Medium". */
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
 }
 
 .keel-tooltip[hidden] {

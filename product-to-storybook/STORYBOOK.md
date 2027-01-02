@@ -80,7 +80,7 @@ tag product stories `!manifest` so agents don't read them as components.
 
 ## 4. How the system loads in Storybook
 
-- `preview-head.html`: Inter from Google Fonts.
+- `preview-head.html`: Inter and Playfair Display from Google Fonts.
 - `preview.tsx` imports `src/tokens/index.css` (generated tokens + base body text style).
   Components import their own CSS; no global registration.
 - Theme activation: `withThemeByDataAttribute` on `<html data-theme>` with a toolbar switcher;

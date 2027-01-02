@@ -16,10 +16,7 @@
   color: var(--keel-color-text-primary);
 
   /* Text style "Typography/Body/Small", for the fallback initials. */
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-14);
-  line-height: var(--keel-typography-line-height-18);
+  font: var(--keel-typography-body-small);
   white-space: nowrap;
 }
 

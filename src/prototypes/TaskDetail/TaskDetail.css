@@ -175,30 +175,21 @@
 /* Heading/H5 */
 .proto-task__title {
   margin: 0;
-  font-family: var(--keel-font-family-heading);
-  font-weight: var(--keel-font-weight-inter-bold);
-  font-size: var(--keel-typography-font-size-24);
-  line-height: var(--keel-typography-line-height-28);
+  font: var(--keel-typography-heading-h5);
   color: var(--keel-color-text-primary);
 }
 
 /* Body/Medium Bold */
 .proto-task__heading-2 {
   margin: 0;
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-bold);
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium-bold);
   color: var(--keel-color-text-primary);
 }
 
 /* Body/Medium */
 .proto-task__body {
   margin: 0;
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
   color: var(--keel-color-text-primary);
 }
 
@@ -207,10 +198,7 @@
 .proto-task__muted,
 .proto-task__person {
   margin: 0;
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-14);
-  line-height: var(--keel-typography-line-height-18);
+  font: var(--keel-typography-body-small);
   color: var(--keel-color-text-primary);
 }
 .proto-task__muted {
@@ -220,28 +208,19 @@
 /* Body/Small Bold */
 .proto-task__author {
   margin: 0 0 var(--keel-spacing-1x);
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-bold);
-  font-size: var(--keel-typography-font-size-14);
-  line-height: var(--keel-typography-line-height-18);
+  font: var(--keel-typography-body-small-bold);
   color: var(--keel-color-text-primary);
 }
 
 /* Body/XSmall, after a name or event */
 .proto-task__when {
   margin-left: var(--keel-spacing-1x);
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-12);
-  line-height: var(--keel-typography-line-height-16);
+  font: var(--keel-typography-body-xsmall);
   color: var(--keel-color-text-secondary);
 }
 
 /* Body/XSmall Bold, the detail names */
 .proto-task__details dt {
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-bold);
-  font-size: var(--keel-typography-font-size-12);
-  line-height: var(--keel-typography-line-height-16);
+  font: var(--keel-typography-body-xsmall-bold);
   color: var(--keel-color-text-secondary);
 }

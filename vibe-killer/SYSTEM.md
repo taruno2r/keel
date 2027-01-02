@@ -42,10 +42,10 @@ Everything below is `[verified]` unless tagged otherwise.
 **Load order:**
 
 ```html
-<!-- 1. Inter, the font family token's value (from .storybook/preview-head.html) -->
+<!-- 1. Inter and Playfair Display, the font family tokens' values (from .storybook/preview-head.html) -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet" />
 ```
 
 ```ts
@@ -149,7 +149,7 @@ token layer. Spacing, radius, type and motion tokens are single-tier and fine to
 | Spacing | `--keel-spacing-*` | `0`, `1x`–`6x`, `8x`, `10x`, `12x`, `16x` (4px steps) |
 | Radius | `--keel-border-radius-*` | `none`, `sm`, `md`, `lg`, `xlg`, `max` |
 | Shadow | none | |
-| Type | `--keel-font-family-*`, `--keel-font-weight-*`, `--keel-typography-font-size-*`, `--keel-typography-line-height-*` | Use a whole Figma text style: all four tokens together |
+| Type | `--keel-typography-font-family-*`, `--keel-typography-font-weight-*`, `--keel-typography-font-size-*`, `--keel-typography-line-height-*` | Use a whole Figma text style: all four tokens together |
 
 ---
 

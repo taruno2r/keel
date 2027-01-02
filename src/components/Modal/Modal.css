@@ -68,19 +68,13 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
-  font-family: var(--keel-font-family-heading);
-  font-weight: var(--keel-font-weight-inter-bold);
-  font-size: var(--keel-typography-font-size-20);
-  line-height: var(--keel-typography-line-height-24);
+  font: var(--keel-typography-heading-h6);
   color: var(--keel-color-text-primary);
 }
 
 /* Description: text style "Typography/Body/Medium", any length (Figma has no truncation). */
 .keel-modal__description {
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-16);
-  line-height: var(--keel-typography-line-height-20);
+  font: var(--keel-typography-body-medium);
   color: var(--keel-color-text-secondary);
 }
 

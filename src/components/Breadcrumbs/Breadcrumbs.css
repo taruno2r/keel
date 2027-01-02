@@ -28,10 +28,7 @@
 .keel-breadcrumbs__link,
 .keel-breadcrumbs__divider,
 .keel-breadcrumbs__current {
-  font-family: var(--keel-font-family-body);
-  font-weight: var(--keel-font-weight-inter-regular);
-  font-size: var(--keel-typography-font-size-14);
-  line-height: var(--keel-typography-line-height-18);
+  font: var(--keel-typography-body-small);
 }
 
 /* currentPage = false, State = default: text/secondary, no underline. */

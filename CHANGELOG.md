@@ -3,6 +3,25 @@
 All notable changes to `@taruno2r/keel`. Versions follow [semantic versioning](https://semver.org); until 1.0.0, a
 minor version (0.x.0) can include breaking changes.
 
+## Unreleased
+
+- **New typography from Figma.** Heading H1 to H4 are now set in Playfair Display Medium (H4 on a 40px line).
+  Heading H5 and H6 stay Inter Bold. Body Large and Medium are Light, their Bold styles Semi Bold, and every Body
+  style except XSmall has a taller line: Large 28px, Medium 24px, Small 20px. Components follow, so a one-line
+  Alert or Toast is now 56px tall and a TextField or Select input 50px.
+- **Load Playfair Display too.** The package still doesn't include fonts. Load both, for example:
+  `https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:wght@400..900&display=swap`.
+- **Components use the text style tokens.** Each component's text is set with its Figma text style's `font`
+  token (`font: var(--keel-typography-body-medium)`) instead of four separate tokens, so later text style changes
+  in Figma reach every component.
+- **Breaking: font family and weight tokens are renamed**, following Figma, where they moved into the Typography
+  folder:
+  - `--keel-font-family-body` is now `--keel-typography-font-family-sans`.
+  - `--keel-font-family-heading` is now `--keel-typography-font-family-serif` (Playfair Display). Heading H5 and
+    H6 use the sans family, so if you set one of those by hand, use `font: var(--keel-typography-heading-h5)`.
+  - `--keel-font-weight-inter-<weight>` is now `--keel-typography-font-weight-<weight>` (for example
+    `--keel-typography-font-weight-regular`).
+
 ## 0.4.1 (2026-12-31)
 
 - **Header current page is underlined.** The link for the page people are on is underlined, as on hover, and no
